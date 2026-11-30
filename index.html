@@ -50,6 +50,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Текстура зерна и фоновое свечение */
     body::before {
       content: "";
       position: fixed;
@@ -553,11 +554,9 @@
       letter-spacing: 0.05em;
       padding: 4px 8px;
       border-radius: 6px;
-      background-color: rgba(230, 0, 38, 0.14);
-      border: 1px solid rgba(230, 0, 38, 0.3);
-      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .ab-switcher {
@@ -933,120 +932,6 @@
       transform: translateX(20px);
     }
 
-    /* Блок "Пак доп. версий" в шторке */
-    .addons-box {
-      background-color: #0E0E12;
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 13px 14px;
-      margin-bottom: 14px;
-    }
-
-    .addons-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .addons-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-    }
-
-    .addons-hint {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--orange-glow);
-    }
-
-    .addons-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .addon-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background-color: #141419;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      cursor: pointer;
-      user-select: none;
-      transition: border-color 0.16s ease, background-color 0.16s ease;
-    }
-
-    .addon-item.selected {
-      border-color: rgba(255, 107, 26, 0.55);
-      background-color: rgba(230, 0, 38, 0.1);
-    }
-
-    .addon-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .addon-checkbox {
-      width: 18px;
-      height: 18px;
-      border-radius: 5px;
-      border: 1.5px solid rgba(255, 255, 255, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: transparent;
-      transition: all 0.15s ease;
-    }
-
-    .addon-item.selected .addon-checkbox {
-      background: linear-gradient(135deg, var(--crimson) 0%, var(--orange-fire) 100%);
-      border-color: transparent;
-      color: #FFFFFF;
-    }
-
-    .addon-texts {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .addon-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.25;
-    }
-
-    .addon-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 1px;
-    }
-
-    .addon-price {
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .addon-item.selected .addon-price {
-      color: var(--orange-glow);
-    }
-
     .checklist-box {
       background-color: #0D0D10;
       border: 1px solid var(--border-subtle);
@@ -1211,7 +1096,7 @@
       <section class="hero-block">
         <span class="hero-kicker">ПРАЙС-ЛИСТ 2026</span>
         <h1 class="hero-title">Услуги и цены</h1>
-        <p class="hero-subtitle">Нажмите на карточку тарифа, чтобы посмотреть состав работ, добавить доп. версии или рассчитать фит.</p>
+        <p class="hero-subtitle">Нажмите на карточку тарифа, чтобы посмотреть состав работ, рассчитать фит или заказать сведение.</p>
       </section>
 
       <!-- Две быстрые кнопки FAQ и Тех. минимум -->
@@ -1384,15 +1269,6 @@
       </div>
     </div>
 
-    <!-- Блок "Пак доп. версий" (выбор по отдельности, суммарно 1500 ₽) -->
-    <div class="addons-box" id="addonsBox">
-      <div class="addons-head">
-        <span class="addons-title">Пак доп. версий (можно по отдельности)</span>
-        <span class="addons-hint">Все 3 = 1 500 ₽</span>
-      </div>
-      <div class="addons-list" id="addonsList"></div>
-    </div>
-
     <div class="checklist-box">
       <div class="checklist-heading">Что входит в работу</div>
       <ul class="checklist" id="sheetServiceFeatures"></ul>
@@ -1448,28 +1324,6 @@
       faqUrl: "https://telegra.ph/FAQ-07-18-18",
       techUrl: "https://telegra.ph/TEHNICHESKIJ-MINIMUM-07-18",
 
-      // Дополнительные версии (по отдельности, суммарно 1500 ₽)
-      versionAddons: [
-        {
-          id: "instrumental",
-          name: "Instrumental (минус)",
-          sub: "Чистый инструментал без вокальных дорожек",
-          price: 400
-        },
-        {
-          id: "acapella",
-          name: "Acapella (акапелла)",
-          sub: "Обработанный вокал без бита для ремиксов и лайвов",
-          price: 400
-        },
-        {
-          id: "showmix",
-          name: "Show Mix (для концертов)",
-          sub: "Минус + бэки и эдлибы (без основного вокала)",
-          price: 700
-        }
-      ],
-
       // Услуги и пакетные предложения (только в рублях)
       services: [
         {
@@ -1479,8 +1333,6 @@
           sticker: "Популярно",
           featured: true,
           isDiscount: false,
-          supportsFeat: true,
-          supportsAddons: true,
           numericRub: 3000,
           turnaround: "2–4 дня",
           description: "Полная посадка вокала в готовый стерео-бит с сохранением энергии, читаемости текста и плотного коммерческого звучания под все стриминговые площадки.",
@@ -1500,8 +1352,6 @@
           sticker: "",
           featured: false,
           isDiscount: false,
-          supportsFeat: true,
-          supportsAddons: true,
           numericRub: 5000,
           turnaround: "3–5 дней",
           description: "Максимальный контроль над каждым инструментом бита и вокальными дорожками. Глубокая проработка микса, баланса ударных, 808-баса и голоса.",
@@ -1510,7 +1360,7 @@
             "Точный сайдчейн и склейка кика с 808-басом",
             "Расширение стереобазы и работа с планами микса",
             "Детальный вокальный продакшн, тюнинг и креативные фишки",
-            "Финальный мастеринг под стриминговые платформы",
+            "Финальный мастеринг + версии Main, Instrumental и Acapella по запросу",
             "2 круга бесплатных правок по списку"
           ]
         },
@@ -1521,8 +1371,6 @@
           sticker: "",
           featured: false,
           isDiscount: false,
-          supportsFeat: false,
-          supportsAddons: false,
           numericRub: 1500,
           turnaround: "1–2 дня",
           description: "Финальная полировка уже сведенного микса по громкости, плотности и частотному балансу для одинаково уверенного звучания на любых устройствах.",
@@ -1534,25 +1382,6 @@
           ]
         },
         {
-          id: "censor-glitch",
-          title: "Цензура и глитчинг трека",
-          subtitle: "Подготовка релиза под требования площадок РФ",
-          sticker: "Актуально",
-          featured: false,
-          isDiscount: false,
-          supportsFeat: false,
-          supportsAddons: false,
-          numericRub: 1000,
-          turnaround: "24 часа",
-          description: "Аккуратная цензура запрещённых слов и ненормативной лексики в готовом треке или мультитреке, чтобы релиз без проблем прошёл модерацию на российских стриминговых площадках.",
-          features: [
-            "Музыкальное перекрытие слов: реверсы, глитчи, винил-стопы или mute-вырезы в такт биту",
-            "Сохранение динамики и грува без грубого «писка» и резких обрывов инструментала",
-            "Проверка таймкодов по тексту трека перед сдачей",
-            "Выдача готового файла в WAV 24-bit и MP3 320 kbps с сохранением исходной громкости"
-          ]
-        },
-        {
           id: "package-ep",
           title: "Пакет EP (от 5 треков)",
           subtitle: "Скидка 15% на весь релиз",
@@ -1560,8 +1389,6 @@
           featured: false,
           isDiscount: true,
           discountPercent: 15,
-          supportsFeat: true,
-          supportsAddons: true,
           minTracks: 5,
           turnaround: "от 7 дней",
           description: "Единое цельное звучание всего мини-альбома со скидкой 15%. Выберите формат исходников ниже, чтобы рассчитать точную стоимость за 1 трек.",
@@ -1580,15 +1407,13 @@
           featured: false,
           isDiscount: true,
           discountPercent: 30,
-          supportsFeat: true,
-          supportsAddons: true,
           minTracks: 10,
           turnaround: "от 14 дней",
           description: "Полноформатный лонгплей под ключ со скидкой 30%. Проработка драматургии альбома, переходов и единого коммерческого саунда от интро до аутро.",
           features: [
             "Максимальная скидка 30% при заказе от 10 треков",
             "Единая звуковая эстетика и сквозной мастеринг всего альбома",
-            "Сквозной контроль громкости и переходов между треками",
+            "Подготовка концертных минусов (Instrumental / Show Mix) в подарок",
             "Поэтапная сдача треков с возможностью правок по ходу работы"
           ]
         }
@@ -1598,19 +1423,19 @@
       faqItems: [
         {
           title: "Фит / дополнительный артист (+50%)",
-          text: "Если на треке больше одного вокалиста, к стоимости сведения добавляется +50% за каждого дополнительного артиста (отдельная чистка, тюнинг и посадка каждого голоса в микс)."
-        },
-        {
-          title: "Пак дополнительных версий (1 500 ₽ за всё)",
-          text: "К заказу можно по отдельности добавить Instrumental (+400 ₽), Acapella (+400 ₽) или концертный Show Mix с бэками (+700 ₽). Все 3 версии вместе выходят 1 500 ₽."
+          text: "Если на треке больше одного вокалиста, к стоимости услуги добавляется +50% за каждого дополнительного артиста (отдельная чистка, тюнинг и посадка каждого голоса в микс)."
         },
         {
           title: "Порядок оплаты",
           text: "Работа начинается после 50% предоплаты (перевод на карту российского банка или по СБП). Вторые 50% оплачиваются после утверждения демо-версии перед отправкой финальных WAV-файлов."
         },
         {
-          title: "Сроки выполнения и правки",
-          text: "Цензура/глитчинг — до 24 часов, мастеринг — 1–2 дня, сведение на стерео-бит — 2–4 дня, трекаут — 3–5 дней. В стоимость входят 2 круга бесплатных правок по списку."
+          title: "Сроки выполнения",
+          text: "Мастеринг — 1–2 дня, сведение на стерео-бит — 2–4 дня, трекаут — 3–5 дней. Срочное сведение за 24 часа обсуждается отдельно."
+        },
+        {
+          title: "Правки и референсы",
+          text: "В стоимость входят 2 круга бесплатных правок (отправляйте одним списком с таймкодами). Перед стартом обязательно прикрепите 1–2 референсных трека по желаемому звуку."
         }
       ],
 
@@ -1634,36 +1459,12 @@
         }
       ],
 
-      // Примеры работ в заданном порядке
+      // Подключенные 5 примеров работ из репозитория GitHub
       examples: [
-        {
-          id: "ex-nashifotki",
-          title: "Nashifotki",
-          subtitle: "Сведение мультитрека бита с вокалом и мастеринг",
-          badge: "Сведение и мастеринг ТРЕКАУТ",
-          beforeUrl: "./nashifotki_unmixed.mp3",
-          afterUrl: "./nashifotki_mixed.mp3"
-        },
-        {
-          id: "ex-nanana",
-          title: "NANANA",
-          subtitle: "Детальный баланс дорожек, пространство и мастеринг",
-          badge: "Сведение и мастеринг ТРЕКАУТ",
-          beforeUrl: "./nanana_unmixed.mp3",
-          afterUrl: "./nanana_mixed.mp3"
-        },
-        {
-          id: "ex-ulitka",
-          title: "Ulitka",
-          subtitle: "Посадка вокала в стерео-бит и финальный мастеринг",
-          badge: "Сведение и мастеринг",
-          beforeUrl: "./ulitka%20unmixed.mp3",
-          afterUrl: "./ulitka_mixed.mp3"
-        },
         {
           id: "ex-guf",
           title: "GUF",
-          subtitle: "Сведение вокала с битом и коммерческий мастер",
+          subtitle: "Сведение вокала с битом и финальный мастеринг",
           badge: "Сведение и мастеринг",
           beforeUrl: "./guf_unmixed.mp3",
           afterUrl: "./guf_mixed.mp3"
@@ -1672,9 +1473,33 @@
           id: "ex-more",
           title: "MORE",
           subtitle: "Тональный баланс, плотность и громкость под площадки",
-          badge: "MASTERING",
+          badge: "Мастеринг",
           beforeUrl: "./more_unmastered.mp3",
           afterUrl: "./more_mastered.mp3"
+        },
+        {
+          id: "ex-nanana",
+          title: "NANANA",
+          subtitle: "Чистка резонансов, работа с пространством и мастеринг",
+          badge: "Сведение и мастеринг",
+          beforeUrl: "./nanana_unmixed.mp3",
+          afterUrl: "./nanana_mixed.mp3"
+        },
+        {
+          id: "ex-nashifotki",
+          title: "NASHIFOTKI",
+          subtitle: "Посадка голоса в микс, тюнинг и коммерческий мастер",
+          badge: "Сведение и мастеринг",
+          beforeUrl: "./nashifotki_unmixed.mp3",
+          afterUrl: "./nashifotki_mixed.mp3"
+        },
+        {
+          id: "ex-ulitka",
+          title: "ULITKA",
+          subtitle: "Баланс вокальных дорожек, сатурация и финальный лимитинг",
+          badge: "Сведение и мастеринг",
+          beforeUrl: "./ulitka%20unmixed.mp3",
+          afterUrl: "./ulitka_mixed.mp3"
         }
       ]
     };
@@ -1702,7 +1527,6 @@
     let activeService = null;
     let isFeatSelected = false;
     let pkgFormat = "beat";
-    let selectedAddons = new Set();
 
     function formatRub(val) {
       return Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
@@ -1750,62 +1574,19 @@
     }
 
     // =========================================================================
-    // РЕНДЕР И РАСЧЁТ ДОП. ВЕРСИЙ И МОДАЛКИ
+    // КАЛЬКУЛЯТОР И МОДАЛКА УСЛУГИ
     // =========================================================================
-    function getAddonsTotal() {
-      let sum = 0;
-      CONFIG.versionAddons.forEach(addon => {
-        if (selectedAddons.has(addon.id)) sum += addon.price;
-      });
-      return sum;
-    }
-
-    function renderAddonsList() {
-      const list = document.getElementById("addonsList");
-      list.innerHTML = CONFIG.versionAddons.map(addon => {
-        const isSelected = selectedAddons.has(addon.id);
-        return `
-          <div class="addon-item ${isSelected ? "selected" : ""}" onclick="toggleAddon('${addon.id}')">
-            <div class="addon-left">
-              <div class="addon-checkbox">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </div>
-              <div class="addon-texts">
-                <span class="addon-name">${addon.name}</span>
-                <span class="addon-sub">${addon.sub}</span>
-              </div>
-            </div>
-            <span class="addon-price">+${addon.price} ₽</span>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function toggleAddon(addonId) {
-      haptic("light");
-      if (selectedAddons.has(addonId)) {
-        selectedAddons.delete(addonId);
-      } else {
-        selectedAddons.add(addonId);
-      }
-      renderAddonsList();
-      updateModalPricing();
-    }
-
     function updateModalPricing() {
       if (!activeService) return;
-      const mult = (activeService.supportsFeat && isFeatSelected) ? 1.5 : 1;
-      const addonsSum = activeService.supportsAddons ? getAddonsTotal() : 0;
+      const mult = isFeatSelected ? 1.5 : 1;
       const priceEl = document.getElementById("sheetServicePrice");
 
       if (activeService.isDiscount) {
         const base = pkgFormat === "beat" ? 3000 : 5000;
-        const discounted = base * (1 - activeService.discountPercent / 100) * mult + addonsSum;
+        const discounted = base * (1 - activeService.discountPercent / 100) * mult;
         priceEl.textContent = `${formatRub(discounted)} / трек (−${activeService.discountPercent}%)`;
       } else {
-        const total = activeService.numericRub * mult + addonsSum;
+        const total = activeService.numericRub * mult;
         priceEl.textContent = formatRub(total);
       }
     }
@@ -1818,13 +1599,11 @@
       activeService = srv;
       isFeatSelected = false;
       pkgFormat = "beat";
-      selectedAddons.clear();
 
       document.getElementById("sheetServiceTitle").textContent = srv.title;
       document.getElementById("sheetServiceTime").textContent = "Срок: " + srv.turnaround;
       document.getElementById("sheetServiceDesc").textContent = srv.description;
 
-      // Переключатель формата пакета (только для EP / Альбома)
       const pkgSwitch = document.getElementById("pkgFormatSwitch");
       if (srv.isDiscount) {
         pkgSwitch.classList.remove("hidden");
@@ -1834,17 +1613,7 @@
         pkgSwitch.classList.add("hidden");
       }
 
-      // Переключатель Фита
-      const featRow = document.getElementById("featToggleRow");
-      featRow.classList.remove("active");
-      featRow.classList.toggle("hidden", !srv.supportsFeat);
-
-      // Блок пака доп. версий
-      const addonsBox = document.getElementById("addonsBox");
-      addonsBox.classList.toggle("hidden", !srv.supportsAddons);
-      if (srv.supportsAddons) {
-        renderAddonsList();
-      }
+      document.getElementById("featToggleRow").classList.remove("active");
 
       const listEl = document.getElementById("sheetServiceFeatures");
       listEl.innerHTML = srv.features.map(item => `
@@ -1867,14 +1636,8 @@
           const fmtLabel = pkgFormat === "beat" ? "бит одним файлом" : "трекаут";
           text += ` (${fmtLabel})`;
         }
-        if (srv.supportsFeat && isFeatSelected) {
+        if (isFeatSelected) {
           text += ` +50% за фит / доп. артиста`;
-        }
-        if (srv.supportsAddons && selectedAddons.size > 0) {
-          const chosenNames = CONFIG.versionAddons
-            .filter(a => selectedAddons.has(a.id))
-            .map(a => a.name.split(" ")[0]);
-          text += ` + доп. версии (${chosenNames.join(", ")})`;
         }
         text += `. Итого: ${document.getElementById("sheetServicePrice").textContent}.`;
         openTelegramChat(text);
