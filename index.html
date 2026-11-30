@@ -3,42 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Услуги и цены — Сведение и мастеринг | @moreswagthanyou_bot</title>
-
-  <!-- Google Fonts: Oswald (акцентные заголовки и цены) + Inter (интерфейс) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-
-  <!-- Официальный Telegram WebApp SDK -->
+  <title>MORESWAGTHANYOU — Сведение и мастеринг</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    /* =========================================================================
-       1. DESIGN TOKENS & VISAMODE PALETTE (ТОЛЬКО РУБЛИ, БЕЗ КРИПТЫ)
-       ========================================================================= */
     :root {
-      --bg-void: #09090B;
-      --bg-surface: #121216;
-      --bg-surface-elevated: #18181E;
-      --border-subtle: rgba(255, 255, 255, 0.09);
+      --bg-base: #09090B;
+      --bg-surface: #121215;
+      --bg-surface-hover: #18181C;
+      --bg-elevated: #1D1D22;
+      --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
+
+      --text-primary: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+
+      --crimson: #E60026;
+      --crimson-dark: #9E001A;
+      --orange-fire: #FF5500;
+      --orange-glow: #FF6B1A;
 
       --sticker-bg: #F4F4F5;
       --sticker-ink: #09090B;
 
-      --crimson: #E60026;
-      --orange-fire: #FF5500;
-      --orange-glow: #FF6B1A;
-
-      --text-primary: #F5F5F7;
-      --text-secondary: #A1A1AA;
-      --text-muted: #71717A;
-
-      --font-display: 'Oswald', sans-serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font-display: 'Oswald', sans-serif;
+      --nav-height: 76px;
     }
 
     * {
@@ -49,85 +42,72 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #050507;
+      background-color: var(--bg-base);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Текстура аналогового зерна поверх экрана */
-    .film-grain {
+    /* Текстура зерна и фоновое свечение */
+    body::before {
+      content: "";
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.04;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    }
-
-    /* Основной контейнер приложения (Telegram Mini App viewport) */
-    .app-shell {
-      position: relative;
-      max-width: 440px;
-      min-height: 100vh;
-      margin: 0 auto;
-      background-color: var(--bg-void);
-      border-left: 1px solid rgba(255, 255, 255, 0.05);
-      border-right: 1px solid rgba(255, 255, 255, 0.05);
-      display: flex;
-      flex-direction: column;
-      padding-bottom: calc(100px + var(--safe-bottom));
-      box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
-    }
-
-    /* Фоновое неоновое свечение в верхней части */
-    .ambient-glow {
-      position: absolute;
-      top: -60px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 320px;
-      height: 180px;
-      background: radial-gradient(circle, rgba(230, 0, 38, 0.22) 0%, rgba(255, 85, 0, 0.08) 45%, transparent 72%);
       pointer-events: none;
       z-index: 0;
+      background:
+        radial-gradient(circle at 85% 6%, rgba(230, 0, 38, 0.18), transparent 45%),
+        radial-gradient(circle at 12% 35%, rgba(255, 85, 0, 0.09), transparent 48%),
+        radial-gradient(circle at 80% 85%, rgba(230, 0, 38, 0.12), transparent 45%);
     }
 
-    .content-wrapper {
-      position: relative;
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
       z-index: 1;
-      padding: 18px 16px 16px;
-      flex: 1;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* =========================================================================
-       2. HEADER & BRAND IDENTITY
-       ========================================================================= */
-    .top-bar {
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 16px 16px calc(var(--nav-height) + 28px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Шапка */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .brand-identity {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       min-width: 0;
     }
 
-    .avatar-badge {
+    .avatar-box {
       width: 44px;
       height: 44px;
-      border-radius: 13px;
-      background: linear-gradient(145deg, #1A1A22 0%, #0E0E12 100%);
-      border: 1px solid rgba(230, 0, 38, 0.45);
-      box-shadow: 0 4px 16px rgba(230, 0, 38, 0.22);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1A1A1E 0%, #101012 100%);
+      border: 1.5px solid var(--crimson);
+      box-shadow: 0 0 18px rgba(230, 0, 38, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -135,56 +115,95 @@
       overflow: hidden;
     }
 
-    .avatar-badge img {
+    .avatar-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .brand-kicker {
-      display: inline-block;
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--orange-glow);
-      line-height: 1.1;
+    .avatar-box svg {
+      width: 24px;
+      height: 24px;
+      color: var(--text-primary);
     }
 
-    .brand-handle {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-top: 2px;
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange-glow);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .rub-pill-badge {
-      font-family: var(--font-display);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 6px 10px;
+      border-radius: 999px;
+      background-color: rgba(230, 0, 38, 0.12);
+      border: 1px solid rgba(230, 0, 38, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
       flex-shrink: 0;
     }
 
-    .hero-header {
-      margin-bottom: 16px;
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--orange-fire);
+      box-shadow: 0 0 8px var(--orange-fire);
+    }
+
+    /* Заголовок секции */
+    .hero-block {
+      margin-top: 18px;
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background-color: var(--sticker-bg);
+      color: var(--sticker-ink);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      transform: rotate(-1deg);
+      margin-bottom: 8px;
+      box-shadow: 2px 2px 0 var(--crimson);
     }
 
     .hero-title {
       font-family: var(--font-display);
       font-size: 32px;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       text-transform: uppercase;
       line-height: 1.05;
       margin: 0 0 8px;
@@ -192,16 +211,14 @@
     }
 
     .hero-subtitle {
-      font-size: 13px;
-      line-height: 1.48;
+      font-size: 13.5px;
+      line-height: 1.45;
       color: var(--text-secondary);
       margin: 0;
     }
 
-    /* =========================================================================
-       3. QUICK INFO BUTTONS (FAQ & ТЕХ. МИНИМУМ)
-       ========================================================================= */
-    .info-actions-grid {
+    /* Две кнопки FAQ и Тех. минимум */
+    .info-pills-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -209,40 +226,70 @@
     }
 
     .info-pill-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 12px 12px;
       color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .info-pill-btn:hover,
-    .info-pill-btn:active {
-      background-color: var(--bg-surface-elevated);
+    .info-pill-btn:hover, .info-pill-btn:active {
+      background-color: var(--bg-surface-hover);
       border-color: var(--crimson);
       transform: translateY(-1px);
     }
 
-    .info-pill-btn svg {
-      width: 16px;
-      height: 16px;
+    .info-pill-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .info-pill-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: rgba(230, 0, 38, 0.14);
+      border: 1px solid rgba(230, 0, 38, 0.35);
       color: var(--orange-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
-    /* =========================================================================
-       4. SERVICE CARDS & PACKAGES
-       ========================================================================= */
-    .services-stack {
+    .info-pill-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .info-pill-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .info-pill-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Карточки услуг */
+    .services-list {
       display: flex;
       flex-direction: column;
       gap: 11px;
@@ -253,68 +300,61 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 16px 15px;
+      padding: 16px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .service-card:hover,
-    .service-card:active {
-      background-color: var(--bg-surface-elevated);
-      border-color: rgba(255, 255, 255, 0.2);
+    .service-card:hover, .service-card:active {
+      background-color: var(--bg-surface-hover);
+      border-color: rgba(255, 255, 255, 0.22);
       transform: translateY(-1px);
     }
 
-    .service-card.featured-card {
-      border-color: rgba(230, 0, 38, 0.42);
-      background: linear-gradient(145deg, #161318 0%, #121216 100%);
-      box-shadow: 0 6px 24px rgba(230, 0, 38, 0.12);
+    .service-card.featured {
+      border-color: rgba(230, 0, 38, 0.55);
+      background: linear-gradient(145deg, #161214 0%, #121215 100%);
+      box-shadow: 0 8px 24px rgba(230, 0, 38, 0.12);
     }
 
-    .service-card.featured-card:hover {
-      border-color: var(--orange-glow);
-    }
-
-    /* Стикер-бейдж в духе VISAMODE */
-    .sticker-badge {
+    .service-sticker {
       position: absolute;
       top: -9px;
       right: 14px;
       background-color: var(--sticker-bg);
       color: var(--sticker-ink);
       font-family: var(--font-display);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 2px 8px;
-      border-radius: 5px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6), 0 0 0 1.5px var(--crimson);
-      transform: rotate(-1.5deg);
+      border-radius: 4px;
+      box-shadow: 2px 2px 0 var(--crimson);
     }
 
-    .service-info {
+    .service-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
       min-width: 0;
-      flex: 1;
     }
 
     .service-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--text-primary);
-      margin: 0 0 4px;
       line-height: 1.25;
     }
 
-    .service-subtitle {
+    .service-meta {
       font-size: 12px;
       color: var(--text-secondary);
-      margin: 0;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .service-right {
@@ -333,38 +373,24 @@
       white-space: nowrap;
     }
 
-    .discount-pill {
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #FFFFFF;
-      background: linear-gradient(135deg, var(--crimson) 0%, var(--orange-fire) 100%);
-      padding: 4px 10px;
-      border-radius: 8px;
-      box-shadow: 0 0 16px rgba(230, 0, 38, 0.42);
-      white-space: nowrap;
-    }
-
-    .chevron-icon {
-      width: 16px;
-      height: 16px;
-      color: var(--text-muted);
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .service-card:hover .chevron-icon {
+    .service-price.discount {
       color: var(--orange-glow);
-      transform: translateX(2px);
+      text-shadow: 0 0 14px rgba(255, 85, 0, 0.45);
+      font-size: 21px;
     }
 
-    /* Плашка-уведомление: Фит / доп. артист (+50%) */
+    .chevron {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Плашка +50% за фит */
     .feat-notice-card {
       margin-top: 14px;
-      background: linear-gradient(135deg, rgba(230, 0, 38, 0.14) 0%, rgba(255, 85, 0, 0.09) 100%);
+      background: linear-gradient(135deg, rgba(230, 0, 38, 0.16) 0%, rgba(255, 85, 0, 0.08) 100%);
       border: 1px solid rgba(230, 0, 38, 0.45);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -372,8 +398,7 @@
       transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .feat-notice-card:hover,
-    .feat-notice-card:active {
+    .feat-notice-card:hover, .feat-notice-card:active {
       border-color: var(--orange-glow);
       box-shadow: 0 6px 20px rgba(230, 0, 38, 0.22);
       transform: translateY(-1px);
@@ -383,12 +408,12 @@
       background-color: var(--sticker-bg);
       color: var(--sticker-ink);
       font-family: var(--font-display);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.04em;
       padding: 4px 8px;
       border-radius: 6px;
-      box-shadow: 0 0 0 1.5px var(--crimson);
+      box-shadow: 2px 2px 0 var(--crimson);
       flex-shrink: 0;
     }
 
@@ -413,42 +438,34 @@
       margin-top: 2px;
     }
 
-    /* =========================================================================
-       5. MAIN CTA BUTTON ("НАПИСАТЬ И ЗАКАЗАТЬ") & PAYMENT METHODS BLOCK
-       ========================================================================= */
-    .main-write-btn {
+    /* Большая контрастная кнопка "Написать и заказать" */
+    .quick-order-btn {
       margin-top: 16px;
       width: 100%;
       border: none;
       border-radius: 999px;
       padding: 16px 20px;
-      background-color: #E4E4E7;
+      background: linear-gradient(135deg, #F4F4F5 0%, #D4D4D8 100%);
       color: #09090B;
       font-family: var(--font-sans);
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.01em;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.14);
-      transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.2);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
-    .main-write-btn:hover {
-      background-color: #F4F4F5;
-      transform: translateY(-1px);
-      box-shadow: 0 10px 28px rgba(230, 0, 38, 0.18), 0 0 0 1.5px var(--crimson);
+    .quick-order-btn:active {
+      transform: scale(0.985);
     }
 
-    .main-write-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Контейнер «Способы оплаты» (строго карта РФ и СБП) */
-    .payment-methods-box {
+    /* Блок "Способы оплаты" */
+    .payment-box {
       margin-top: 16px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -456,57 +473,47 @@
       padding: 16px;
     }
 
-    .payment-methods-title {
-      font-family: var(--font-display);
-      font-size: 18px;
+    .payment-box-title {
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
       color: var(--text-primary);
       margin: 0 0 12px;
     }
 
-    .payment-methods-list {
+    .payment-methods {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
-    .payment-method-item {
+    .payment-row {
+      background-color: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       gap: 12px;
-      background-color: var(--bg-surface-elevated);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 13px;
-      padding: 13px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
     }
 
-    .payment-method-icon {
-      width: 22px;
-      height: 22px;
-      color: var(--text-secondary);
+    .payment-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background-color: rgba(230, 0, 38, 0.12);
+      border: 1px solid rgba(230, 0, 38, 0.3);
+      color: var(--orange-glow);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .payment-method-label {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.3;
-    }
-
-    /* =========================================================================
-       6. PORTFOLIO A/B PLAYER (TAB 2: ПРИМЕРЫ)
-       ========================================================================= */
-    .hidden {
-      display: none !important;
-    }
-
-    .portfolio-stack {
+    /* Вкладка "Примеры" — A/B плеер */
+    .examples-list {
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -516,66 +523,51 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 15px;
-      transition: border-color 0.2s ease;
+      padding: 16px;
     }
 
-    .track-card.is-playing {
-      border-color: rgba(230, 0, 38, 0.5);
-      box-shadow: 0 8px 26px rgba(230, 0, 38, 0.14);
-    }
-
-    .track-top-row {
+    .track-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 12px;
     }
 
-    .track-meta {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .track-tag {
-      display: inline-block;
-      font-family: var(--font-display);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--orange-glow);
-      margin-bottom: 3px;
-    }
-
     .track-title {
-      font-family: var(--font-display);
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
       color: var(--text-primary);
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin: 0 0 3px;
     }
 
-    .track-artist {
+    .track-sub {
       font-size: 12px;
       color: var(--text-secondary);
-      margin-top: 2px;
+      margin: 0;
     }
 
-    /* Переключатель ДО / ПОСЛЕ */
-    .ab-switch {
-      display: inline-flex;
-      background-color: #0B0B0E;
-      border: 1px solid var(--border-strong);
+    .track-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .ab-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background-color: #0B0B0D;
+      padding: 4px;
       border-radius: 10px;
-      padding: 3px;
-      flex-shrink: 0;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
     }
 
     .ab-btn {
@@ -583,145 +575,191 @@
       background: transparent;
       color: var(--text-secondary);
       font-family: var(--font-display);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.05em;
-      padding: 6px 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 10px;
       border-radius: 7px;
       cursor: pointer;
       transition: all 0.18s ease;
     }
 
     .ab-btn.active-before {
-      background-color: #27272F;
-      color: #FFFFFF;
+      background-color: #27272A;
+      color: var(--text-primary);
     }
 
     .ab-btn.active-after {
       background: linear-gradient(135deg, var(--crimson) 0%, var(--orange-fire) 100%);
       color: #FFFFFF;
-      box-shadow: 0 2px 10px rgba(230, 0, 38, 0.45);
+      box-shadow: 0 4px 14px rgba(230, 0, 38, 0.4);
     }
 
-    .player-controls-row {
+    .player-controls {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .play-circle-btn {
+    .play-btn {
       width: 42px;
       height: 42px;
       border-radius: 50%;
       border: none;
-      background: linear-gradient(135deg, var(--crimson) 0%, var(--orange-fire) 100%);
-      color: #FFFFFF;
+      background-color: var(--sticker-bg);
+      color: var(--sticker-ink);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(230, 0, 38, 0.38);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
       transition: transform 0.15s ease;
     }
 
-    .play-circle-btn:active {
+    .play-btn:active {
       transform: scale(0.94);
     }
 
-    .play-circle-btn svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .scrubber-block {
+    .progress-wrap {
       flex: 1;
-      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .progress-track {
-      position: relative;
+    .progress-bar {
       width: 100%;
-      height: 8px;
-      background-color: #1F1F27;
+      height: 6px;
       border-radius: 999px;
-      cursor: pointer;
+      background-color: rgba(255, 255, 255, 0.1);
       overflow: hidden;
+      cursor: pointer;
+      position: relative;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--orange-glow) 100%);
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--orange-fire) 100%);
       border-radius: 999px;
-      transition: width 0.08s linear;
-    }
-
-    .progress-fill.mode-before {
-      background: #71717A;
+      transition: width 0.1s linear;
     }
 
     .time-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-top: 6px;
       font-size: 11px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
 
-    .mode-status-label {
+    /* Нижняя навигация */
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 8px 16px 10px;
+    }
+
+    .dock-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-tabs {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .dock-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 7px 10px;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
       font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .dock-tab.active {
+      background-color: var(--bg-surface);
+      border-color: rgba(230, 0, 38, 0.45);
+      color: var(--text-primary);
+    }
+
+    .dock-tab.active svg {
       color: var(--orange-glow);
     }
 
-    .mode-status-label.is-raw {
+    .bot-handle {
+      font-size: 11px;
       color: var(--text-muted);
+      letter-spacing: 0.02em;
     }
 
-    /* =========================================================================
-       7. BOTTOM-SHEET MODALS (УСЛУГА, FAQ, ТЕХ. МИНИМУМ)
-       ========================================================================= */
-    .modal-backdrop {
+    /* Выезжающие шторки (Bottom Sheets) */
+    .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      z-index: 200;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.24s ease;
+      transition: opacity 0.22s ease;
     }
 
-    .modal-backdrop.active {
+    .sheet-backdrop.open {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .bottom-sheet {
-      width: 100%;
-      max-width: 440px;
+    .sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      max-width: 480px;
+      margin: 0 auto;
       max-height: 88vh;
-      background-color: #131318;
+      overflow-y: auto;
+      background-color: #131317;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 22px 22px 0 0;
-      padding: 12px 18px calc(22px + var(--safe-bottom));
-      overflow-y: auto;
+      padding: 12px 18px 26px;
       transform: translateY(100%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.7);
     }
 
-    .modal-backdrop.active .bottom-sheet {
+    .sheet-panel.open {
       transform: translateY(0);
     }
 
-    .sheet-drag-handle {
+    .sheet-handle {
       width: 38px;
       height: 4px;
       border-radius: 999px;
@@ -734,22 +772,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .sheet-sticker {
-      display: inline-block;
-      background-color: var(--sticker-bg);
-      color: var(--sticker-ink);
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 5px;
-      box-shadow: 0 0 0 1.5px var(--crimson);
-      margin-bottom: 6px;
+      margin-bottom: 12px;
     }
 
     .sheet-title {
@@ -758,17 +781,16 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.02em;
-      line-height: 1.15;
       margin: 0;
-      color: var(--text-primary);
+      line-height: 1.1;
     }
 
-    .sheet-close-btn {
+    .sheet-close {
       width: 32px;
       height: 32px;
       border-radius: 50%;
       border: 1px solid var(--border-subtle);
-      background-color: #1C1C24;
+      background-color: var(--bg-elevated);
       color: var(--text-secondary);
       display: flex;
       align-items: center;
@@ -777,21 +799,17 @@
       flex-shrink: 0;
     }
 
-    .sheet-price-bar {
+    .sheet-price-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      background-color: #0D0D11;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 10px 14px;
       margin-bottom: 14px;
+      flex-wrap: wrap;
     }
 
-    .sheet-price-value {
+    .sheet-price-tag {
       font-family: var(--font-display);
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 700;
       color: var(--orange-glow);
     }
@@ -800,31 +818,32 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--text-secondary);
-      background-color: rgba(255, 255, 255, 0.06);
+      background-color: var(--bg-elevated);
       padding: 4px 10px;
-      border-radius: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
     }
 
     .sheet-desc {
       font-size: 13.5px;
       line-height: 1.55;
       color: var(--text-secondary);
-      margin: 0 0 14px;
+      margin: 0 0 16px;
     }
 
-    /* Селектор формата для пакетов EP / Альбом */
-    .package-format-selector {
+    /* Переключатель формата пакета (Бит / Трекаут) */
+    .pkg-format-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background-color: #0C0C10;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
+      background-color: #0B0B0D;
       padding: 4px;
-      margin-bottom: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
     }
 
-    .format-opt-btn {
+    .pkg-fmt-btn {
       border: none;
       background: transparent;
       color: var(--text-secondary);
@@ -834,13 +853,13 @@
       padding: 9px 8px;
       border-radius: 9px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.16s ease;
     }
 
-    .format-opt-btn.active {
-      background-color: #1E1E26;
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(230, 0, 38, 0.45);
+    .pkg-fmt-btn.active {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     /* Интерактивный переключатель Фит / доп. артист (+50%) */
@@ -849,7 +868,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background-color: #0E0E13;
+      background-color: #101014;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 14px;
       padding: 12px 14px;
@@ -860,8 +879,8 @@
     }
 
     .feat-toggle-row.active {
-      border-color: rgba(255, 107, 26, 0.65);
-      background: linear-gradient(135deg, rgba(230, 0, 38, 0.14) 0%, rgba(255, 85, 0, 0.08) 100%);
+      border-color: rgba(255, 107, 26, 0.6);
+      background: linear-gradient(135deg, rgba(230, 0, 38, 0.12) 0%, rgba(255, 85, 0, 0.08) 100%);
     }
 
     .feat-toggle-info {
@@ -914,24 +933,23 @@
     }
 
     .checklist-box {
-      background-color: #0E0E13;
+      background-color: #0D0D10;
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
       padding: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .checklist-heading {
-      font-family: var(--font-display);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
       margin: 0 0 10px;
     }
 
-    .checklist-ul {
+    .checklist {
       list-style: none;
       padding: 0;
       margin: 0;
@@ -940,70 +958,29 @@
       gap: 9px;
     }
 
-    .checklist-li {
+    .checklist li {
       display: flex;
       align-items: flex-start;
       gap: 9px;
       font-size: 13px;
-      line-height: 1.42;
+      line-height: 1.4;
       color: var(--text-primary);
     }
 
-    .checklist-li svg {
+    .check-dot {
       width: 16px;
       height: 16px;
+      border-radius: 50%;
+      background-color: rgba(230, 0, 38, 0.18);
       color: var(--orange-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
       margin-top: 2px;
     }
 
-    /* Карточки внутри FAQ / Тех. минимума */
-    .info-cards-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .info-item-card {
-      background-color: #0E0E13;
-      border: 1px solid var(--border-subtle);
-      border-radius: 13px;
-      padding: 12px 14px;
-    }
-
-    .info-item-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 5px;
-    }
-
-    .info-item-num {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      background-color: var(--sticker-bg);
-      color: var(--sticker-ink);
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-
-    .info-item-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .info-item-text {
-      font-size: 12.5px;
-      line-height: 1.48;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-
-    /* Главная кнопка действия в шторке */
-    .primary-cta-btn {
+    .cta-btn {
       width: 100%;
       border: none;
       border-radius: 14px;
@@ -1015,373 +992,357 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(230, 0, 38, 0.4);
-      text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(230, 0, 38, 0.38);
+      transition: transform 0.15s ease;
     }
 
-    .primary-cta-btn:active {
-      transform: scale(0.98);
+    .cta-btn:active {
+      transform: scale(0.985);
     }
 
     .secondary-link-btn {
+      margin-top: 10px;
       width: 100%;
       border: 1px solid var(--border-strong);
-      border-radius: 13px;
-      padding: 13px 16px;
-      background-color: #181820;
-      color: var(--text-primary);
+      border-radius: 12px;
+      padding: 12px 16px;
+      background-color: transparent;
+      color: var(--text-secondary);
       font-family: var(--font-sans);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      gap: 6px;
     }
 
-    .secondary-link-btn:hover {
-      border-color: var(--orange-glow);
-      background-color: #1F1F29;
-    }
-
-    /* =========================================================================
-       8. FIXED BOTTOM NAVIGATION BAR (2 ТАБА + @moreswagthanyou_bot)
-       ========================================================================= */
-    .bottom-nav-wrap {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 440px;
-      background: rgba(11, 11, 14, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
-      padding: 8px 16px calc(8px + var(--safe-bottom));
-      z-index: 100;
-    }
-
-    .bottom-nav-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .nav-tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      border-radius: 12px;
-      padding: 8px 10px;
+    /* Элементы FAQ и Тех. минимума в шторке */
+    .doc-items {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .nav-tab-btn svg {
-      width: 20px;
-      height: 20px;
+    .doc-item {
+      background-color: #0E0E12;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
     }
 
-    .nav-tab-btn span {
-      font-family: var(--font-display);
-      font-size: 12px;
+    .doc-item-title {
+      font-size: 13.5px;
       font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      color: var(--text-primary);
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
-    .nav-tab-btn.active {
-      background: linear-gradient(135deg, rgba(230, 0, 38, 0.18) 0%, rgba(255, 85, 0, 0.12) 100%);
-      color: #FFFFFF;
-      box-shadow: inset 0 0 0 1px rgba(230, 0, 38, 0.45);
-    }
-
-    .nav-tab-btn.active svg {
-      color: var(--orange-glow);
-    }
-
-    .bot-footer-handle {
-      text-align: center;
+    .doc-item-num {
+      font-family: var(--font-display);
       font-size: 11px;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-top: 6px;
-      letter-spacing: 0.02em;
+      background-color: var(--crimson);
+      color: #FFFFFF;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .doc-item-text {
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <!-- Текстура зерна -->
-  <div class="film-grain" aria-hidden="true"></div>
-
   <div class="app-shell">
-    <div class="ambient-glow" aria-hidden="true"></div>
-
-    <main class="content-wrapper">
-      <!-- Верхняя панель: эмблема студийных наушников и бренд -->
-      <header class="top-bar">
-        <div class="brand-identity">
-          <div id="avatar-container" class="avatar-badge" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F4F4F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" stroke="#FF5500" />
-            </svg>
-          </div>
-          <div>
-            <span class="brand-kicker">СВЕДЕНИЕ И МАСТЕРИНГ</span>
-            <div class="brand-handle">@moreswagthanyou</div>
-          </div>
+    <!-- Верхняя шапка -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="avatar-box" id="avatarBox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+          </svg>
         </div>
-
-        <span class="rub-pill-badge">ЦЕНЫ В ₽</span>
-      </header>
-
-      <!-- =====================================================================
-           ВКЛАДКА 1: УСЛУГИ И ЦЕНЫ
-           ===================================================================== -->
-      <section id="tab-services">
-        <div class="hero-header">
-          <h1 class="hero-title">Услуги и цены</h1>
-          <p class="hero-subtitle">
-            Нажмите на карточку услуги, чтобы увидеть полные условия и рассчитать стоимость. Для заказа напишите мне в чат.
-          </p>
+        <div class="brand-info">
+          <span class="brand-tag">MIXING & MASTERING</span>
+          <span class="brand-name" id="brandName">MORESWAGTHANYOU</span>
         </div>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>Принимаю заказы</span>
+      </div>
+    </header>
 
-        <!-- Две тактильные кнопки: FAQ / Условия и Тех. минимум -->
-        <div class="info-actions-grid">
-          <button class="info-pill-btn" type="button" onclick="openInfoModal('faq')">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            <span>FAQ / Условия</span>
-          </button>
-
-          <button class="info-pill-btn" type="button" onclick="openInfoModal('tech')">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-            </svg>
-            <span>Тех. минимум</span>
-          </button>
-        </div>
-
-        <!-- Список услуг и пакетов -->
-        <div id="services-list" class="services-stack"></div>
-
-        <!-- Плашка-уведомление за фит / дополнительного артиста (+50%) -->
-        <div class="feat-notice-card" role="button" tabindex="0" onclick="openInfoModal('faq')">
-          <div class="feat-notice-badge">+50%</div>
-          <div class="feat-notice-text">
-            <div class="feat-notice-title">ФИТ / ДОП. АРТИСТ НА ТРЕКЕ: +50% К СТОИМОСТИ</div>
-            <div class="feat-notice-sub">За каждого дополнительного вокалиста • Нажмите для деталей</div>
-          </div>
-        </div>
-
-        <!-- Главная контрастная кнопка "Написать и заказать" -->
-        <button class="main-write-btn" type="button" onclick="openDirectOrderChat()">
-          <span>Написать и заказать</span>
-        </button>
-
-        <!-- Блок "Способы оплаты" (только карта РФ и СБП) -->
-        <section class="payment-methods-box" aria-labelledby="payment-heading">
-          <h2 id="payment-heading" class="payment-methods-title">Способы оплаты</h2>
-          <div class="payment-methods-list">
-            <div class="payment-method-item">
-              <div class="payment-method-icon" aria-hidden="true">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                  <rect x="2" y="5" width="20" height="14" rx="2.5" />
-                  <line x1="2" y1="10" x2="22" y2="10" />
-                </svg>
-              </div>
-              <span class="payment-method-label">На карту российского банка</span>
-            </div>
-
-            <div class="payment-method-item">
-              <div class="payment-method-icon" aria-hidden="true">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
-                </svg>
-              </div>
-              <span class="payment-method-label">СБП перевод</span>
-            </div>
-          </div>
-        </section>
+    <!-- Вкладка 1: Услуги и цены -->
+    <main id="tabServices">
+      <section class="hero-block">
+        <span class="hero-kicker">ПРАЙС-ЛИСТ 2026</span>
+        <h1 class="hero-title">Услуги и цены</h1>
+        <p class="hero-subtitle">Нажмите на карточку тарифа, чтобы посмотреть состав работ, рассчитать фит или заказать сведение.</p>
       </section>
 
-      <!-- =====================================================================
-           ВКЛАДКА 2: ПРИМЕРЫ РАБОТ (A/B ПЛЕЕР ДО / ПОСЛЕ)
-           ===================================================================== -->
-      <section id="tab-portfolio" class="hidden">
-        <div class="hero-header">
-          <h1 class="hero-title">Примеры работ</h1>
-          <p class="hero-subtitle">
-            Переключайте режим <strong>ДО / ПОСЛЕ</strong> прямо во время проигрывания — тайминг сохраняется автоматически.
-          </p>
-        </div>
+      <!-- Две быстрые кнопки FAQ и Тех. минимум -->
+      <div class="info-pills-grid">
+        <button class="info-pill-btn" onclick="openDocSheet('faq')">
+          <div class="info-pill-left">
+            <div class="info-pill-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <div class="info-pill-text">
+              <span class="info-pill-title">FAQ / Условия</span>
+              <span class="info-pill-sub">Оплата, сроки, правки</span>
+            </div>
+          </div>
+        </button>
 
-        <div id="examples-list" class="portfolio-stack"></div>
+        <button class="info-pill-btn" onclick="openDocSheet('tech')">
+          <div class="info-pill-left">
+            <div class="info-pill-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+              </svg>
+            </div>
+            <div class="info-pill-text">
+              <span class="info-pill-title">Тех. минимум</span>
+              <span class="info-pill-sub">Требования к дорожкам</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Список карточек услуг -->
+      <div class="services-list" id="servicesList"></div>
+
+      <!-- Заметная плашка +50% за фит / доп. артиста -->
+      <div class="feat-notice-card" onclick="openDocSheet('faq')">
+        <span class="feat-notice-badge">+50%</span>
+        <div class="feat-notice-text">
+          <div class="feat-notice-title">Фит / доп. артист на треке: +50% к стоимости</div>
+          <div class="feat-notice-sub">За каждого дополнительного вокалиста на треке • Нажмите для деталей</div>
+        </div>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </div>
+
+      <!-- Контрастная кнопка "Написать и заказать" -->
+      <button class="quick-order-btn" onclick="directOrder()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+        <span>Написать и заказать</span>
+      </button>
+
+      <!-- Блок "Способы оплаты" -->
+      <section class="payment-box">
+        <h2 class="payment-box-title">Способы оплаты</h2>
+        <div class="payment-methods">
+          <div class="payment-row">
+            <div class="payment-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                <line x1="1" y1="10" x2="23" y2="10"></line>
+              </svg>
+            </div>
+            <span>На карту российского банка</span>
+          </div>
+          <div class="payment-row">
+            <div class="payment-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+            </div>
+            <span>СБП перевод</span>
+          </div>
+        </div>
       </section>
     </main>
 
-    <!-- Нижняя панель навигации (2 вкладки без рулетки) -->
-    <nav class="bottom-nav-wrap" aria-label="Навигация">
-      <div class="bottom-nav-tabs">
-        <button id="nav-services" class="nav-tab-btn active" type="button" onclick="switchTab('services')">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+    <!-- Вкладка 2: Примеры работ (A/B плеер) -->
+    <main id="tabExamples" class="hidden">
+      <section class="hero-block">
+        <span class="hero-kicker">ПОРТФОЛИО • A/B ТЕСТ</span>
+        <h1 class="hero-title">Примеры работ</h1>
+        <p class="hero-subtitle">Переключайте «ДО» и «ПОСЛЕ» прямо во время воспроизведения без потери тайминга.</p>
+      </section>
+
+      <div class="examples-list" id="examplesList"></div>
+    </main>
+  </div>
+
+  <!-- Нижняя навигационная панель -->
+  <nav class="bottom-dock">
+    <div class="dock-inner">
+      <div class="dock-tabs">
+        <button class="dock-tab active" id="navServicesBtn" onclick="switchTab('services')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
           </svg>
           <span>Услуги</span>
         </button>
-
-        <button id="nav-portfolio" class="nav-tab-btn" type="button" onclick="switchTab('portfolio')">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <button class="dock-tab" id="navExamplesBtn" onclick="switchTab('examples')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="10 8 16 12 10 16 10 8"></polygon>
           </svg>
           <span>Примеры</span>
         </button>
       </div>
-      <div id="bot-handle-footer" class="bot-footer-handle">@moreswagthanyou_bot</div>
-    </nav>
-  </div>
+      <div class="bot-handle" id="botHandleText">@moreswagthanyou_bot</div>
+    </div>
+  </nav>
 
-  <!-- =========================================================================
-       МОДАЛЬНОЕ ОКНО 1: ДЕТАЛИ УСЛУГИ / КАЛЬКУЛЯТОР ФИТА И ПАКЕТОВ (В РУБЛЯХ)
-       ========================================================================= -->
-  <div id="service-modal" class="modal-backdrop" onclick="handleBackdropClick(event, 'service-modal')">
-    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="sheet-drag-handle"></div>
-
-      <div class="sheet-header">
-        <div>
-          <span id="modal-sticker" class="sheet-sticker">ПОПУЛЯРНО</span>
-          <h2 id="modal-title" class="sheet-title">Сведение и мастеринг</h2>
-        </div>
-        <button class="sheet-close-btn" type="button" aria-label="Закрыть" onclick="closeModal('service-modal')">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="sheet-price-bar">
-        <div id="modal-price" class="sheet-price-value">3 000 ₽</div>
-        <div id="modal-turnaround" class="sheet-turnaround">⏱ Срок: 2–4 дня</div>
-      </div>
-
-      <!-- Селектор формата (показывается только для пакетов EP и Альбом) -->
-      <div id="package-format-box" class="package-format-selector hidden">
-        <button id="fmt-stereo-btn" class="format-opt-btn active" type="button" onclick="setPackageFormat('stereo')">
-          Бит одним файлом
-        </button>
-        <button id="fmt-trackout-btn" class="format-opt-btn" type="button" onclick="setPackageFormat('trackout')">
-          Трекаут (мультитрек)
-        </button>
-      </div>
-
-      <p id="modal-desc" class="sheet-desc"></p>
-
-      <!-- Интерактивный переключатель: Фит / доп. артист (+50%) -->
-      <div id="feat-toggle-container" class="feat-toggle-row" role="switch" aria-checked="false" tabindex="0" onclick="toggleFeatOption()">
-        <div class="feat-toggle-info">
-          <div class="feat-toggle-title">Фит / доп. артист на треке (+50%)</div>
-          <div id="feat-toggle-sub" class="feat-toggle-sub">Добавить дополнительного вокалиста в расчёт</div>
-        </div>
-        <div class="switch-pill">
-          <div class="switch-knob"></div>
-        </div>
-      </div>
-
-      <div class="checklist-box">
-        <div class="checklist-heading">Что входит в работу</div>
-        <ul id="modal-features" class="checklist-ul"></ul>
-      </div>
-
-      <button id="modal-cta-btn" class="primary-cta-btn" type="button">
-        <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+  <!-- Выезжающая шторка карточки услуги -->
+  <div class="sheet-backdrop" id="serviceBackdrop" onclick="closeSheets()"></div>
+  <div class="sheet-panel" id="serviceSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h2 class="sheet-title" id="sheetServiceTitle">Сведение и мастеринг</h2>
+      <button class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
-        <span>Заказать в Telegram</span>
       </button>
     </div>
-  </div>
 
-  <!-- =========================================================================
-       МОДАЛЬНОЕ ОКНО 2: FAQ / УСЛОВИЯ И ТЕХНИЧЕСКИЙ МИНИМУМ
-       ========================================================================= -->
-  <div id="info-modal" class="modal-backdrop" onclick="handleBackdropClick(event, 'info-modal')">
-    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
-      <div class="sheet-drag-handle"></div>
-
-      <div class="sheet-header">
-        <div>
-          <span id="info-modal-badge" class="sheet-sticker">ОБЯЗАТЕЛЬНО К ПРОЧТЕНИЮ</span>
-          <h2 id="info-modal-title" class="sheet-title">FAQ / Условия</h2>
-        </div>
-        <button class="sheet-close-btn" type="button" aria-label="Закрыть" onclick="closeModal('info-modal')">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div id="info-modal-list" class="info-cards-list"></div>
-
-      <a id="info-modal-ext-link" class="secondary-link-btn" href="https://telegra.ph/FAQ-07-18-18" target="_blank" rel="noopener noreferrer">
-        <span>Открыть полную статью в Telegra.ph</span>
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-        </svg>
-      </a>
+    <div class="sheet-price-row">
+      <span class="sheet-price-tag" id="sheetServicePrice">3 000 ₽</span>
+      <span class="sheet-turnaround" id="sheetServiceTime">Срок: 2–4 дня</span>
     </div>
+
+    <p class="sheet-desc" id="sheetServiceDesc"></p>
+
+    <!-- Переключатель формата для пакетов EP / Альбом -->
+    <div class="pkg-format-switch hidden" id="pkgFormatSwitch">
+      <button class="pkg-fmt-btn active" id="pkgFmtBeatBtn" onclick="setPackageFormat('beat')">Бит одним файлом</button>
+      <button class="pkg-fmt-btn" id="pkgFmtTrackoutBtn" onclick="setPackageFormat('trackout')">Трекаут (мультитрек)</button>
+    </div>
+
+    <!-- Интерактивный переключатель Фит / доп. артист (+50%) -->
+    <div class="feat-toggle-row" id="featToggleRow" onclick="toggleFeatInModal()">
+      <div class="feat-toggle-info">
+        <div class="feat-toggle-title">Фит / доп. артист на треке (+50%)</div>
+        <div class="feat-toggle-sub">Добавить дополнительного вокалиста в расчёт</div>
+      </div>
+      <div class="switch-pill">
+        <div class="switch-knob"></div>
+      </div>
+    </div>
+
+    <div class="checklist-box">
+      <div class="checklist-heading">Что входит в работу</div>
+      <ul class="checklist" id="sheetServiceFeatures"></ul>
+    </div>
+
+    <button class="cta-btn" id="sheetOrderBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+      <span>Заказать в Telegram</span>
+    </button>
   </div>
 
-  <!-- =========================================================================
-       JAVASCRIPT: КОНФИГУРАЦИЯ, ЛОГИКА ИНТЕРФЕЙСА И A/B АУДИОПЛЕЕР
-       ========================================================================= -->
+  <!-- Выезжающая шторка FAQ / Тех. минимум -->
+  <div class="sheet-panel" id="docSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h2 class="sheet-title" id="docSheetTitle">FAQ / Условия</h2>
+      <button class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="doc-items" id="docSheetItems"></div>
+
+    <button class="cta-btn" onclick="directOrder()">
+      <span>Написать в личку</span>
+    </button>
+    <button class="secondary-link-btn" id="docExternalBtn">
+      <span>Открыть полную статью в Telegra.ph</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <line x1="10" y1="14" x2="21" y2="3"></line>
+      </svg>
+    </button>
+  </div>
+
   <script>
-    /**
-     * ЕДИНЫЙ КОНФИГ ПРИЛОЖЕНИЯ (РАСЧЁТЫ СТРОГО В РУБЛЯХ ₽)
-     */
+    // =========================================================================
+    // ЕДИНЫЙ БЛОК НАСТРОЕК
+    // =========================================================================
     const CONFIG = {
       telegramUsername: "moreswagthanyou",
-      botUsername: "@moreswagthanyou_bot",
-      avatarUrl: "", // Если пусто — отображается векторная эмблема студийных наушников
+      botUsername: "moreswagthanyou_bot",
+      brandTitle: "MORESWAGTHANYOU",
+      avatarUrl: "",
 
+      faqUrl: "https://telegra.ph/FAQ-07-18-18",
+      techUrl: "https://telegra.ph/TEHNICHESKIJ-MINIMUM-07-18",
+
+      // Услуги и пакетные предложения (только в рублях)
       services: [
         {
           id: "mix-master-beat",
           title: "Сведение и мастеринг",
           subtitle: "Бит одним файлом (WAV / MP3)",
-          sticker: "ПОПУЛЯРНО",
+          sticker: "Популярно",
           featured: true,
           isDiscount: false,
           numericRub: 3000,
-          priceRub: "3 000 ₽",
           turnaround: "2–4 дня",
-          description:
-            "Полная посадка вокала в готовый стерео-бит с сохранением энергии, читаемости текста и плотного коммерческого звучания под все стриминговые площадки.",
+          description: "Полная посадка вокала в готовый стерео-бит с сохранением энергии, читаемости текста и плотного коммерческого звучания под все стриминговые площадки.",
           features: [
             "Ручная коррекция нот (Melodyne) и настройка Auto-Tune",
-            "Хирургическая эквализация и чистка резонансов",
-            "Компрессия, сатурация и контроль сибилянтов",
+            "Хирургическая эквализация, чистка резонансов и коробочности",
+            "Многоступенчатая компрессия, сатурация и контроль сибилянтов",
             "Пространственная обработка (реверберация, дилеи, креативные эффекты)",
             "Финальный мастеринг под стандарты площадок (Spotify, Apple Music, VK, Яндекс)",
-            "2 круга бесплатных правок списком в рамках ТЗ"
+            "2 круга бесплатных правок по списку в рамках ТЗ"
           ]
         },
         {
@@ -1392,17 +1353,15 @@
           featured: false,
           isDiscount: false,
           numericRub: 5000,
-          priceRub: "5 000 ₽",
           turnaround: "3–5 дней",
-          description:
-            "Максимальный контроль над каждым инструментом бита и вокальными дорожками. Глубокая проработка баланса ударных, 808-баса и голоса.",
+          description: "Максимальный контроль над каждым инструментом бита и вокальными дорожками. Глубокая проработка микса, баланса ударных, 808-баса и голоса.",
           features: [
             "Полный баланс всех дорожек инструментала и вокальных партий",
             "Точный сайдчейн и склейка кика с 808-басом",
             "Расширение стереобазы и работа с планами микса",
-            "Детальный вокальный продакшн, ручной тюн и сатурация",
-            "Финальный мастеринг + версии Instrumental и Acapella по запросу",
-            "2 круга бесплатных правок списком в рамках ТЗ"
+            "Детальный вокальный продакшн, тюнинг и креативные фишки",
+            "Финальный мастеринг + версии Main, Instrumental и Acapella по запросу",
+            "2 круга бесплатных правок по списку"
           ]
         },
         {
@@ -1413,819 +1372,536 @@
           featured: false,
           isDiscount: false,
           numericRub: 1500,
-          priceRub: "1 500 ₽",
           turnaround: "1–2 дня",
-          description:
-            "Финальная полировка уже сведенного микса по громкости LUFS, частотному балансу и стереопанораме для чистого звучания на любых устройствах.",
+          description: "Финальная полировка уже сведенного микса по громкости, плотности и частотному балансу для одинаково уверенного звучания на любых устройствах.",
           features: [
-            "Тональная коррекция и M/S (Mid-Side) эквализация",
-            "Сатурация и склеивающая компрессия",
-            "Лимитирование под целевой LUFS без искажений и клиппинга",
-            "Проверка моно-совместимости и транслируемости"
+            "Тональная коррекция и контроль нижней середины (250–500 Гц)",
+            "Гармоническое насыщение и склейка микса",
+            "Лимитирование под целевой LUFS без искажений и пампинга",
+            "Выдача финального мастера в WAV 24-bit / 44.1 kHz и MP3 320 kbps"
           ]
         },
         {
           id: "package-ep",
           title: "Пакет EP (от 5 треков)",
-          subtitle: "Сведение и мастеринг релиза",
-          sticker: "",
+          subtitle: "Скидка 15% на весь релиз",
+          sticker: "Выгодно",
           featured: false,
           isDiscount: true,
-          discountBadge: "-15%",
-          stereoRub: 2550,
-          trackoutRub: 4250,
-          turnaround: "По графику релиза",
-          description:
-            "Выгодный пакет на мини-альбом от 5 композиций со скидкой 15%. Выберите формат исходников ниже, чтобы рассчитать точную стоимость за один трек.",
+          discountPercent: 15,
+          minTracks: 5,
+          turnaround: "от 7 дней",
+          description: "Единое цельное звучание всего мини-альбома со скидкой 15%. Выберите формат исходников ниже, чтобы рассчитать точную стоимость за 1 трек.",
           features: [
-            "Скидка 15% на каждый трек в составе EP (от 5 треков)",
-            "Сведение на бит — от 2 550 ₽ за трек (вместо 3 000 ₽)",
-            "Сведение по трекауту — от 4 250 ₽ за трек (вместо 5 000 ₽)",
-            "На треки с фитом действует стандартная надбавка +50%",
-            "Единое сквозное звучание всего релиза и 2 круга правок на каждый трек"
+            "Скидка 15% от базового прайса при заказе от 5 треков",
+            "Сквозной мастеринг релиза: одинаковая громкость и тембр между треками",
+            "Приоритетная очередь в работе и единый стиль вокальной цепочки",
+            "2 круга бесплатных правок на каждый трек"
           ]
         },
         {
           id: "package-album",
           title: "Пакет «Альбом» (от 10 треков)",
-          subtitle: "Полный цикл работы над альбомом",
-          sticker: "",
+          subtitle: "Максимальная выгода −30%",
+          sticker: "Макс. скидка",
           featured: false,
           isDiscount: true,
-          discountBadge: "-30%",
-          stereoRub: 2100,
-          trackoutRub: 3500,
-          turnaround: "Персональный график",
-          description:
-            "Максимальная скидка 30% на полноценный альбом от 10 треков. Выберите формат исходников ниже для расчёта стоимости за трек.",
+          discountPercent: 30,
+          minTracks: 10,
+          turnaround: "от 14 дней",
+          description: "Полноформатный лонгплей под ключ со скидкой 30%. Проработка драматургии альбома, переходов и единого коммерческого саунда от интро до аутро.",
           features: [
-            "Скидка 30% на каждый трек в составе альбома (от 10 треков)",
-            "Сведение на бит — от 2 100 ₽ за трек (вместо 3 000 ₽)",
-            "Сведение по трекауту — от 3 500 ₽ за трек (вместо 5 000 ₽)",
-            "На треки с фитом действует стандартная надбавка +50%",
-            "Целостный звук всего лонгплея и персональный график сдачи"
+            "Максимальная скидка 30% при заказе от 10 треков",
+            "Единая звуковая эстетика и сквозной мастеринг всего альбома",
+            "Подготовка концертных минусов (Instrumental / Show Mix) в подарок",
+            "Поэтапная сдача треков с возможностью правок по ходу работы"
           ]
         }
       ],
 
-      faq: {
-        badge: "УСЛОВИЯ РАБОТЫ",
-        title: "FAQ / Условия",
-        url: "https://telegra.ph/FAQ-07-18-18",
-        items: [
-          {
-            num: "01",
-            title: "Фит / доп. артист на треке (+50%)",
-            text: "При участии дополнительного вокалиста на треке стоимость выбранного тарифа увеличивается на +50% за каждого дополнительного артиста (увеличенный объём дорожек, ручного тюна и баланса вокалов)."
-          },
-          {
-            num: "02",
-            title: "Оплата и бронь слота",
-            text: "Работа начинается после проверки исходников и внесения предоплаты 50% переводом на карту российского банка или по СБП. Оставшиеся 50% оплачиваются после утверждения демо-микса перед отправкой финальных файлов."
-          },
-          {
-            num: "03",
-            title: "Сроки выполнения",
-            text: "2–4 дня на сингл (сведение на бит), 3–5 дней на трекаут, 1–2 дня на мастеринг. Сроки для EP и альбомов согласовываются по графику релиза."
-          },
-          {
-            num: "04",
-            title: "Правки и доп. версии",
-            text: "В стоимость входят 2 круга бесплатных правок структурированным списком с таймкодами в рамках ТЗ. Дополнительные версии Instrumental и Acapella предоставляются по запросу."
-          }
-        ]
-      },
+      // Раздел FAQ / Условия
+      faqItems: [
+        {
+          title: "Фит / дополнительный артист (+50%)",
+          text: "Если на треке больше одного вокалиста, к стоимости услуги добавляется +50% за каждого дополнительного артиста (отдельная чистка, тюнинг и посадка каждого голоса в микс)."
+        },
+        {
+          title: "Порядок оплаты",
+          text: "Работа начинается после 50% предоплаты (перевод на карту российского банка или по СБП). Вторые 50% оплачиваются после утверждения демо-версии перед отправкой финальных WAV-файлов."
+        },
+        {
+          title: "Сроки выполнения",
+          text: "Мастеринг — 1–2 дня, сведение на стерео-бит — 2–4 дня, трекаут — 3–5 дней. Срочное сведение за 24 часа обсуждается отдельно."
+        },
+        {
+          title: "Правки и референсы",
+          text: "В стоимость входят 2 круга бесплатных правок (отправляйте одним списком с таймкодами). Перед стартом обязательно прикрепите 1–2 референсных трека по желаемому звуку."
+        }
+      ],
 
-      techMin: {
-        badge: "ПОДГОТОВКА ИСХОДНИКОВ",
-        title: "Тех. минимум",
-        url: "https://telegra.ph/TEHNICHESKIJ-MINIMUM-07-18",
-        items: [
-          {
-            num: "01",
-            title: "Формат файлов: WAV 24-bit",
-            text: "Выгружайте все дорожки строго в WAV 24-bit (44.1 или 48 kHz) от начала проекта (0:00) без MP3-конвертаций для вокала."
-          },
-          {
-            num: "02",
-            title: "Чистые дорожки (DRY)",
-            text: "Отключите все эффекты, эквалайзеры, компрессоры, реверберацию, дилеи и лимитеры на вокале и мастере. Художественные эффекты допускаются только по согласованию (желательно приложить и чистый дубль)."
-          },
-          {
-            num: "03",
-            title: "Громкость / Headroom (-6 dB)",
-            text: "Пики дорожек должны находиться в районе -6 dB, без цифровых перегрузов и клиппинга."
-          },
-          {
-            num: "04",
-            title: "Порядок в архиве, BPM и Key",
-            text: "Понятно подпишите дорожки (Lead, Double, Adlibs, Beat), соберите их в один архив и обязательно укажите темп (BPM), тональность (Key) и 1–2 референс-трека."
-          }
-        ]
-      },
+      // Раздел Технический минимум
+      techItems: [
+        {
+          title: "Формат и частота дискретизации",
+          text: "Экспортируйте все дорожки строго в WAV 24-bit, 44.1 kHz (или 48 kHz — главное, чтобы все файлы были в одной частоте и одной длины от 0:00)."
+        },
+        {
+          title: "Сухие исходники без обработок",
+          text: "Отключайте реверберацию, дилеи, компрессоры и эквалайзеры на вокале перед выгрузкой. Если есть важный креативный эффект или Auto-Tune — приложите его отдельным дублем."
+        },
+        {
+          title: "Запас по громкости (Headroom)",
+          text: "Дорожки и бит не должны клиппировать (уходить в красный 0 dB). Оптимальный пиковый уровень на исходниках — от -6 dB до -3 dB."
+        },
+        {
+          title: "BPM, тональность и структура",
+          text: "Подпишите папки понятно (Lead, Double, Back, Adlibs, Beat) и укажите в названии архива точный BPM и тональность (Key) трека."
+        }
+      ],
 
-      /**
-       * ПРИМЕРЫ РАБОТ (ДО / ПОСЛЕ)
-       * Как загрузить свои треки:
-       * 1. Положите файлы рядом с index.html, например в папку ./audio/
-       * 2. Укажите пути:
-       *    beforeUrl: "./audio/track1_before.mp3",
-       *    afterUrl: "./audio/track1_after.mp3"
-       * Пока поля пустые "", используется встроенный Web Audio API демо-синтезатор.
-       */
+      // Подключенные 5 примеров работ из репозитория GitHub
       examples: [
         {
-          id: "ex-1",
-          title: "VISAMODE TYPE",
-          artist: "Dark Trap / Rage • 152 BPM • Cm",
-          tag: "Трекаут + Мастеринг",
-          durationSec: 20,
-          preset: "rage",
-          beforeUrl: "",
-          afterUrl: ""
+          id: "ex-guf",
+          title: "GUF",
+          subtitle: "Сведение вокала с битом и финальный мастеринг",
+          badge: "Сведение и мастеринг",
+          beforeUrl: "./guf_unmixed.mp3",
+          afterUrl: "./guf_mixed.mp3"
         },
         {
-          id: "ex-2",
-          title: "NO SLEEP IN MOSCOW",
-          artist: "Melodic Trap • 140 BPM • F#m",
-          tag: "Сведение на бит",
-          durationSec: 22,
-          preset: "melodic",
-          beforeUrl: "",
-          afterUrl: ""
+          id: "ex-more",
+          title: "MORE",
+          subtitle: "Тональный баланс, плотность и громкость под площадки",
+          badge: "Мастеринг",
+          beforeUrl: "./more_unmastered.mp3",
+          afterUrl: "./more_mastered.mp3"
         },
         {
-          id: "ex-3",
-          title: "NIGHT DRILL",
-          artist: "UK / NY Drill • 144 BPM • Dm",
-          tag: "Сведение + Мастеринг",
-          durationSec: 20,
-          preset: "drill",
-          beforeUrl: "",
-          afterUrl: ""
+          id: "ex-nanana",
+          title: "NANANA",
+          subtitle: "Чистка резонансов, работа с пространством и мастеринг",
+          badge: "Сведение и мастеринг",
+          beforeUrl: "./nanana_unmixed.mp3",
+          afterUrl: "./nanana_mixed.mp3"
+        },
+        {
+          id: "ex-nashifotki",
+          title: "NASHIFOTKI",
+          subtitle: "Посадка голоса в микс, тюнинг и коммерческий мастер",
+          badge: "Сведение и мастеринг",
+          beforeUrl: "./nashifotki_unmixed.mp3",
+          afterUrl: "./nashifotki_mixed.mp3"
+        },
+        {
+          id: "ex-ulitka",
+          title: "ULITKA",
+          subtitle: "Баланс вокальных дорожек, сатурация и финальный лимитинг",
+          badge: "Сведение и мастеринг",
+          beforeUrl: "./ulitka%20unmixed.mp3",
+          afterUrl: "./ulitka_mixed.mp3"
         }
       ]
     };
 
-    /* =========================================================================
-       TELEGRAM WEBAPP SDK SAFE INIT
-       ========================================================================= */
-    let tg = null;
-    try {
-      if (window.Telegram && window.Telegram.WebApp) {
-        tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand();
-        if (typeof tg.setHeaderColor === "function") {
-          tg.setHeaderColor("#09090B");
-        }
-        if (typeof tg.setBackgroundColor === "function") {
-          tg.setBackgroundColor("#09090B");
-        }
+    // =========================================================================
+    // ИНИЦИАЛИЗАЦИЯ TELEGRAM WEB APP
+    // =========================================================================
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor("#09090B");
+      if (tg.setBackgroundColor) tg.setBackgroundColor("#09090B");
+    }
+
+    function haptic(style = "light") {
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred(style);
       }
-    } catch (e) {
-      // Безопасный fallback при запуске в обычном браузере
     }
 
-    function triggerHaptic(style) {
-      try {
-        if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === "function") {
-          tg.HapticFeedback.impactOccurred(style || "light");
-        }
-      } catch (e) {}
-    }
-
-    /* =========================================================================
-       СОСТОЯНИЕ ИНТЕРФЕЙСА И РЕНДЕР УСЛУГ (ТОЛЬКО РУБЛИ)
-       ========================================================================= */
-    let activeTab = "services";
-    let currentModalService = null;
+    // =========================================================================
+    // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+    // =========================================================================
+    let activeService = null;
     let isFeatSelected = false;
-    let selectedPackageFormat = "stereo"; // 'stereo' | 'trackout'
+    let pkgFormat = "beat";
 
-    function formatRub(amount) {
-      const rounded = Math.round(amount);
-      return `${rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ₽`;
+    function formatRub(val) {
+      return Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
     }
 
-    function renderServicesList() {
-      const container = document.getElementById("services-list");
-      container.innerHTML = CONFIG.services
-        .map((service) => {
-          const stickerHtml = service.sticker
-            ? `<span class="sticker-badge">${service.sticker}</span>`
-            : "";
-
-          const rightHtml = service.isDiscount
-            ? `<span class="discount-pill">${service.discountBadge}</span>`
-            : `<span class="service-price">${service.priceRub}</span>`;
-
-          return `
-            <div class="service-card ${service.featured ? "featured-card" : ""}" role="button" tabindex="0" onclick="openServiceModal('${service.id}')">
-              ${stickerHtml}
-              <div class="service-info">
-                <h2 class="service-title">${service.title}</h2>
-                <p class="service-subtitle">${service.subtitle}</p>
-              </div>
-              <div class="service-right">
-                ${rightHtml}
-                <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
+    function initBrand() {
+      document.getElementById("brandName").textContent = CONFIG.brandTitle;
+      document.getElementById("botHandleText").textContent = "@" + CONFIG.botUsername;
+      if (CONFIG.avatarUrl && CONFIG.avatarUrl.trim() !== "") {
+        document.getElementById("avatarBox").innerHTML = `<img src="${CONFIG.avatarUrl}" alt="${CONFIG.brandTitle}">`;
+      }
     }
 
-    function switchTab(tab) {
-      if (activeTab === tab) return;
-      activeTab = tab;
-      triggerHaptic("light");
+    // =========================================================================
+    // РЕНДЕР КАРТОЧЕК УСЛУГ
+    // =========================================================================
+    function renderServices() {
+      const container = document.getElementById("servicesList");
+      container.innerHTML = "";
 
-      const servicesEl = document.getElementById("tab-services");
-      const portfolioEl = document.getElementById("tab-portfolio");
-      const navServices = document.getElementById("nav-services");
-      const navPortfolio = document.getElementById("nav-portfolio");
+      CONFIG.services.forEach(srv => {
+        const card = document.createElement("div");
+        card.className = "service-card" + (srv.featured ? " featured" : "");
+        card.onclick = () => openServiceSheet(srv.id);
 
-      if (tab === "services") {
-        servicesEl.classList.remove("hidden");
-        portfolioEl.classList.add("hidden");
-        navServices.classList.add("active");
-        navPortfolio.classList.remove("active");
-      } else {
-        portfolioEl.classList.remove("hidden");
-        servicesEl.classList.add("hidden");
-        navPortfolio.classList.add("active");
-        navServices.classList.remove("active");
-      }
+        const priceText = srv.isDiscount
+          ? `−${srv.discountPercent}%`
+          : formatRub(srv.numericRub);
 
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    /* =========================================================================
-       МОДАЛЬНЫЕ ОКНА: УСЛУГИ, ПАКЕТЫ, КАЛЬКУЛЯТОР +50%, FAQ И ТЕХ. МИНИМУМ
-       ========================================================================= */
-    function openServiceModal(serviceId) {
-      const service = CONFIG.services.find((s) => s.id === serviceId);
-      if (!service) return;
-
-      triggerHaptic("medium");
-      currentModalService = service;
-      isFeatSelected = false;
-      selectedPackageFormat = "stereo";
-
-      const featRow = document.getElementById("feat-toggle-container");
-      featRow.classList.remove("active");
-      featRow.setAttribute("aria-checked", "false");
-
-      const stickerEl = document.getElementById("modal-sticker");
-      if (service.sticker) {
-        stickerEl.textContent = service.sticker;
-        stickerEl.style.display = "inline-block";
-      } else if (service.isDiscount) {
-        stickerEl.textContent = `ВЫГОДА ${service.discountBadge}`;
-        stickerEl.style.display = "inline-block";
-      } else {
-        stickerEl.style.display = "none";
-      }
-
-      const formatBox = document.getElementById("package-format-box");
-      if (service.isDiscount) {
-        formatBox.classList.remove("hidden");
-        document.getElementById("fmt-stereo-btn").classList.add("active");
-        document.getElementById("fmt-trackout-btn").classList.remove("active");
-      } else {
-        formatBox.classList.add("hidden");
-      }
-
-      document.getElementById("modal-title").textContent = service.title;
-      document.getElementById("modal-turnaround").textContent = `⏱ Срок: ${service.turnaround}`;
-      document.getElementById("modal-desc").textContent = service.description;
-
-      document.getElementById("modal-features").innerHTML = service.features
-        .map(
-          (item) => `
-          <li class="checklist-li">
-            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        card.innerHTML = `
+          ${srv.sticker ? `<span class="service-sticker">${srv.sticker}</span>` : ""}
+          <div class="service-main">
+            <div class="service-title">${srv.title}</div>
+            <div class="service-meta">${srv.subtitle}</div>
+          </div>
+          <div class="service-right">
+            <span class="service-price ${srv.isDiscount ? "discount" : ""}">${priceText}</span>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
-            <span>${item}</span>
-          </li>
-        `
-        )
-        .join("");
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
 
-      updateServiceModalPricing();
-      document.getElementById("service-modal").classList.add("active");
+    // =========================================================================
+    // КАЛЬКУЛЯТОР И МОДАЛКА УСЛУГИ
+    // =========================================================================
+    function updateModalPricing() {
+      if (!activeService) return;
+      const mult = isFeatSelected ? 1.5 : 1;
+      const priceEl = document.getElementById("sheetServicePrice");
+
+      if (activeService.isDiscount) {
+        const base = pkgFormat === "beat" ? 3000 : 5000;
+        const discounted = base * (1 - activeService.discountPercent / 100) * mult;
+        priceEl.textContent = `${formatRub(discounted)} / трек (−${activeService.discountPercent}%)`;
+      } else {
+        const total = activeService.numericRub * mult;
+        priceEl.textContent = formatRub(total);
+      }
+    }
+
+    function openServiceSheet(serviceId) {
+      const srv = CONFIG.services.find(s => s.id === serviceId);
+      if (!srv) return;
+      haptic("light");
+
+      activeService = srv;
+      isFeatSelected = false;
+      pkgFormat = "beat";
+
+      document.getElementById("sheetServiceTitle").textContent = srv.title;
+      document.getElementById("sheetServiceTime").textContent = "Срок: " + srv.turnaround;
+      document.getElementById("sheetServiceDesc").textContent = srv.description;
+
+      const pkgSwitch = document.getElementById("pkgFormatSwitch");
+      if (srv.isDiscount) {
+        pkgSwitch.classList.remove("hidden");
+        document.getElementById("pkgFmtBeatBtn").classList.add("active");
+        document.getElementById("pkgFmtTrackoutBtn").classList.remove("active");
+      } else {
+        pkgSwitch.classList.add("hidden");
+      }
+
+      document.getElementById("featToggleRow").classList.remove("active");
+
+      const listEl = document.getElementById("sheetServiceFeatures");
+      listEl.innerHTML = srv.features.map(item => `
+        <li>
+          <span class="check-dot">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span>${item}</span>
+        </li>
+      `).join("");
+
+      updateModalPricing();
+
+      document.getElementById("sheetOrderBtn").onclick = () => {
+        haptic("medium");
+        let text = `Привет! Хочу заказать: ${srv.title}`;
+        if (srv.isDiscount) {
+          const fmtLabel = pkgFormat === "beat" ? "бит одним файлом" : "трекаут";
+          text += ` (${fmtLabel})`;
+        }
+        if (isFeatSelected) {
+          text += ` +50% за фит / доп. артиста`;
+        }
+        text += `. Итого: ${document.getElementById("sheetServicePrice").textContent}.`;
+        openTelegramChat(text);
+      };
+
+      document.getElementById("serviceBackdrop").classList.add("open");
+      document.getElementById("serviceSheet").classList.add("open");
     }
 
     function setPackageFormat(fmt) {
-      if (selectedPackageFormat === fmt) return;
-      selectedPackageFormat = fmt;
-      triggerHaptic("light");
-
-      document.getElementById("fmt-stereo-btn").classList.toggle("active", fmt === "stereo");
-      document.getElementById("fmt-trackout-btn").classList.toggle("active", fmt === "trackout");
-      updateServiceModalPricing();
+      haptic("light");
+      pkgFormat = fmt;
+      document.getElementById("pkgFmtBeatBtn").classList.toggle("active", fmt === "beat");
+      document.getElementById("pkgFmtTrackoutBtn").classList.toggle("active", fmt === "trackout");
+      updateModalPricing();
     }
 
-    function toggleFeatOption() {
-      if (!currentModalService) return;
+    function toggleFeatInModal() {
+      haptic("light");
       isFeatSelected = !isFeatSelected;
-      triggerHaptic("light");
-
-      const featRow = document.getElementById("feat-toggle-container");
-      featRow.classList.toggle("active", isFeatSelected);
-      featRow.setAttribute("aria-checked", isFeatSelected ? "true" : "false");
-
-      updateServiceModalPricing();
+      document.getElementById("featToggleRow").classList.toggle("active", isFeatSelected);
+      updateModalPricing();
     }
 
-    function updateServiceModalPricing() {
-      if (!currentModalService) return;
-      const service = currentModalService;
-      const multiplier = isFeatSelected ? 1.5 : 1;
+    // =========================================================================
+    // ШТОРКА FAQ И ТЕХНИЧЕСКОГО МИНИМУМА
+    // =========================================================================
+    function openDocSheet(type) {
+      haptic("light");
+      const isFaq = type === "faq";
+      document.getElementById("docSheetTitle").textContent = isFaq ? "FAQ / Условия работы" : "Технический минимум";
 
-      const priceEl = document.getElementById("modal-price");
-      const subEl = document.getElementById("feat-toggle-sub");
-      const ctaBtn = document.getElementById("modal-cta-btn");
+      const items = isFaq ? CONFIG.faqItems : CONFIG.techItems;
+      document.getElementById("docSheetItems").innerHTML = items.map((item, idx) => `
+        <div class="doc-item">
+          <h3 class="doc-item-title">
+            <span class="doc-item-num">0${idx + 1}</span>
+            <span>${item.title}</span>
+          </h3>
+          <p class="doc-item-text">${item.text}</p>
+        </div>
+      `).join("");
 
-      let finalPriceLabel = "";
-      let orderTitle = service.title;
-
-      if (service.isDiscount) {
-        const basePerTrack =
-          selectedPackageFormat === "stereo" ? service.stereoRub : service.trackoutRub;
-
-        const formatName = selectedPackageFormat === "stereo" ? "Бит одним файлом" : "Трекаут";
-        const calculatedPerTrack = formatRub(basePerTrack * multiplier);
-
-        finalPriceLabel = `от ${calculatedPerTrack} / трек (${service.discountBadge})`;
-        orderTitle = `${service.title} — ${formatName}`;
-
-        subEl.textContent = isFeatSelected
-          ? `Учтено +50% за фит (без фита: от ${formatRub(basePerTrack)} / трек)`
-          : "Добавить дополнительного вокалиста в расчёт (+50%)";
-      } else {
-        const baseVal = service.numericRub;
-        finalPriceLabel = formatRub(baseVal * multiplier);
-
-        subEl.textContent = isFeatSelected
-          ? `Учтено +50% за фит (базовая цена: ${formatRub(baseVal)})`
-          : "Добавить дополнительного вокалиста в расчёт (+50%)";
-      }
-
-      priceEl.textContent = finalPriceLabel;
-      ctaBtn.onclick = () => orderInTelegram(orderTitle, finalPriceLabel, isFeatSelected);
-    }
-
-    function openInfoModal(type) {
-      triggerHaptic("medium");
-      const data = type === "faq" ? CONFIG.faq : CONFIG.techMin;
-
-      document.getElementById("info-modal-badge").textContent = data.badge;
-      document.getElementById("info-modal-title").textContent = data.title;
-      document.getElementById("info-modal-ext-link").href = data.url;
-
-      document.getElementById("info-modal-list").innerHTML = data.items
-        .map(
-          (item) => `
-          <div class="info-item-card">
-            <div class="info-item-header">
-              <span class="info-item-num">${item.num}</span>
-              <span class="info-item-title">${item.title}</span>
-            </div>
-            <p class="info-item-text">${item.text}</p>
-          </div>
-        `
-        )
-        .join("");
-
-      document.getElementById("info-modal").classList.add("active");
-    }
-
-    function closeModal(modalId) {
-      triggerHaptic("light");
-      document.getElementById(modalId).classList.remove("active");
-    }
-
-    function handleBackdropClick(event, modalId) {
-      if (event.target.id === modalId) {
-        closeModal(modalId);
-      }
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeModal("service-modal");
-        closeModal("info-modal");
-      }
-    });
-
-    function openTelegramLinkSafe(url) {
-      try {
-        if (tg && typeof tg.openTelegramLink === "function") {
-          tg.openTelegramLink(url);
-          return;
+      const extBtn = document.getElementById("docExternalBtn");
+      extBtn.onclick = () => {
+        const url = isFaq ? CONFIG.faqUrl : CONFIG.techUrl;
+        if (tg && tg.openLink) {
+          tg.openLink(url);
+        } else {
+          window.open(url, "_blank");
         }
-      } catch (e) {}
+      };
 
-      window.open(url, "_blank", "noopener,noreferrer");
+      document.getElementById("serviceBackdrop").classList.add("open");
+      document.getElementById("docSheet").classList.add("open");
     }
 
-    function openDirectOrderChat() {
-      triggerHaptic("medium");
-      const cleanUser = CONFIG.telegramUsername.replace(/^@/, "").trim();
-      const message =
-        "Привет! Хочу обсудить заказ на сведение / мастеринг. Подскажи, пожалуйста, по свободным слотам и отправке исходников.";
-      const url = `https://t.me/${cleanUser}?text=${encodeURIComponent(message)}`;
-      openTelegramLinkSafe(url);
+    function closeSheets() {
+      document.getElementById("serviceBackdrop").classList.remove("open");
+      document.getElementById("serviceSheet").classList.remove("open");
+      document.getElementById("docSheet").classList.remove("open");
     }
 
-    function orderInTelegram(serviceName, priceText, isFeat) {
-      triggerHaptic("medium");
-      const cleanUser = CONFIG.telegramUsername.replace(/^@/, "").trim();
-      const featSuffix = isFeat ? ", +50% за фит / доп. артиста" : "";
-      const details = priceText ? ` (${priceText}${featSuffix})` : "";
-      const message = `Привет! Хочу оформить заказ: «${serviceName}»${details}. Подскажи по свободным слотам и отправке исходников.`;
-      const url = `https://t.me/${cleanUser}?text=${encodeURIComponent(message)}`;
-      openTelegramLinkSafe(url);
+    // =========================================================================
+    // ПЕРЕХОД В ЛИЧНЫЕ СООБЩЕНИЯ TELEGRAM
+    // =========================================================================
+    function openTelegramChat(message) {
+      const url = `https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(message)}`;
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
     }
 
-    /* =========================================================================
-       A/B АУДИОПЛЕЕР «ДО / ПОСЛЕ» (РЕАЛЬНЫЕ АУДИОФАЙЛЫ + WEB AUDIO ДЕМО-СИНТ)
-       ========================================================================= */
-    const playerState = {
-      activeId: null,
-      isPlaying: false,
-      modes: {},      // { [id]: 'after' | 'before' }
-      progress: {},   // { [id]: seconds }
-      timerId: null,
-      audioCtx: null,
-      synthLoopId: null,
-      stepIndex: 0,
-      beforeAudio: null,
-      afterAudio: null
-    };
+    function directOrder() {
+      haptic("medium");
+      openTelegramChat("Привет! Хочу обсудить сведение / мастеринг трека.");
+    }
+
+    // =========================================================================
+    // НАВИГАЦИЯ ПО ВКЛАДКАМ
+    // =========================================================================
+    function switchTab(tab) {
+      haptic("light");
+      const isServices = tab === "services";
+      document.getElementById("tabServices").classList.toggle("hidden", !isServices);
+      document.getElementById("tabExamples").classList.toggle("hidden", isServices);
+
+      document.getElementById("navServicesBtn").classList.toggle("active", isServices);
+      document.getElementById("navExamplesBtn").classList.toggle("active", !isServices);
+
+      if (isServices) stopAllAudio();
+    }
+
+    // =========================================================================
+    // A/B ПЛЕЕР "ДО / ПОСЛЕ"
+    // =========================================================================
+    const players = {};
+    let currentPlayingId = null;
 
     function formatTime(sec) {
-      const s = Math.max(0, Math.floor(sec || 0));
-      const mins = Math.floor(s / 60);
-      const secs = s % 60;
-      return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+      if (!sec || isNaN(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
     }
 
-    function renderExamplesList() {
-      const container = document.getElementById("examples-list");
-      container.innerHTML = CONFIG.examples
-        .map((ex) => {
-          if (!playerState.modes[ex.id]) playerState.modes[ex.id] = "after";
-          if (typeof playerState.progress[ex.id] !== "number") playerState.progress[ex.id] = 0;
+    function renderExamples() {
+      const container = document.getElementById("examplesList");
+      container.innerHTML = "";
 
-          const mode = playerState.modes[ex.id];
-          const isThisPlaying = playerState.activeId === ex.id && playerState.isPlaying;
-          const pct = Math.min(100, (playerState.progress[ex.id] / ex.durationSec) * 100);
+      CONFIG.examples.forEach(ex => {
+        const card = document.createElement("div");
+        card.className = "track-card";
+        card.innerHTML = `
+          <div class="track-top">
+            <div>
+              <h3 class="track-title">${ex.title}</h3>
+              <p class="track-sub">${ex.subtitle}</p>
+            </div>
+            <span class="track-badge">${ex.badge}</span>
+          </div>
 
-          return `
-            <article id="card-${ex.id}" class="track-card ${isThisPlaying ? "is-playing" : ""}">
-              <div class="track-top-row">
-                <div class="track-meta">
-                  <span class="track-tag">${ex.tag}</span>
-                  <h3 class="track-title">${ex.title}</h3>
-                  <div class="track-artist">${ex.artist}</div>
-                </div>
+          <div class="ab-switcher">
+            <button class="ab-btn" id="btnBefore-${ex.id}" onclick="setTrackMode('${ex.id}', 'before')">ДО (Исходник)</button>
+            <button class="ab-btn active-after" id="btnAfter-${ex.id}" onclick="setTrackMode('${ex.id}', 'after')">ПОСЛЕ (Мастер)</button>
+          </div>
 
-                <div class="ab-switch" role="group" aria-label="Сравнение До и После">
-                  <button
-                    id="ab-before-${ex.id}"
-                    class="ab-btn ${mode === "before" ? "active-before" : ""}"
-                    type="button"
-                    onclick="setExampleMode('${ex.id}', 'before')"
-                  >
-                    ДО
-                  </button>
-                  <button
-                    id="ab-after-${ex.id}"
-                    class="ab-btn ${mode === "after" ? "active-after" : ""}"
-                    type="button"
-                    onclick="setExampleMode('${ex.id}', 'after')"
-                  >
-                    ПОСЛЕ
-                  </button>
-                </div>
+          <div class="player-controls">
+            <button class="play-btn" id="playBtn-${ex.id}" onclick="togglePlay('${ex.id}')" aria-label="Воспроизвести">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+            </button>
+            <div class="progress-wrap">
+              <div class="progress-bar" onclick="seekTrack(event, '${ex.id}')">
+                <div class="progress-fill" id="progress-${ex.id}"></div>
               </div>
-
-              <div class="player-controls-row">
-                <button
-                  id="play-btn-${ex.id}"
-                  class="play-circle-btn"
-                  type="button"
-                  aria-label="${isThisPlaying ? "Пауза" : "Воспроизвести"}"
-                  onclick="togglePlayExample('${ex.id}')"
-                >
-                  ${
-                    isThisPlaying
-                      ? `<svg fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>`
-                      : `<svg fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`
-                  }
-                </button>
-
-                <div class="scrubber-block">
-                  <div class="progress-track" onclick="scrubExample(event, '${ex.id}')">
-                    <div
-                      id="prog-fill-${ex.id}"
-                      class="progress-fill ${mode === "before" ? "mode-before" : ""}"
-                      style="width: ${pct}%"
-                    ></div>
-                  </div>
-                  <div class="time-row">
-                    <span id="time-cur-${ex.id}">${formatTime(playerState.progress[ex.id])}</span>
-                    <span id="mode-lbl-${ex.id}" class="mode-status-label ${mode === "before" ? "is-raw" : ""}">
-                      ${mode === "after" ? "● MASTERED / ПОСЛЕ" : "○ RAW / ДО СВЕДЕНИЯ"}
-                    </span>
-                    <span>${formatTime(ex.durationSec)}</span>
-                  </div>
-                </div>
+              <div class="time-row">
+                <span id="curTime-${ex.id}">0:00</span>
+                <span id="durTime-${ex.id}">0:20</span>
               </div>
-            </article>
-          `;
-        })
-        .join("");
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+
+        const audioBefore = new Audio(ex.beforeUrl);
+        const audioAfter = new Audio(ex.afterUrl);
+        audioBefore.preload = "metadata";
+        audioAfter.preload = "metadata";
+
+        players[ex.id] = {
+          mode: "after",
+          playing: false,
+          audioBefore,
+          audioAfter,
+          timer: null
+        };
+
+        audioAfter.addEventListener("loadedmetadata", () => {
+          document.getElementById(`durTime-${ex.id}`).textContent = formatTime(audioAfter.duration);
+        });
+
+        const onEnded = () => stopTrack(ex.id);
+        audioBefore.addEventListener("ended", onEnded);
+        audioAfter.addEventListener("ended", onEnded);
+      });
     }
 
-    function stopAllAudio() {
-      if (playerState.timerId) {
-        clearInterval(playerState.timerId);
-        playerState.timerId = null;
-      }
-      if (playerState.synthLoopId) {
-        clearInterval(playerState.synthLoopId);
-        playerState.synthLoopId = null;
-      }
-      if (playerState.beforeAudio) {
-        playerState.beforeAudio.pause();
-        playerState.beforeAudio = null;
-      }
-      if (playerState.afterAudio) {
-        playerState.afterAudio.pause();
-        playerState.afterAudio = null;
-      }
-      playerState.isPlaying = false;
+    function setTrackMode(id, mode) {
+      const p = players[id];
+      if (!p || p.mode === mode) return;
+      haptic("light");
+
+      const prevMode = p.mode;
+      p.mode = mode;
+
+      document.getElementById(`btnBefore-${id}`).className = "ab-btn" + (mode === "before" ? " active-before" : "");
+      document.getElementById(`btnAfter-${id}`).className = "ab-btn" + (mode === "after" ? " active-after" : "");
+
+      const fromAudio = prevMode === "before" ? p.audioBefore : p.audioAfter;
+      const toAudio = mode === "before" ? p.audioBefore : p.audioAfter;
+      const t = fromAudio.currentTime;
+      fromAudio.pause();
+      toAudio.currentTime = t;
+      if (p.playing) toAudio.play();
     }
 
-    function togglePlayExample(id) {
-      const example = CONFIG.examples.find((e) => e.id === id);
-      if (!example) return;
-      triggerHaptic("medium");
+    function togglePlay(id) {
+      const p = players[id];
+      if (!p) return;
+      haptic("light");
 
-      if (playerState.activeId === id && playerState.isPlaying) {
-        stopAllAudio();
-        renderExamplesList();
+      if (p.playing) {
+        stopTrack(id);
         return;
       }
 
-      stopAllAudio();
-      playerState.activeId = id;
-      playerState.isPlaying = true;
-      if (playerState.progress[id] >= example.durationSec) {
-        playerState.progress[id] = 0;
+      if (currentPlayingId && currentPlayingId !== id) {
+        stopTrack(currentPlayingId);
       }
 
-      const hasRealFiles = Boolean(example.beforeUrl && example.afterUrl);
+      currentPlayingId = id;
+      p.playing = true;
+      updatePlayIcon(id, true);
 
-      if (hasRealFiles) {
-        startDualHtmlAudio(example);
-      } else {
-        startWebAudioDemo(example);
-      }
-
-      renderExamplesList();
+      const activeAudio = p.mode === "before" ? p.audioBefore : p.audioAfter;
+      activeAudio.play().catch(() => stopTrack(id));
+      p.timer = setInterval(() => {
+        const dur = activeAudio.duration || 1;
+        const pct = Math.min(100, (activeAudio.currentTime / dur) * 100);
+        document.getElementById(`progress-${id}`).style.width = pct + "%";
+        document.getElementById(`curTime-${id}`).textContent = formatTime(activeAudio.currentTime);
+      }, 120);
     }
 
-    function setExampleMode(id, mode) {
-      if (playerState.modes[id] === mode) return;
-      playerState.modes[id] = mode;
-      triggerHaptic("light");
-
-      // Если играют реальные HTML5 Audio дорожки — мгновенно переключаем громкость без сброса тайминга
-      if (playerState.activeId === id && playerState.isPlaying && playerState.beforeAudio && playerState.afterAudio) {
-        const syncTime =
-          mode === "after" ? playerState.beforeAudio.currentTime : playerState.afterAudio.currentTime;
-        playerState.beforeAudio.currentTime = syncTime;
-        playerState.afterAudio.currentTime = syncTime;
-        playerState.beforeAudio.volume = mode === "before" ? 1 : 0;
-        playerState.afterAudio.volume = mode === "after" ? 1 : 0;
+    function stopTrack(id) {
+      const p = players[id];
+      if (!p) return;
+      p.playing = false;
+      if (p.timer) {
+        clearInterval(p.timer);
+        p.timer = null;
       }
-
-      renderExamplesList();
+      p.audioBefore.pause();
+      p.audioAfter.pause();
+      updatePlayIcon(id, false);
+      if (currentPlayingId === id) currentPlayingId = null;
     }
 
-    function scrubExample(event, id) {
-      const example = CONFIG.examples.find((e) => e.id === id);
-      if (!example) return;
-
-      const rect = event.currentTarget.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-      const newSec = ratio * example.durationSec;
-
-      playerState.progress[id] = newSec;
-
-      if (playerState.activeId === id && playerState.beforeAudio && playerState.afterAudio) {
-        playerState.beforeAudio.currentTime = newSec;
-        playerState.afterAudio.currentTime = newSec;
-      }
-
-      updateSingleCardProgressUI(example);
+    function stopAllAudio() {
+      Object.keys(players).forEach(id => stopTrack(id));
     }
 
-    function updateSingleCardProgressUI(example) {
-      const fillEl = document.getElementById(`prog-fill-${example.id}`);
-      const curEl = document.getElementById(`time-cur-${example.id}`);
-      if (fillEl) {
-        const pct = Math.min(100, (playerState.progress[example.id] / example.durationSec) * 100);
-        fillEl.style.width = `${pct}%`;
-      }
-      if (curEl) {
-        curEl.textContent = formatTime(playerState.progress[example.id]);
+    function seekTrack(e, id) {
+      const p = players[id];
+      if (!p) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+
+      const activeAudio = p.mode === "before" ? p.audioBefore : p.audioAfter;
+      if (activeAudio.duration) {
+        const target = ratio * activeAudio.duration;
+        p.audioBefore.currentTime = target;
+        p.audioAfter.currentTime = target;
+        document.getElementById(`progress-${id}`).style.width = (ratio * 100) + "%";
+        document.getElementById(`curTime-${id}`).textContent = formatTime(target);
       }
     }
 
-    function startDualHtmlAudio(example) {
-      const mode = playerState.modes[example.id] || "after";
-      const startPos = playerState.progress[example.id] || 0;
-
-      const bAudio = new Audio(example.beforeUrl);
-      const aAudio = new Audio(example.afterUrl);
-      bAudio.preload = "auto";
-      aAudio.preload = "auto";
-
-      bAudio.currentTime = startPos;
-      aAudio.currentTime = startPos;
-      bAudio.volume = mode === "before" ? 1 : 0;
-      aAudio.volume = mode === "after" ? 1 : 0;
-
-      playerState.beforeAudio = bAudio;
-      playerState.afterAudio = aAudio;
-
-      Promise.all([bAudio.play(), aAudio.play()]).catch(() => {
-        startWebAudioDemo(example);
-      });
-
-      playerState.timerId = setInterval(() => {
-        if (!playerState.isPlaying || playerState.activeId !== example.id) return;
-        const activeAudio = playerState.modes[example.id] === "before" ? bAudio : aAudio;
-        playerState.progress[example.id] = activeAudio.currentTime;
-
-        if (activeAudio.ended || activeAudio.currentTime >= example.durationSec) {
-          playerState.progress[example.id] = 0;
-          stopAllAudio();
-          renderExamplesList();
-          return;
-        }
-        updateSingleCardProgressUI(example);
-      }, 100);
+    function updatePlayIcon(id, isPlaying) {
+      const btn = document.getElementById(`playBtn-${id}`);
+      if (!btn) return;
+      btn.innerHTML = isPlaying
+        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`
+        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
     }
 
-    /* Встроенный полифонический демо-синтезатор (демонстрирует разницу ДО / ПОСЛЕ) */
-    function startWebAudioDemo(example) {
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!playerState.audioCtx) {
-          playerState.audioCtx = new AudioContextClass();
-        }
-        if (playerState.audioCtx.state === "suspended") {
-          playerState.audioCtx.resume();
-        }
-      } catch (e) {}
-
-      playerState.stepIndex = 0;
-
-      const presets = {
-        rage: {
-          bpm: 152,
-          notes: [261.63, 311.13, 392.0, 311.13, 233.08, 311.13, 392.0, 466.16],
-          bass: [65.41, 65.41, 77.78, 58.27]
-        },
-        melodic: {
-          bpm: 140,
-          notes: [369.99, 440.0, 554.37, 493.88, 329.63, 440.0, 493.88, 659.25],
-          bass: [92.5, 92.5, 82.41, 73.42]
-        },
-        drill: {
-          bpm: 144,
-          notes: [293.66, 349.23, 440.0, 466.16, 293.66, 349.23, 523.25, 440.0],
-          bass: [73.42, 73.42, 58.27, 65.41]
-        }
-      };
-
-      const cfg = presets[example.preset] || presets.rage;
-      const stepMs = Math.round((60 / cfg.bpm / 2) * 1000);
-
-      const triggerSynthStep = () => {
-        if (!playerState.isPlaying || playerState.activeId !== example.id || !playerState.audioCtx) return;
-
-        const ctx = playerState.audioCtx;
-        const now = ctx.currentTime;
-        const isAfter = (playerState.modes[example.id] || "after") === "after";
-        const step = playerState.stepIndex++;
-
-        const masterGain = ctx.createGain();
-        masterGain.gain.setValueAtTime(isAfter ? 0.22 : 0.16, now);
-
-        const toneFilter = ctx.createBiquadFilter();
-        if (isAfter) {
-          toneFilter.type = "highshelf";
-          toneFilter.frequency.setValueAtTime(4500, now);
-          toneFilter.gain.setValueAtTime(4.5, now);
-        } else {
-          toneFilter.type = "lowpass";
-          toneFilter.frequency.setValueAtTime(1450, now);
-          toneFilter.Q.setValueAtTime(1.4, now);
-        }
-
-        const mudFilter = ctx.createBiquadFilter();
-        mudFilter.type = "peaking";
-        mudFilter.frequency.setValueAtTime(320, now);
-        mudFilter.Q.setValueAtTime(2.2, now);
-        mudFilter.gain.setValueAtTime(isAfter ? -4.5 : 7.5, now);
-
-        mudFilter.connect(toneFilter);
-        toneFilter.connect(masterGain);
-        masterGain.connect(ctx.destination);
-
-        const leadOsc = ctx.createOscillator();
-        const leadGain = ctx.createGain();
-        leadOsc.type = isAfter ? "sawtooth" : "triangle";
-        leadOsc.frequency.setValueAtTime(cfg.notes[step % cfg.notes.length], now);
-
-        leadGain.gain.setValueAtTime(0.001, now);
-        leadGain.gain.exponentialRampToValueAtTime(0.28, now + 0.015);
-        leadGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-
-        leadOsc.connect(leadGain);
-        leadGain.connect(mudFilter);
-        leadOsc.start(now);
-        leadOsc.stop(now + 0.24);
-
-        if (step % 2 === 0) {
-          const bassOsc = ctx.createOscillator();
-          const bassGain = ctx.createGain();
-          bassOsc.type = "sine";
-          const bassFreq = cfg.bass[Math.floor(step / 2) % cfg.bass.length];
-          bassOsc.frequency.setValueAtTime(bassFreq * 1.4, now);
-          bassOsc.frequency.exponentialRampToValueAtTime(bassFreq, now + 0.06);
-
-          bassGain.gain.setValueAtTime(0.001, now);
-          bassGain.gain.exponentialRampToValueAtTime(isAfter ? 0.55 : 0.32, now + 0.02);
-          bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-
-          bassOsc.connect(bassGain);
-          bassGain.connect(mudFilter);
-          bassOsc.start(now);
-          bassOsc.stop(now + 0.38);
-        }
-      };
-
-      triggerSynthStep();
-      playerState.synthLoopId = setInterval(triggerSynthStep, stepMs);
-
-      playerState.timerId = setInterval(() => {
-        if (!playerState.isPlaying || playerState.activeId !== example.id) return;
-        playerState.progress[example.id] = (playerState.progress[example.id] || 0) + 0.1;
-
-        if (playerState.progress[example.id] >= example.durationSec) {
-          playerState.progress[example.id] = 0;
-          stopAllAudio();
-          renderExamplesList();
-          return;
-        }
-        updateSingleCardProgressUI(example);
-      }, 100);
-    }
-
-    /* =========================================================================
-       ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
-       ========================================================================= */
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("bot-handle-footer").textContent = CONFIG.botUsername;
-
-      if (CONFIG.avatarUrl && CONFIG.avatarUrl.trim() !== "") {
-        const avatarContainer = document.getElementById("avatar-container");
-        const img = document.createElement("img");
-        img.src = CONFIG.avatarUrl;
-        img.alt = "Аватар студии";
-        img.onerror = () => {
-          img.remove();
-        };
-        avatarContainer.innerHTML = "";
-        avatarContainer.appendChild(img);
-      }
-
-      renderServicesList();
-      renderExamplesList();
-    });
+    // Старт
+    initBrand();
+    renderServices();
+    renderExamples();
   </script>
 </body>
 </html>
