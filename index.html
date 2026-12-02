@@ -2,60 +2,36 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#09090B" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MORESWAGTHANYOU — Сведение и мастеринг</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    /* =========================================================================
-       1. ДИЗАЙН-ТОКЕНЫ И ЦВЕТОВАЯ СИСТЕМА (better-colors + minimalist-ui)
-       ========================================================================= */
     :root {
-      /* Глубокие графитовые поверхности без глухого #000000 */
       --bg-base: #09090B;
       --bg-surface: #121215;
       --bg-surface-hover: #18181C;
       --bg-elevated: #1D1D22;
-      --bg-inset: #0C0C0F;
-
-      /* Границы и внутренние блики (meerzus-ui-polish) */
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
-      --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 
-      /* Типографическая контрастность */
       --text-primary: #F4F4F5;
       --text-secondary: #A1A1AA;
       --text-muted: #71717A;
 
-      /* Фирменный акцент */
       --crimson: #E60026;
       --crimson-dark: #9E001A;
       --orange-fire: #FF5500;
       --orange-glow: #FF6B1A;
 
-      /* Семантический статус доступности */
-      --status-online: #22C55E;
-      --status-online-bg: rgba(34, 197, 94, 0.12);
-      --status-online-border: rgba(34, 197, 94, 0.32);
-
-      /* Стикеры */
       --sticker-bg: #F4F4F5;
       --sticker-ink: #09090B;
 
-      /* Типографика и кривые физики (better-typography + emil-design-eng) */
-      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-display: 'Oswald', sans-serif;
-
-      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-
-      --nav-height: 82px;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --nav-height: 76px;
     }
 
     * {
@@ -69,13 +45,11 @@
       background-color: var(--bg-base);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      min-height: 100dvh;
+      min-height: 100vh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Атмосферное освещение и микро-зерно на фиксированном слое (GPU-friendly) */
     body::before {
       content: "";
       position: fixed;
@@ -83,9 +57,9 @@
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle at 86% 4%, rgba(230, 0, 38, 0.16), transparent 44%),
-        radial-gradient(circle at 10% 34%, rgba(255, 85, 0, 0.08), transparent 46%),
-        radial-gradient(circle at 82% 86%, rgba(230, 0, 38, 0.10), transparent 44%);
+        radial-gradient(circle at 85% 6%, rgba(230, 0, 38, 0.18), transparent 45%),
+        radial-gradient(circle at 12% 35%, rgba(255, 85, 0, 0.09), transparent 48%),
+        radial-gradient(circle at 80% 85%, rgba(230, 0, 38, 0.12), transparent 45%);
     }
 
     body::after {
@@ -94,45 +68,22 @@
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.03;
+      opacity: 0.035;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* =========================================================================
-       2. ОБОЛОЧКА И СЕТКА (better-layout)
-       ========================================================================= */
     .app-shell {
       position: relative;
       z-index: 2;
       max-width: 480px;
       margin: 0 auto;
-      min-height: 100dvh;
-      padding: calc(16px + var(--safe-top)) 16px calc(var(--nav-height) + var(--safe-bottom) + 28px);
+      min-height: 100vh;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(var(--nav-height) + 28px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
     }
 
-    /* Каскадное появление элементов (emil-design-eng) */
-    @keyframes itemEnter {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .stagger-item {
-      opacity: 0;
-      animation: itemEnter 320ms var(--ease-out) forwards;
-      animation-delay: calc(var(--stagger-idx, 0) * 35ms);
-    }
-
-    /* =========================================================================
-       3. ШАПКА ПРИЛОЖЕНИЯ
-       ========================================================================= */
+    /* Шапка */
     .topbar {
       display: flex;
       align-items: center;
@@ -153,9 +104,9 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(145deg, #1B1B20 0%, #101013 100%);
+      background: linear-gradient(135deg, #1A1A1E 0%, #101012 100%);
       border: 1.5px solid var(--crimson);
-      box-shadow: 0 0 18px rgba(230, 0, 38, 0.28), var(--surface-highlight);
+      box-shadow: 0 0 18px rgba(230, 0, 38, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -170,8 +121,8 @@
     }
 
     .avatar-box svg {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       color: var(--text-primary);
     }
 
@@ -183,7 +134,7 @@
 
     .brand-tag {
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--orange-glow);
@@ -196,24 +147,23 @@
       letter-spacing: 0.03em;
       color: var(--text-primary);
       line-height: 1.1;
-      margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Семантический зелёный индикатор статуса (better-colors) */
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 10px;
       border-radius: 999px;
-      background-color: var(--status-online-bg);
-      border: 1px solid var(--status-online-border);
+      background-color: rgba(230, 0, 38, 0.12);
+      border: 1px solid rgba(230, 0, 38, 0.35);
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--text-primary);
       flex-shrink: 0;
     }
@@ -222,22 +172,14 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background-color: var(--status-online);
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
-      animation: statusPulse 2.6s ease-in-out infinite;
+      background-color: var(--orange-fire);
+      box-shadow: 0 0 8px var(--orange-fire);
     }
 
-    @keyframes statusPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(0.88); }
-    }
-
-    /* =========================================================================
-       4. HERO-СЕКЦИЯ И ТИПОГРАФИКА (better-typography + critique-information-density)
-       ========================================================================= */
+    /* Заголовок секции */
     .hero-block {
-      margin-top: 20px;
-      margin-bottom: 16px;
+      margin-top: 18px;
+      margin-bottom: 14px;
     }
 
     .hero-kicker {
@@ -252,7 +194,7 @@
       padding: 3px 8px;
       border-radius: 4px;
       transform: rotate(-1deg);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       box-shadow: 2px 2px 0 var(--crimson);
     }
 
@@ -265,35 +207,29 @@
       line-height: 1.05;
       margin: 0 0 8px;
       color: var(--text-primary);
-      text-wrap: balance;
     }
 
     .hero-subtitle {
       font-size: 13.5px;
-      font-weight: 500;
-      line-height: 1.48;
+      line-height: 1.45;
       color: var(--text-secondary);
       margin: 0;
-      text-wrap: pretty;
     }
 
-    /* =========================================================================
-       5. БЫСТРЫЕ КНОПКИ FAQ И ТЕХ. МИНИМУМ (min-height >= 48px)
-       ========================================================================= */
+    /* Две кнопки FAQ и Тех. минимум */
     .info-pills-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .info-pill-btn {
-      min-height: 54px;
+      min-height: 48px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
-      box-shadow: var(--surface-highlight);
       border-radius: 14px;
-      padding: 11px 12px;
+      padding: 12px;
       color: var(--text-primary);
       display: flex;
       align-items: center;
@@ -301,35 +237,28 @@
       gap: 8px;
       cursor: pointer;
       text-align: left;
-      transition: transform 150ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .info-pill-btn:hover {
-        background-color: var(--bg-surface-hover);
-        border-color: rgba(230, 0, 38, 0.55);
-        transform: translateY(-1.5px);
-      }
-    }
-
-    .info-pill-btn:active {
-      transform: scale(0.975);
+    .info-pill-btn:hover, .info-pill-btn:active {
       background-color: var(--bg-surface-hover);
+      border-color: var(--crimson);
+      transform: translateY(-1px);
     }
 
     .info-pill-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .info-pill-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background-color: rgba(230, 0, 38, 0.13);
-      border: 1px solid rgba(230, 0, 38, 0.32);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: rgba(230, 0, 38, 0.14);
+      border: 1px solid rgba(230, 0, 38, 0.35);
       color: var(--orange-glow);
       display: flex;
       align-items: center;
@@ -352,7 +281,6 @@
 
     .info-pill-sub {
       font-size: 11px;
-      font-weight: 500;
       color: var(--text-muted);
       margin-top: 2px;
       white-space: nowrap;
@@ -360,21 +288,18 @@
       text-overflow: ellipsis;
     }
 
-    /* =========================================================================
-       6. КАРТОЧКИ УСЛУГ И ПАКЕТОВ
-       ========================================================================= */
+    /* Карточки услуг */
     .services-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .service-card {
       position: relative;
-      min-height: 68px;
+      min-height: 64px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      box-shadow: var(--surface-highlight);
       border-radius: 16px;
       padding: 16px;
       display: flex;
@@ -382,26 +307,19 @@
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
-      transition: transform 150ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .service-card:hover {
-        background-color: var(--bg-surface-hover);
-        border-color: rgba(255, 255, 255, 0.22);
-        transform: translateY(-1.5px);
-      }
-    }
-
-    .service-card:active {
-      transform: scale(0.975);
+    .service-card:hover, .service-card:active {
       background-color: var(--bg-surface-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
     }
 
     .service-card.featured {
       border-color: rgba(230, 0, 38, 0.55);
-      background: linear-gradient(145deg, #171215 0%, #121215 100%);
-      box-shadow: 0 8px 24px rgba(230, 0, 38, 0.12), inset 0 1px 0 rgba(255, 107, 26, 0.14);
+      background: linear-gradient(145deg, #161214 0%, #121215 100%);
+      box-shadow: 0 8px 24px rgba(230, 0, 38, 0.12);
     }
 
     .service-sticker {
@@ -428,18 +346,16 @@
     }
 
     .service-title {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--text-primary);
       line-height: 1.25;
-      text-wrap: balance;
     }
 
     .service-meta {
       font-size: 12px;
-      font-weight: 500;
       color: var(--text-secondary);
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .service-right {
@@ -454,56 +370,40 @@
       font-size: 19px;
       font-weight: 700;
       letter-spacing: 0.02em;
-      font-variant-numeric: tabular-nums;
       color: var(--text-primary);
       white-space: nowrap;
     }
 
     .service-price.discount {
       color: var(--orange-glow);
-      text-shadow: 0 0 14px rgba(255, 85, 0, 0.42);
+      text-shadow: 0 0 14px rgba(255, 85, 0, 0.45);
       font-size: 21px;
     }
 
     .chevron {
       color: var(--text-muted);
       flex-shrink: 0;
-      transition: transform 150ms var(--ease-out), color 150ms var(--ease-out);
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .service-card:hover .chevron,
-      .feat-notice-card:hover .chevron {
-        transform: translateX(2px);
-        color: var(--text-primary);
-      }
-    }
-
-    /* Плашка +50% за фит / доп. артиста */
+    /* Плашка +50% за фит */
     .feat-notice-card {
-      margin-top: 16px;
-      min-height: 58px;
-      background: linear-gradient(135deg, rgba(230, 0, 38, 0.15) 0%, rgba(255, 85, 0, 0.07) 100%);
-      border: 1px solid rgba(230, 0, 38, 0.42);
-      box-shadow: var(--surface-highlight);
+      margin-top: 14px;
+      min-height: 54px;
+      background: linear-gradient(135deg, rgba(230, 0, 38, 0.16) 0%, rgba(255, 85, 0, 0.08) 100%);
+      border: 1px solid rgba(230, 0, 38, 0.45);
       border-radius: 14px;
       padding: 13px 15px;
       display: flex;
       align-items: center;
       gap: 12px;
       cursor: pointer;
-      transition: transform 150ms var(--ease-out), border-color 180ms var(--ease-out);
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .feat-notice-card:hover {
-        border-color: var(--orange-glow);
-        transform: translateY(-1.5px);
-      }
-    }
-
-    .feat-notice-card:active {
-      transform: scale(0.975);
+    .feat-notice-card:hover, .feat-notice-card:active {
+      border-color: var(--orange-glow);
+      box-shadow: 0 6px 20px rgba(230, 0, 38, 0.22);
+      transform: translateY(-1px);
     }
 
     .feat-notice-badge {
@@ -513,7 +413,6 @@
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.04em;
-      font-variant-numeric: tabular-nums;
       padding: 4px 8px;
       border-radius: 6px;
       box-shadow: 2px 2px 0 var(--crimson);
@@ -537,56 +436,104 @@
 
     .feat-notice-sub {
       font-size: 11.5px;
-      font-weight: 500;
       color: var(--text-secondary);
       margin-top: 2px;
     }
 
-    /* Главная контрастная кнопка "Написать и заказать" */
+    /* Большая контрастная кнопка "Написать и заказать" */
     .quick-order-btn {
-      margin-top: 18px;
-      width: 100%;
+      margin-top: 16px;
       min-height: 52px;
+      width: 100%;
       border: none;
       border-radius: 999px;
       padding: 15px 20px;
-      background: linear-gradient(135deg, #F4F4F5 0%, #DCDCE0 100%);
+      background: linear-gradient(135deg, #F4F4F5 0%, #D4D4D8 100%);
       color: #09090B;
       font-family: var(--font-sans);
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 15.5px;
+      font-weight: 700;
       letter-spacing: 0.01em;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 #FFFFFF;
-      transition: transform 140ms var(--ease-out), opacity 160ms var(--ease-out);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .quick-order-btn:hover {
-        transform: translateY(-1.5px);
-      }
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.2);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
     .quick-order-btn:active {
-      transform: scale(0.975);
+      transform: scale(0.985);
+    }
+
+    /* Компактный тизер отзывов на вкладке Услуги */
+    .reviews-teaser-card {
+      margin-top: 14px;
+      min-height: 54px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .reviews-teaser-card:hover, .reviews-teaser-card:active {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--crimson);
+      transform: translateY(-1px);
+    }
+
+    .reviews-teaser-badge {
+      background-color: var(--sticker-bg);
+      color: var(--sticker-ink);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 5px;
+      box-shadow: 2px 2px 0 var(--crimson);
+      flex-shrink: 0;
+    }
+
+    .reviews-teaser-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .reviews-teaser-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .reviews-teaser-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Блок "Способы оплаты" */
     .payment-box {
-      margin-top: 18px;
+      margin-top: 14px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      box-shadow: var(--surface-highlight);
       border-radius: 18px;
       padding: 16px;
     }
 
     .payment-box-title {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-primary);
       margin: 0 0 12px;
@@ -612,11 +559,11 @@
     }
 
     .payment-icon {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       background-color: rgba(230, 0, 38, 0.12);
-      border: 1px solid rgba(230, 0, 38, 0.28);
+      border: 1px solid rgba(230, 0, 38, 0.3);
       color: var(--orange-glow);
       display: flex;
       align-items: center;
@@ -624,9 +571,7 @@
       flex-shrink: 0;
     }
 
-    /* =========================================================================
-       7. ВКЛАДКА "ПРИМЕРЫ" — БЕСШОВНЫЙ A/B ПЛЕЕР
-       ========================================================================= */
+    /* Вкладка "Примеры" — A/B плеер */
     .examples-list {
       display: flex;
       flex-direction: column;
@@ -636,34 +581,116 @@
     .track-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      box-shadow: var(--surface-highlight);
       border-radius: 16px;
       padding: 16px;
-      transition: border-color 200ms var(--ease-out);
-    }
-
-    .track-card.is-playing {
-      border-color: rgba(255, 107, 26, 0.45);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .track-card.release-highlight {
-      border-color: rgba(230, 0, 38, 0.48);
-      background: linear-gradient(145deg, #161215 0%, #121215 100%);
+      border-color: rgba(230, 0, 38, 0.45);
+      background: linear-gradient(145deg, #151214 0%, #121215 100%);
+    }
+
+    .track-card.pulse-focus {
+      border-color: var(--orange-glow);
+      box-shadow: 0 0 0 2px rgba(255, 107, 26, 0.35), 0 10px 28px rgba(230, 0, 38, 0.28);
+    }
+
+    .track-card.is-playing {
+      border-color: rgba(255, 107, 26, 0.7);
+      box-shadow: 0 8px 26px rgba(230, 0, 38, 0.2);
     }
 
     .track-top {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 13px;
     }
 
-    .track-title-row {
+    .track-cover {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 11px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background-color: #1A1A20;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .track-card.is-playing .track-cover {
+      border-color: var(--orange-glow);
+      box-shadow: 0 0 16px rgba(230, 0, 38, 0.48);
+    }
+
+    .track-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-fallback {
+      width: 100%;
+      height: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+    }
+
+    .cover-eq-badge {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: rgba(9, 9, 11, 0.85);
+      border: 1px solid rgba(255, 107, 26, 0.6);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px 3px;
+    }
+
+    .track-card.is-playing .cover-eq-badge {
+      display: flex;
+    }
+
+    .eq-bar {
+      width: 2px;
+      background: linear-gradient(180deg, var(--orange-glow), var(--crimson));
+      border-radius: 1px;
+      animation: eqBounce 0.6s ease-in-out infinite alternate;
+    }
+
+    .eq-bar:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .eq-bar:nth-child(3) {
+      animation-delay: 0.35s;
+    }
+
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      100% { height: 10px; }
+    }
+
+    .track-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
     }
 
     .track-title {
@@ -671,65 +698,31 @@
       font-weight: 700;
       color: var(--text-primary);
       margin: 0;
-      line-height: 1.25;
-      text-wrap: balance;
-    }
-
-    /* Живой индикатор эквалайзера при воспроизведении */
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-      opacity: 0;
-      transform: scale(0.9);
-      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
-      flex-shrink: 0;
-    }
-
-    .track-card.is-playing .eq-bars {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .eq-bars span {
-      width: 2.5px;
-      height: 100%;
-      border-radius: 2px;
-      background-color: var(--orange-glow);
-      transform-origin: bottom;
-    }
-
-    .track-card.is-playing .eq-bars span:nth-child(1) {
-      animation: eqBounce 0.65s ease-in-out infinite alternate;
-    }
-    .track-card.is-playing .eq-bars span:nth-child(2) {
-      animation: eqBounce 0.48s ease-in-out 0.15s infinite alternate;
-    }
-    .track-card.is-playing .eq-bars span:nth-child(3) {
-      animation: eqBounce 0.58s ease-in-out 0.3s infinite alternate;
-    }
-
-    @keyframes eqBounce {
-      0% { transform: scaleY(0.25); }
-      100% { transform: scaleY(1); }
+      line-height: 1.22;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .track-sub {
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 11.5px;
       color: var(--text-secondary);
       margin: 0;
-      line-height: 1.38;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .track-badge {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 4px 8px;
-      border-radius: 6px;
+      padding: 2px 7px;
+      border-radius: 5px;
       background-color: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text-secondary);
@@ -747,15 +740,15 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background-color: var(--bg-inset);
+      background-color: #0B0B0D;
       padding: 4px;
-      border-radius: 12px;
+      border-radius: 10px;
       border: 1px solid var(--border-subtle);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .ab-btn {
-      min-height: 44px;
+      min-height: 36px;
       border: none;
       background: transparent;
       color: var(--text-secondary);
@@ -765,25 +758,20 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       padding: 8px 10px;
-      border-radius: 8px;
+      border-radius: 7px;
       cursor: pointer;
-      transition: transform 130ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out);
-    }
-
-    .ab-btn:active {
-      transform: scale(0.97);
+      transition: all 0.18s ease;
     }
 
     .ab-btn.active-before {
       background-color: #27272A;
       color: var(--text-primary);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .ab-btn.active-after {
       background: linear-gradient(135deg, var(--crimson) 0%, var(--orange-fire) 100%);
       color: #FFFFFF;
-      box-shadow: 0 4px 14px rgba(230, 0, 38, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 14px rgba(230, 0, 38, 0.4);
     }
 
     .player-controls {
@@ -805,36 +793,27 @@
       cursor: pointer;
       flex-shrink: 0;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-      transition: transform 140ms var(--ease-out);
+      transition: transform 0.15s ease;
     }
 
     .play-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.94);
     }
 
     .progress-wrap {
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 2px;
-    }
-
-    /* Увеличенная 28px зона касания для удобной перемотки пальцем (better-layout) */
-    .progress-hit-area {
-      width: 100%;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      cursor: pointer;
-      touch-action: none;
+      gap: 6px;
     }
 
     .progress-bar {
       width: 100%;
-      height: 6px;
+      height: 8px;
       border-radius: 999px;
-      background-color: rgba(255, 255, 255, 0.11);
+      background-color: rgba(255, 255, 255, 0.1);
       overflow: hidden;
+      cursor: pointer;
       position: relative;
     }
 
@@ -843,34 +822,197 @@
       width: 0%;
       background: linear-gradient(90deg, var(--crimson) 0%, var(--orange-fire) 100%);
       border-radius: 999px;
-      transition: width 100ms linear;
+      transition: width 0.1s linear;
     }
 
     .time-row {
       display: flex;
       justify-content: space-between;
       font-size: 11px;
-      font-weight: 600;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
 
-    /* Компактная сноска о студийной практике внизу списка примеров */
-    .practice-footnote {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background-color: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      font-size: 12px;
-      line-height: 1.48;
-      color: var(--text-muted);
-      text-wrap: pretty;
+    /* =====================================================================
+       СЕКЦИЯ "ОТЗЫВЫ И КЕЙСЫ" (Горизонтальная свайп-карусель)
+       ===================================================================== */
+    .reviews-section {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
     }
 
-    /* =========================================================================
-       8. НИЖНЯЯ НАВИГАЦИЯ (TMA SAFE AREA)
-       ========================================================================= */
+    .reviews-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .reviews-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      line-height: 1.05;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .reviews-swipe-hint {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .reviews-carousel {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin: 0 -16px;
+      padding: 2px 16px 6px;
+    }
+
+    .reviews-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .review-card {
+      flex: 0 0 85%;
+      max-width: 85%;
+      scroll-snap-align: start;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-card.highlight-case {
+      border-color: rgba(230, 0, 38, 0.42);
+      background: linear-gradient(155deg, #161214 0%, #121215 100%);
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .review-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .review-cover {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: #1A1A20;
+    }
+
+    .review-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .review-author-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .review-author {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .review-release {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .review-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--orange-glow);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .review-quote {
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .review-action-btn {
+      min-height: 44px;
+      width: 100%;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .review-action-btn:hover, .review-action-btn:active {
+      border-color: var(--crimson);
+      background-color: var(--bg-surface-hover);
+    }
+
+    .review-action-btn.listen-linked {
+      border-color: rgba(230, 0, 38, 0.45);
+      background: linear-gradient(135deg, rgba(230, 0, 38, 0.16) 0%, rgba(255, 85, 0, 0.1) 100%);
+      color: var(--text-primary);
+    }
+
+    /* Нижняя навигация */
     .bottom-dock {
       position: fixed;
       left: 0;
@@ -878,10 +1020,10 @@
       bottom: 0;
       z-index: 30;
       background: rgba(9, 9, 11, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border-subtle);
-      padding: 8px 16px calc(10px + var(--safe-bottom));
+      padding: 8px 16px calc(10px + env(safe-area-inset-bottom, 0px));
     }
 
     .dock-inner {
@@ -904,28 +1046,23 @@
       min-height: 44px;
       background: transparent;
       border: 1px solid transparent;
-      border-radius: 12px;
-      padding: 8px 12px;
+      border-radius: 10px;
+      padding: 8px 10px;
       color: var(--text-muted);
       font-family: var(--font-sans);
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
       cursor: pointer;
-      transition: transform 140ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
-    }
-
-    .dock-tab:active {
-      transform: scale(0.97);
+      transition: all 0.18s ease;
     }
 
     .dock-tab.active {
       background-color: var(--bg-surface);
       border-color: rgba(230, 0, 38, 0.45);
-      box-shadow: var(--surface-highlight);
       color: var(--text-primary);
     }
 
@@ -935,14 +1072,11 @@
 
     .bot-handle {
       font-size: 11px;
-      font-weight: 500;
       color: var(--text-muted);
       letter-spacing: 0.02em;
     }
 
-    /* =========================================================================
-       9. ВЫЕЗЖАЮЩИЕ ШТОРКИ (meerzus-ui-polish + emil-design-eng swipe)
-       ========================================================================= */
+    /* Выезжающие шторки (Bottom Sheets) */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -952,7 +1086,7 @@
       -webkit-backdrop-filter: blur(4px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 220ms var(--ease-out);
+      transition: opacity 0.22s ease;
     }
 
     .sheet-backdrop.open {
@@ -968,38 +1102,27 @@
       z-index: 60;
       max-width: 480px;
       margin: 0 auto;
-      max-height: 88dvh;
+      max-height: 88vh;
       overflow-y: auto;
-      overscroll-behavior: contain;
       background-color: #131317;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 22px 22px 0 0;
-      padding: 12px 18px calc(26px + var(--safe-bottom));
+      padding: 12px 18px calc(26px + env(safe-area-inset-bottom, 0px));
       transform: translateY(100%);
-      transition: transform 320ms var(--ease-drawer);
-      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.7);
     }
 
     .sheet-panel.open {
       transform: translateY(0);
     }
 
-    .sheet-panel.dragging {
-      transition: none !important;
-    }
-
-    .sheet-drag-zone {
-      padding: 4px 0 12px;
-      cursor: grab;
-      touch-action: none;
-    }
-
     .sheet-handle {
       width: 38px;
       height: 4px;
       border-radius: 999px;
-      background-color: rgba(255, 255, 255, 0.22);
-      margin: 0 auto;
+      background-color: rgba(255, 255, 255, 0.2);
+      margin: 0 auto 14px;
     }
 
     .sheet-header {
@@ -1018,12 +1141,11 @@
       letter-spacing: 0.02em;
       margin: 0;
       line-height: 1.1;
-      text-wrap: balance;
     }
 
     .sheet-close {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border-subtle);
       background-color: var(--bg-elevated);
@@ -1033,12 +1155,6 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 140ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out);
-    }
-
-    .sheet-close:active {
-      transform: scale(0.92);
-      color: var(--text-primary);
     }
 
     .sheet-price-row {
@@ -1049,19 +1165,11 @@
       flex-wrap: wrap;
     }
 
-    /* Эффект blur-swap при смене цены (meerzus-ui-polish) */
     .sheet-price-tag {
       font-family: var(--font-display);
       font-size: 26px;
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
       color: var(--orange-glow);
-      transition: filter 140ms var(--ease-out), opacity 140ms var(--ease-out);
-    }
-
-    .sheet-price-tag.price-morphing {
-      filter: blur(3px);
-      opacity: 0.6;
     }
 
     .sheet-turnaround {
@@ -1069,26 +1177,23 @@
       font-weight: 600;
       color: var(--text-secondary);
       background-color: var(--bg-elevated);
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--border-subtle);
     }
 
     .sheet-desc {
       font-size: 13.5px;
-      font-weight: 500;
       line-height: 1.55;
       color: var(--text-secondary);
       margin: 0 0 16px;
-      text-wrap: pretty;
     }
 
-    /* Переключатель формата пакета (Бит / Трекаут) */
     .pkg-format-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background-color: var(--bg-inset);
+      background-color: #0B0B0D;
       padding: 4px;
       border-radius: 12px;
       border: 1px solid var(--border-subtle);
@@ -1096,33 +1201,27 @@
     }
 
     .pkg-fmt-btn {
-      min-height: 44px;
-      border: 1px solid transparent;
+      min-height: 40px;
+      border: none;
       background: transparent;
       color: var(--text-secondary);
       font-family: var(--font-sans);
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 9px 8px;
       border-radius: 9px;
       cursor: pointer;
-      transition: transform 130ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out);
-    }
-
-    .pkg-fmt-btn:active {
-      transform: scale(0.975);
+      transition: all 0.16s ease;
     }
 
     .pkg-fmt-btn.active {
       background-color: var(--bg-elevated);
       color: var(--text-primary);
-      border-color: rgba(255, 255, 255, 0.14);
-      box-shadow: var(--surface-highlight);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    /* Интерактивный переключатель Фит / доп. артист (+50%) */
     .feat-toggle-row {
-      min-height: 58px;
+      min-height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1134,11 +1233,7 @@
       margin-bottom: 14px;
       cursor: pointer;
       user-select: none;
-      transition: transform 140ms var(--ease-out), border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
-    }
-
-    .feat-toggle-row:active {
-      transform: scale(0.98);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .feat-toggle-row.active {
@@ -1160,7 +1255,6 @@
 
     .feat-toggle-sub {
       font-size: 11.5px;
-      font-weight: 500;
       color: var(--text-secondary);
       margin-top: 2px;
     }
@@ -1171,7 +1265,7 @@
       height: 24px;
       border-radius: 999px;
       background-color: rgba(255, 255, 255, 0.14);
-      transition: background-color 220ms var(--ease-out);
+      transition: background-color 0.22s ease;
       flex-shrink: 0;
     }
 
@@ -1188,7 +1282,7 @@
       height: 18px;
       border-radius: 50%;
       background-color: var(--sticker-bg);
-      transition: transform 240ms var(--ease-drawer);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
     }
 
@@ -1196,7 +1290,6 @@
       transform: translateX(20px);
     }
 
-    /* Блок "Пак доп. версий" в шторке */
     .addons-box {
       background-color: #0E0E12;
       border: 1px solid var(--border-subtle);
@@ -1223,8 +1316,7 @@
 
     .addons-hint {
       font-size: 11px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
+      font-weight: 600;
       color: var(--orange-glow);
     }
 
@@ -1246,11 +1338,7 @@
       border: 1px solid rgba(255, 255, 255, 0.07);
       cursor: pointer;
       user-select: none;
-      transition: transform 130ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
-    }
-
-    .addon-item:active {
-      transform: scale(0.98);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
     }
 
     .addon-item.selected {
@@ -1275,7 +1363,7 @@
       justify-content: center;
       flex-shrink: 0;
       color: transparent;
-      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+      transition: all 0.15s ease;
     }
 
     .addon-item.selected .addon-checkbox {
@@ -1292,23 +1380,21 @@
 
     .addon-name {
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-primary);
       line-height: 1.25;
     }
 
     .addon-sub {
       font-size: 11px;
-      font-weight: 500;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .addon-price {
       font-family: var(--font-display);
       font-size: 14px;
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
       color: var(--text-secondary);
       white-space: nowrap;
       flex-shrink: 0;
@@ -1349,8 +1435,7 @@
       align-items: flex-start;
       gap: 9px;
       font-size: 13px;
-      font-weight: 500;
-      line-height: 1.42;
+      line-height: 1.4;
       color: var(--text-primary);
     }
 
@@ -1368,11 +1453,11 @@
     }
 
     .cta-btn {
-      width: 100%;
       min-height: 50px;
+      width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 14px 18px;
+      padding: 15px 18px;
       background: linear-gradient(135deg, var(--crimson) 0%, var(--orange-fire) 100%);
       color: #FFFFFF;
       font-family: var(--font-display);
@@ -1385,18 +1470,18 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 8px 24px rgba(230, 0, 38, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      transition: transform 140ms var(--ease-out);
+      box-shadow: 0 8px 24px rgba(230, 0, 38, 0.38);
+      transition: transform 0.15s ease;
     }
 
     .cta-btn:active {
-      transform: scale(0.975);
+      transform: scale(0.985);
     }
 
     .secondary-link-btn {
       margin-top: 10px;
-      width: 100%;
       min-height: 44px;
+      width: 100%;
       border: 1px solid var(--border-strong);
       border-radius: 12px;
       padding: 12px 16px;
@@ -1410,15 +1495,8 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 140ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
     }
 
-    .secondary-link-btn:active {
-      transform: scale(0.98);
-      color: var(--text-primary);
-    }
-
-    /* Элементы FAQ и Тех. минимума в шторке */
     .doc-items {
       display: flex;
       flex-direction: column;
@@ -1446,7 +1524,6 @@
     .doc-item-num {
       font-family: var(--font-display);
       font-size: 11px;
-      font-variant-numeric: tabular-nums;
       background-color: var(--crimson);
       color: #FFFFFF;
       padding: 1px 6px;
@@ -1455,55 +1532,13 @@
 
     .doc-item-text {
       font-size: 12.5px;
-      font-weight: 500;
       line-height: 1.48;
       color: var(--text-secondary);
       margin: 0;
-      text-wrap: pretty;
-    }
-
-    /* Ненавязчивое уведомление (замена alert() для ошибок загрузки аудио в превью) */
-    .toast-pill {
-      position: fixed;
-      left: 50%;
-      bottom: calc(var(--nav-height) + var(--safe-bottom) + 12px);
-      transform: translate(-50%, 16px);
-      z-index: 80;
-      max-width: calc(100vw - 32px);
-      background-color: #1D1D22;
-      border: 1px solid rgba(255, 107, 26, 0.45);
-      color: var(--text-primary);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 10px 14px;
-      border-radius: 12px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
-      text-align: center;
-    }
-
-    .toast-pill.visible {
-      opacity: 1;
-      transform: translate(-50%, 0);
     }
 
     .hidden {
       display: none !important;
-    }
-
-    /* Снижение анимаций для пользователей с prefers-reduced-motion */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .stagger-item {
-        opacity: 1;
-        transform: none;
-      }
     }
   </style>
 </head>
@@ -1513,17 +1548,17 @@
     <header class="topbar">
       <div class="brand">
         <div class="avatar-box" id="avatarBox">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
             <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
           </svg>
         </div>
         <div class="brand-info">
-          <span class="brand-tag">MIXING &amp; MASTERING</span>
+          <span class="brand-tag">MIXING & MASTERING</span>
           <span class="brand-name" id="brandName">MORESWAGTHANYOU</span>
         </div>
       </div>
-      <div class="status-pill" role="status">
+      <div class="status-pill">
         <span class="status-dot"></span>
         <span>Принимаю заказы</span>
       </div>
@@ -1534,15 +1569,15 @@
       <section class="hero-block">
         <span class="hero-kicker">ПРАЙС-ЛИСТ 2026</span>
         <h1 class="hero-title">Услуги и цены</h1>
-        <p class="hero-subtitle">Нажмите на тариф, чтобы рассчитать фит, добавить доп. версии и посмотреть состав работ.</p>
+        <p class="hero-subtitle">Нажмите на карточку тарифа, чтобы посмотреть состав работ, добавить доп. версии или рассчитать фит.</p>
       </section>
 
       <!-- Две быстрые кнопки FAQ и Тех. минимум -->
       <div class="info-pills-grid">
-        <button type="button" class="info-pill-btn" onclick="openDocSheet('faq')">
+        <button class="info-pill-btn" onclick="openDocSheet('faq')">
           <div class="info-pill-left">
             <div class="info-pill-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
@@ -1555,10 +1590,10 @@
           </div>
         </button>
 
-        <button type="button" class="info-pill-btn" onclick="openDocSheet('tech')">
+        <button class="info-pill-btn" onclick="openDocSheet('tech')">
           <div class="info-pill-left">
             <div class="info-pill-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="4" y1="21" x2="4" y2="14"></line>
                 <line x1="4" y1="10" x2="4" y2="3"></line>
                 <line x1="12" y1="21" x2="12" y2="12"></line>
@@ -1582,25 +1617,37 @@
       <div class="services-list" id="servicesList"></div>
 
       <!-- Заметная плашка +50% за фит / доп. артиста -->
-      <div class="feat-notice-card" role="button" tabindex="0" onclick="openDocSheet('faq')">
+      <div class="feat-notice-card" onclick="openDocSheet('faq')">
         <span class="feat-notice-badge">+50%</span>
         <div class="feat-notice-text">
           <div class="feat-notice-title">Фит / доп. артист на треке: +50% к стоимости</div>
-          <div class="feat-notice-sub">За каждого дополнительного вокалиста • Нажмите для деталей</div>
+          <div class="feat-notice-sub">За каждого дополнительного вокалиста на треке • Нажмите для деталей</div>
         </div>
-        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </div>
 
       <!-- Контрастная кнопка "Написать и заказать" -->
-      <button type="button" class="quick-order-btn" onclick="directOrder()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button class="quick-order-btn" onclick="directOrder()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="22" y1="2" x2="11" y2="13"></line>
           <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
         </svg>
         <span>Написать и заказать</span>
       </button>
+
+      <!-- Компактный тизер отзывов и кейсов -->
+      <div class="reviews-teaser-card" onclick="jumpToReviews()">
+        <span class="reviews-teaser-badge">КЕЙСЫ</span>
+        <div class="reviews-teaser-text">
+          <div class="reviews-teaser-title">Отзывы и кейсы артистов</div>
+          <div class="reviews-teaser-sub">Реальные фидбеки после релиза • Смотреть</div>
+        </div>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </div>
 
       <!-- Блок "Способы оплаты" -->
       <section class="payment-box">
@@ -1608,7 +1655,7 @@
         <div class="payment-methods">
           <div class="payment-row">
             <div class="payment-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
                 <line x1="1" y1="10" x2="23" y2="10"></line>
               </svg>
@@ -1617,7 +1664,7 @@
           </div>
           <div class="payment-row">
             <div class="payment-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="17 1 21 5 17 9"></polyline>
                 <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
                 <polyline points="7 23 3 19 7 15"></polyline>
@@ -1630,28 +1677,36 @@
       </section>
     </main>
 
-    <!-- Вкладка 2: Примеры работ (A/B плеер) -->
+    <!-- Вкладка 2: Примеры работ (A/B плеер) + Отзывы и кейсы -->
     <main id="tabExamples" class="hidden">
       <section class="hero-block">
         <span class="hero-kicker">ПОРТФОЛИО • A/B ТЕСТ</span>
         <h1 class="hero-title">Примеры работ</h1>
-        <p class="hero-subtitle">Переключайте «ДО» и «ПОСЛЕ» в реальном времени без потери тайминга.</p>
+        <p class="hero-subtitle">Переключайте «ДО» и «ПОСЛЕ» без потери тайминга. Часть работ выполнена на открытых мультитреках известных артистов в рамках студийной практики для демонстрации звука на знакомых референсах.</p>
       </section>
 
       <div class="examples-list" id="examplesList"></div>
 
-      <p class="practice-footnote">
-        Часть примеров выполнена на открытых мультитреках известных артистов в рамках студийной практики для демонстрации звука на знакомых референсах.
-      </p>
+      <!-- Секция "Отзывы и кейсы" (горизонтальный свайп) -->
+      <section class="reviews-section" id="reviewsSection">
+        <div class="reviews-header">
+          <div>
+            <span class="hero-kicker">ОТЗЫВЫ И КЕЙСЫ • <span id="reviewsCountBadge">4</span></span>
+            <h2 class="reviews-title">Фидбек артистов</h2>
+          </div>
+          <span class="reviews-swipe-hint">Свайп →</span>
+        </div>
+        <div class="reviews-carousel" id="reviewsCarousel"></div>
+      </section>
     </main>
   </div>
 
   <!-- Нижняя навигационная панель -->
-  <nav class="bottom-dock" aria-label="Навигация">
+  <nav class="bottom-dock">
     <div class="dock-inner">
       <div class="dock-tabs">
-        <button type="button" class="dock-tab active" id="navServicesBtn" onclick="switchTab('services')">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button class="dock-tab active" id="navServicesBtn" onclick="switchTab('services')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="8" y1="6" x2="21" y2="6"></line>
             <line x1="8" y1="12" x2="21" y2="12"></line>
             <line x1="8" y1="18" x2="21" y2="18"></line>
@@ -1661,8 +1716,8 @@
           </svg>
           <span>Услуги</span>
         </button>
-        <button type="button" class="dock-tab" id="navExamplesBtn" onclick="switchTab('examples')">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button class="dock-tab" id="navExamplesBtn" onclick="switchTab('examples')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <polygon points="10 8 16 12 10 16 10 8"></polygon>
           </svg>
@@ -1673,18 +1728,14 @@
     </div>
   </nav>
 
-  <!-- Затемнение фона для шторок -->
-  <div class="sheet-backdrop" id="serviceBackdrop" onclick="closeSheets()"></div>
-
   <!-- Выезжающая шторка карточки услуги -->
-  <div class="sheet-panel" id="serviceSheet" role="dialog" aria-modal="true" aria-labelledby="sheetServiceTitle">
-    <div class="sheet-drag-zone" data-sheet-drag>
-      <div class="sheet-handle"></div>
-    </div>
+  <div class="sheet-backdrop" id="serviceBackdrop" onclick="closeSheets()"></div>
+  <div class="sheet-panel" id="serviceSheet">
+    <div class="sheet-handle"></div>
     <div class="sheet-header">
       <h2 class="sheet-title" id="sheetServiceTitle">Сведение и мастеринг</h2>
-      <button type="button" class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -1698,14 +1749,12 @@
 
     <p class="sheet-desc" id="sheetServiceDesc"></p>
 
-    <!-- Переключатель формата для пакетов EP / Альбом -->
     <div class="pkg-format-switch hidden" id="pkgFormatSwitch">
-      <button type="button" class="pkg-fmt-btn active" id="pkgFmtBeatBtn" onclick="setPackageFormat('beat')">Бит одним файлом</button>
-      <button type="button" class="pkg-fmt-btn" id="pkgFmtTrackoutBtn" onclick="setPackageFormat('trackout')">Трекаут (мультитрек)</button>
+      <button class="pkg-fmt-btn active" id="pkgFmtBeatBtn" onclick="setPackageFormat('beat')">Бит одним файлом</button>
+      <button class="pkg-fmt-btn" id="pkgFmtTrackoutBtn" onclick="setPackageFormat('trackout')">Трекаут (мультитрек)</button>
     </div>
 
-    <!-- Интерактивный переключатель Фит / доп. артист (+50%) -->
-    <div class="feat-toggle-row" id="featToggleRow" role="switch" aria-checked="false" tabindex="0" onclick="toggleFeatInModal()">
+    <div class="feat-toggle-row" id="featToggleRow" onclick="toggleFeatInModal()">
       <div class="feat-toggle-info">
         <div class="feat-toggle-title">Фит / доп. артист на треке (+50%)</div>
         <div class="feat-toggle-sub">Добавить дополнительного вокалиста в расчёт</div>
@@ -1715,7 +1764,6 @@
       </div>
     </div>
 
-    <!-- Блок "Пак доп. версий" (выбор по отдельности, суммарно 1500 ₽, без clean/radio) -->
     <div class="addons-box" id="addonsBox">
       <div class="addons-head">
         <span class="addons-title">Пак доп. версий (можно по отдельности)</span>
@@ -1729,8 +1777,8 @@
       <ul class="checklist" id="sheetServiceFeatures"></ul>
     </div>
 
-    <button type="button" class="cta-btn" id="sheetOrderBtn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <button class="cta-btn" id="sheetOrderBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
         <line x1="22" y1="2" x2="11" y2="13"></line>
         <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
       </svg>
@@ -1739,14 +1787,12 @@
   </div>
 
   <!-- Выезжающая шторка FAQ / Тех. минимум -->
-  <div class="sheet-panel" id="docSheet" role="dialog" aria-modal="true" aria-labelledby="docSheetTitle">
-    <div class="sheet-drag-zone" data-sheet-drag>
-      <div class="sheet-handle"></div>
-    </div>
+  <div class="sheet-panel" id="docSheet">
+    <div class="sheet-handle"></div>
     <div class="sheet-header">
       <h2 class="sheet-title" id="docSheetTitle">FAQ / Условия</h2>
-      <button type="button" class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -1755,12 +1801,12 @@
 
     <div class="doc-items" id="docSheetItems"></div>
 
-    <button type="button" class="cta-btn" onclick="directOrder()">
+    <button class="cta-btn" onclick="directOrder()">
       <span>Написать в личку</span>
     </button>
-    <button type="button" class="secondary-link-btn" id="docExternalBtn">
+    <button class="secondary-link-btn" id="docExternalBtn">
       <span>Открыть полную статью в Telegra.ph</span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
         <polyline points="15 3 21 3 21 9"></polyline>
         <line x1="10" y1="14" x2="21" y2="3"></line>
@@ -1768,12 +1814,9 @@
     </button>
   </div>
 
-  <!-- Ненавязчивое всплывающее уведомление -->
-  <div class="toast-pill" id="toastPill" role="status" aria-live="polite"></div>
-
   <script>
     // =========================================================================
-    // ЕДИНЫЙ БЛОК НАСТРОЕК (100% сохранение бизнес-логики и данных)
+    // ЕДИНЫЙ БЛОК НАСТРОЕК
     // =========================================================================
     const CONFIG = {
       telegramUsername: "moreswagthanyou",
@@ -1784,7 +1827,7 @@
       faqUrl: "https://telegra.ph/FAQ-07-18-18",
       techUrl: "https://telegra.ph/TEHNICHESKIJ-MINIMUM-07-18",
 
-      // Дополнительные версии (по отдельности, суммарно 1500 ₽, без clean/radio)
+      // Дополнительные версии (по отдельности, суммарно 1500 ₽)
       versionAddons: [
         {
           id: "instrumental",
@@ -1806,7 +1849,7 @@
         }
       ],
 
-      // Услуги и пакетные предложения (строго в рублях)
+      // Услуги и пакетные предложения (строго в рублях ₽)
       services: [
         {
           id: "mix-master-beat",
@@ -1930,7 +1973,6 @@
         }
       ],
 
-      // Раздел FAQ / Условия
       faqItems: [
         {
           title: "Фит / дополнительный артист (+50%)",
@@ -1950,7 +1992,6 @@
         }
       ],
 
-      // Раздел Технический минимум
       techItems: [
         {
           title: "Формат и частота дискретизации",
@@ -1970,7 +2011,7 @@
         }
       ],
 
-      // Примеры работ в заданном порядке с честной маркировкой
+      // Примеры работ со слотами под загруженные обложки
       examples: [
         {
           id: "ex-nashifotki",
@@ -1978,6 +2019,9 @@
           subtitle: "Сведение мультитрека бита с вокалом и мастеринг (открытый трекаут)",
           badge: "Трекаут • Практика",
           isRelease: false,
+          coverUrl: "./covers/cover_nashifotki.jpg",
+          coverTheme: "linear-gradient(135deg, #2B0913 0%, #141418 55%, #5C1124 100%)",
+          coverMonogram: "66",
           beforeUrl: "./nashifotki_unmixed.mp3",
           afterUrl: "./nashifotki_mixed.mp3"
         },
@@ -1987,6 +2031,9 @@
           subtitle: "Детальный баланс дорожек, пространство и мастеринг (открытый трекаут)",
           badge: "Трекаут • Практика",
           isRelease: false,
+          coverUrl: "./covers/cover_nanana.jpg",
+          coverTheme: "linear-gradient(135deg, #2D1408 0%, #141418 55%, #7A2908 100%)",
+          coverMonogram: "AA",
           beforeUrl: "./nanana_unmixed.mp3",
           afterUrl: "./nanana_mixed.mp3"
         },
@@ -1996,15 +2043,21 @@
           subtitle: "Посадка вокала в стерео-бит и финальный мастеринг (практика)",
           badge: "Сведение • Практика",
           isRelease: false,
+          coverUrl: "./covers/cover_ulitka.jpg",
+          coverTheme: "linear-gradient(135deg, #1E0D26 0%, #131317 55%, #4A183D 100%)",
+          coverMonogram: "DM",
           beforeUrl: "./ulitka%20unmixed.mp3",
           afterUrl: "./ulitka_mixed.mp3"
         },
         {
           id: "ex-guf",
-          title: "4. young podelnik – Гуф",
+          title: "4. mmalkothug – Гуф",
           subtitle: "Коммерческий релиз: полное сведение вокала с битом и мастеринг",
           badge: "Релиз • Сведение и мастер",
           isRelease: true,
+          coverUrl: "./covers/cover_guf.jpg",
+          coverTheme: "linear-gradient(135deg, #690012 0%, #1A0B0E 55%, #B82900 100%)",
+          coverMonogram: "ГУФ",
           beforeUrl: "./guf_unmixed.mp3",
           afterUrl: "./guf_mixed.mp3"
         },
@@ -2014,51 +2067,120 @@
           subtitle: "Тональный баланс, плотность и громкость под площадки (практика)",
           badge: "Mastering • Практика",
           isRelease: false,
+          coverUrl: "./covers/cover_more.jpg",
+          coverTheme: "linear-gradient(135deg, #0B1F2E 0%, #121419 55%, #164863 100%)",
+          coverMonogram: "MY",
           beforeUrl: "./more_unmastered.mp3",
           afterUrl: "./more_mastered.mp3"
+        }
+      ],
+
+      // Отзывы и кейсы
+      reviews: [
+        {
+          artist: "mmalkothug",
+          track: "Гуф • Сведение и мастеринг",
+          tag: "Релиз",
+          highlight: true,
+          coverUrl: "./covers/cover_guf.jpg",
+          coverTheme: "linear-gradient(135deg, #690012 0%, #1A0B0E 60%, #B82900 100%)",
+          coverMonogram: "MT",
+          text: "Звукоинженер который делает звук на уровне, всегда можно задать вопрос касательно записи/музыки в целом и он подскажет. Хорошо делает саунддизайн, человек относится к работам серьезно и не делает на скорую руку. Никогда не отказывал мне в правках, какие то косяки не замеченные изначально всегда исправлялись. Музыка звучит качественно на всех устройствах, хотя изначально записана не в лучших условиях.",
+          trackId: "ex-guf",
+          externalUrl: ""
+        },
+        {
+          artist: "timis6",
+          track: "EP и синглы • Сведение и мастеринг",
+          tag: "EP / Синглы",
+          highlight: false,
+          coverUrl: "./covers/cover_timis6.jpg",
+          coverTheme: "linear-gradient(135deg, #1E1B2E 0%, #141418 60%, #4C1D95 100%)",
+          coverMonogram: "T6",
+          text: "Давно работаем вместе, свожу весь свой материал только у него — и синглы, и этот EP. С полуслова понимает, какой звук нужен на треке, и всегда вытаскивает максимум из исходников. Никакой лишней суеты, просто стабильно качественный результат на каждом релизе.",
+          trackId: "",
+          externalUrl: "https://open.spotify.com/album/1SMyumVLvgDyBECBQr8qcM?si=e4kddryZS_6iyLYK0_3uMQ"
+        },
+        {
+          artist: "PAPRIKOLU",
+          track: "EP • Сведение и мастеринг",
+          tag: "EP",
+          highlight: false,
+          coverUrl: "./covers/cover_paprikolu.jpg",
+          coverTheme: "linear-gradient(135deg, #291809 0%, #141418 60%, #9A3412 100%)",
+          coverMonogram: "PP",
+          text: "Познакомились через общих знакомых, начали вместе тусить и сразу поймали общий коннект и вайб. После этого работал по звуку только с ним — вместе собрали этот EP!",
+          trackId: "",
+          externalUrl: "https://open.spotify.com/album/6lXKfcrOPieftjDdlMcdFC?si=yCfwqwFFRROwJpki6ngQDg"
+        },
+        {
+          artist: "Tkhaga",
+          track: "EP • Сведение и мастеринг",
+          tag: "EP",
+          highlight: false,
+          coverUrl: "./covers/cover_tkhaga.jpg",
+          coverTheme: "linear-gradient(135deg, #0D2622 0%, #141418 60%, #115E59 100%)",
+          coverMonogram: "TK",
+          text: "очень толковый звукоинженер, креативный и грамотный специалист своего дела, из любого звука сделает конфетку, срок работы не занимает очень большого времени, не раз обращался к нему за сведением. всем советую",
+          trackId: "",
+          externalUrl: "https://open.spotify.com/album/6CZ48dBVoOxFdbZAKp3a2Q?si=2JX3xj-lQXa3YjgBQT091w"
         }
       ]
     };
 
     // =========================================================================
-    // ИНИЦИАЛИЗАЦИЯ TELEGRAM WEB APP SDK
+    // ИНИЦИАЛИЗАЦИЯ TELEGRAM WEB APP
     // =========================================================================
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
-      try {
-        tg.ready();
-        tg.expand();
-        if (tg.setHeaderColor) tg.setHeaderColor("#09090B");
-        if (tg.setBackgroundColor) tg.setBackgroundColor("#09090B");
-        if (tg.BackButton) {
-          tg.BackButton.onClick(() => closeSheets());
-        }
-      } catch (e) {
-        // Игнорируем в браузерном предпросмотре вне Telegram
+      tg.ready();
+      tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor("#09090B");
+      if (tg.setBackgroundColor) tg.setBackgroundColor("#09090B");
+    }
+
+    // =========================================================================
+    // ГЕНЕРАТОР HTML ОБЛОЖКИ С АВТОМАТИЧЕСКИМ FALLBACK
+    // =========================================================================
+    function buildCoverInnerHtml(item, sizeClass = "track") {
+      const theme = item.coverTheme || "linear-gradient(135deg, #27272A 0%, #121215 100%)";
+      const mono = item.coverMonogram || "♪";
+      const fontSize = sizeClass === "track" ? (mono.length > 2 ? "13px" : "16px") : "12px";
+
+      const fallbackMarkup = `
+        <div class="cover-fallback" style="background: ${theme};">
+          <svg width="${sizeClass === "track" ? 34 : 24}" height="${sizeClass === "track" ? 34 : 24}" viewBox="0 0 36 36" fill="none" style="position:absolute; opacity:0.22;">
+            <circle cx="18" cy="18" r="15" stroke="#FFFFFF" stroke-width="1.2"/>
+            <circle cx="18" cy="18" r="10" stroke="#FFFFFF" stroke-width="1"/>
+            <circle cx="18" cy="18" r="4" stroke="#FFFFFF" stroke-width="1.2"/>
+          </svg>
+          <span style="position:relative; z-index:1; font-family: var(--font-display); font-weight:700; font-size:${fontSize}; letter-spacing:0.06em; color:rgba(255,255,255,0.92); text-shadow: 0 2px 6px rgba(0,0,0,0.65);">${mono}</span>
+        </div>
+      `;
+
+      const eqMarkup = sizeClass === "track" ? `
+        <div class="cover-eq-badge">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+      ` : "";
+
+      if (item.coverUrl && item.coverUrl.trim() !== "") {
+        return `
+          <img src="${item.coverUrl}" alt="${item.title || item.artist}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div style="display:none; width:100%; height:100%;">${fallbackMarkup}</div>
+          ${eqMarkup}
+        `;
       }
+
+      return fallbackMarkup + eqMarkup;
     }
 
     function haptic(style = "light") {
-      try {
-        if (tg && tg.HapticFeedback) {
-          tg.HapticFeedback.impactOccurred(style);
-        }
-      } catch (e) {}
-    }
-
-    // =========================================================================
-    // НЕНАВЯЗЧИВОЕ УВЕДОМЛЕНИЕ (вместо alert)
-    // =========================================================================
-    let toastTimer = null;
-    function showToast(message) {
-      const el = document.getElementById("toastPill");
-      if (!el) return;
-      el.textContent = message;
-      el.classList.add("visible");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove("visible");
-      }, 2800);
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred(style);
+      }
     }
 
     // =========================================================================
@@ -2068,7 +2190,6 @@
     let isFeatSelected = false;
     let pkgFormat = "beat";
     let selectedAddons = new Set();
-    let priceMorphTimeout = null;
 
     function formatRub(val) {
       return Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
@@ -2083,25 +2204,16 @@
     }
 
     // =========================================================================
-    // РЕНДЕР КАРТОЧЕК УСЛУГ С КАСКАДНОЙ АНИМАЦИЕЙ
+    // РЕНДЕР КАРТОЧЕК УСЛУГ
     // =========================================================================
     function renderServices() {
       const container = document.getElementById("servicesList");
       container.innerHTML = "";
 
-      CONFIG.services.forEach((srv, idx) => {
+      CONFIG.services.forEach(srv => {
         const card = document.createElement("div");
-        card.className = "service-card stagger-item" + (srv.featured ? " featured" : "");
-        card.style.setProperty("--stagger-idx", idx);
-        card.setAttribute("role", "button");
-        card.setAttribute("tabindex", "0");
+        card.className = "service-card" + (srv.featured ? " featured" : "");
         card.onclick = () => openServiceSheet(srv.id);
-        card.onkeydown = (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openServiceSheet(srv.id);
-          }
-        };
 
         const priceText = srv.isDiscount
           ? `−${srv.discountPercent}%`
@@ -2115,7 +2227,7 @@
           </div>
           <div class="service-right">
             <span class="service-price ${srv.isDiscount ? "discount" : ""}">${priceText}</span>
-            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
           </div>
@@ -2125,7 +2237,7 @@
     }
 
     // =========================================================================
-    // РЕНДЕР И РАСЧЁТ ДОП. ВЕРСИЙ И МОДАЛКИ (с blur-swap при смене цены)
+    // РЕНДЕР И РАСЧЁТ ДОП. ВЕРСИЙ И МОДАЛКИ
     // =========================================================================
     function getAddonsTotal() {
       let sum = 0;
@@ -2140,10 +2252,10 @@
       list.innerHTML = CONFIG.versionAddons.map(addon => {
         const isSelected = selectedAddons.has(addon.id);
         return `
-          <div class="addon-item ${isSelected ? "selected" : ""}" role="checkbox" aria-checked="${isSelected}" tabindex="0" onclick="toggleAddon('${addon.id}')">
+          <div class="addon-item ${isSelected ? "selected" : ""}" onclick="toggleAddon('${addon.id}')">
             <div class="addon-left">
               <div class="addon-checkbox">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
               </div>
@@ -2166,28 +2278,22 @@
         selectedAddons.add(addonId);
       }
       renderAddonsList();
-      updateModalPricing(true);
+      updateModalPricing();
     }
 
-    function updateModalPricing(animateBlur = false) {
+    function updateModalPricing() {
       if (!activeService) return;
       const mult = (activeService.supportsFeat && isFeatSelected) ? 1.5 : 1;
       const addonsSum = activeService.supportsAddons ? getAddonsTotal() : 0;
       const priceEl = document.getElementById("sheetServicePrice");
 
-      const nextText = activeService.isDiscount
-        ? `${formatRub((pkgFormat === "beat" ? 3000 : 5000) * (1 - activeService.discountPercent / 100) * mult + addonsSum)} / трек (−${activeService.discountPercent}%)`
-        : formatRub(activeService.numericRub * mult + addonsSum);
-
-      if (animateBlur && priceEl.textContent !== nextText) {
-        priceEl.classList.add("price-morphing");
-        if (priceMorphTimeout) clearTimeout(priceMorphTimeout);
-        priceMorphTimeout = setTimeout(() => {
-          priceEl.textContent = nextText;
-          priceEl.classList.remove("price-morphing");
-        }, 95);
+      if (activeService.isDiscount) {
+        const base = pkgFormat === "beat" ? 3000 : 5000;
+        const discounted = base * (1 - activeService.discountPercent / 100) * mult + addonsSum;
+        priceEl.textContent = `${formatRub(discounted)} / трек (−${activeService.discountPercent}%)`;
       } else {
-        priceEl.textContent = nextText;
+        const total = activeService.numericRub * mult + addonsSum;
+        priceEl.textContent = formatRub(total);
       }
     }
 
@@ -2216,7 +2322,6 @@
 
       const featRow = document.getElementById("featToggleRow");
       featRow.classList.remove("active");
-      featRow.setAttribute("aria-checked", "false");
       featRow.classList.toggle("hidden", !srv.supportsFeat);
 
       const addonsBox = document.getElementById("addonsBox");
@@ -2229,7 +2334,7 @@
       listEl.innerHTML = srv.features.map(item => `
         <li>
           <span class="check-dot">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </span>
@@ -2237,7 +2342,7 @@
         </li>
       `).join("");
 
-      updateModalPricing(false);
+      updateModalPricing();
 
       document.getElementById("sheetOrderBtn").onclick = () => {
         haptic("medium");
@@ -2259,11 +2364,8 @@
         openTelegramChat(text);
       };
 
-      const sheet = document.getElementById("serviceSheet");
-      sheet.scrollTop = 0;
       document.getElementById("serviceBackdrop").classList.add("open");
-      sheet.classList.add("open");
-      if (tg && tg.BackButton) tg.BackButton.show();
+      document.getElementById("serviceSheet").classList.add("open");
     }
 
     function setPackageFormat(fmt) {
@@ -2271,16 +2373,14 @@
       pkgFormat = fmt;
       document.getElementById("pkgFmtBeatBtn").classList.toggle("active", fmt === "beat");
       document.getElementById("pkgFmtTrackoutBtn").classList.toggle("active", fmt === "trackout");
-      updateModalPricing(true);
+      updateModalPricing();
     }
 
     function toggleFeatInModal() {
       haptic("light");
       isFeatSelected = !isFeatSelected;
-      const row = document.getElementById("featToggleRow");
-      row.classList.toggle("active", isFeatSelected);
-      row.setAttribute("aria-checked", String(isFeatSelected));
-      updateModalPricing(true);
+      document.getElementById("featToggleRow").classList.toggle("active", isFeatSelected);
+      updateModalPricing();
     }
 
     // =========================================================================
@@ -2312,82 +2412,15 @@
         }
       };
 
-      const sheet = document.getElementById("docSheet");
-      sheet.scrollTop = 0;
       document.getElementById("serviceBackdrop").classList.add("open");
-      sheet.classList.add("open");
-      if (tg && tg.BackButton) tg.BackButton.show();
+      document.getElementById("docSheet").classList.add("open");
     }
 
     function closeSheets() {
       document.getElementById("serviceBackdrop").classList.remove("open");
-      ["serviceSheet", "docSheet"].forEach(id => {
-        const el = document.getElementById(id);
-        el.classList.remove("open", "dragging");
-        el.style.transform = "";
-      });
-      if (tg && tg.BackButton) tg.BackButton.hide();
+      document.getElementById("serviceSheet").classList.remove("open");
+      document.getElementById("docSheet").classList.remove("open");
     }
-
-    // =========================================================================
-    // СВАЙП-ЖЕСТ ЗАКРЫТИЯ ШТОРОК С УЧЁТОМ СКОРОСТИ (emil-design-eng)
-    // =========================================================================
-    function initSheetGestures() {
-      document.querySelectorAll(".sheet-panel").forEach(panel => {
-        let startY = 0;
-        let startTime = 0;
-        let currentDeltaY = 0;
-        let isDragging = false;
-
-        panel.addEventListener("touchstart", e => {
-          if (e.touches.length !== 1) return;
-          const isDragHandle = e.target.closest("[data-sheet-drag]") || e.target.closest(".sheet-header");
-          if (!isDragHandle && panel.scrollTop > 2) return;
-
-          startY = e.touches[0].clientY;
-          startTime = Date.now();
-          currentDeltaY = 0;
-          isDragging = true;
-        }, { passive: true });
-
-        panel.addEventListener("touchmove", e => {
-          if (!isDragging || e.touches.length !== 1) return;
-          const rawDelta = e.touches[0].clientY - startY;
-
-          if (rawDelta < 0) {
-            // Сопротивление (damping) при попытке тянуть шторку выше верхнего края
-            currentDeltaY = rawDelta * 0.2;
-            panel.classList.add("dragging");
-            panel.style.transform = `translateY(${currentDeltaY}px)`;
-          } else if (panel.scrollTop <= 0) {
-            currentDeltaY = rawDelta;
-            panel.classList.add("dragging");
-            panel.style.transform = `translateY(${currentDeltaY}px)`;
-          }
-        }, { passive: true });
-
-        panel.addEventListener("touchend", () => {
-          if (!isDragging) return;
-          isDragging = false;
-          panel.classList.remove("dragging");
-
-          const elapsed = Math.max(1, Date.now() - startTime);
-          const velocity = currentDeltaY / elapsed;
-
-          if (currentDeltaY > 110 || velocity > 0.45) {
-            panel.style.transform = "";
-            closeSheets();
-          } else {
-            panel.style.transform = "";
-          }
-        });
-      });
-    }
-
-    // Закрытие по клавише Escape
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeSheets();
-    });
 
     // =========================================================================
     // ПЕРЕХОД В ЛИЧНЫЕ СООБЩЕНИЯ TELEGRAM
@@ -2407,9 +2440,9 @@
     }
 
     // =========================================================================
-    // НАВИГАЦИЯ ПО ВКЛАДКАМ
+    // НАВИГАЦИЯ ПО ВКЛАДКАМ И ПЕРЕХОД К ОТЗЫВАМ
     // =========================================================================
-    function switchTab(tab) {
+    function switchTab(tab, skipScrollReset = false) {
       haptic("light");
       const isServices = tab === "services";
       document.getElementById("tabServices").classList.toggle("hidden", !isServices);
@@ -2418,11 +2451,26 @@
       document.getElementById("navServicesBtn").classList.toggle("active", isServices);
       document.getElementById("navExamplesBtn").classList.toggle("active", !isServices);
 
-      if (isServices) stopAllAudio();
+      if (isServices) {
+        stopAllAudio();
+      }
+      if (!skipScrollReset) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function jumpToReviews() {
+      switchTab("examples", true);
+      requestAnimationFrame(() => {
+        const target = document.getElementById("reviewsSection");
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
     }
 
     // =========================================================================
-    // БЕСШОВНЫЙ A/B ПЛЕЕР "ДО / ПОСЛЕ"
+    // A/B ПЛЕЕР "ДО / ПОСЛЕ"
     // =========================================================================
     const players = {};
     let currentPlayingId = null;
@@ -2438,39 +2486,34 @@
       const container = document.getElementById("examplesList");
       container.innerHTML = "";
 
-      CONFIG.examples.forEach((ex, idx) => {
+      CONFIG.examples.forEach(ex => {
         const card = document.createElement("div");
         card.id = `card-${ex.id}`;
-        card.className = "track-card stagger-item" + (ex.isRelease ? " release-highlight" : "");
-        card.style.setProperty("--stagger-idx", idx);
+        card.className = "track-card" + (ex.isRelease ? " release-highlight" : "");
         card.innerHTML = `
           <div class="track-top">
-            <div>
-              <div class="track-title-row">
-                <h3 class="track-title">${ex.title}</h3>
-                <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-              </div>
+            <div class="track-cover">${buildCoverInnerHtml(ex, "track")}</div>
+            <div class="track-info">
+              <span class="track-badge ${ex.isRelease ? "release-badge" : ""}">${ex.badge}</span>
+              <h3 class="track-title">${ex.title}</h3>
               <p class="track-sub">${ex.subtitle}</p>
             </div>
-            <span class="track-badge ${ex.isRelease ? "release-badge" : ""}">${ex.badge}</span>
           </div>
 
           <div class="ab-switcher">
-            <button type="button" class="ab-btn" id="btnBefore-${ex.id}" onclick="setTrackMode('${ex.id}', 'before')">ДО (Исходник)</button>
-            <button type="button" class="ab-btn active-after" id="btnAfter-${ex.id}" onclick="setTrackMode('${ex.id}', 'after')">ПОСЛЕ (Мастер)</button>
+            <button class="ab-btn" id="btnBefore-${ex.id}" onclick="setTrackMode('${ex.id}', 'before')">ДО (Исходник)</button>
+            <button class="ab-btn active-after" id="btnAfter-${ex.id}" onclick="setTrackMode('${ex.id}', 'after')">ПОСЛЕ (Мастер)</button>
           </div>
 
           <div class="player-controls">
-            <button type="button" class="play-btn" id="playBtn-${ex.id}" onclick="togglePlay('${ex.id}')" aria-label="Воспроизвести">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <button class="play-btn" id="playBtn-${ex.id}" onclick="togglePlay('${ex.id}')" aria-label="Воспроизвести">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="6 4 20 12 6 20 6 4"></polygon>
               </svg>
             </button>
             <div class="progress-wrap">
-              <div class="progress-hit-area" onclick="seekTrack(event, '${ex.id}')">
-                <div class="progress-bar">
-                  <div class="progress-fill" id="progress-${ex.id}"></div>
-                </div>
+              <div class="progress-bar" onclick="seekTrack(event, '${ex.id}')">
+                <div class="progress-fill" id="progress-${ex.id}"></div>
               </div>
               <div class="time-row">
                 <span id="curTime-${ex.id}">0:00</span>
@@ -2519,17 +2562,8 @@
       const toAudio = mode === "before" ? p.audioBefore : p.audioAfter;
       const t = fromAudio.currentTime;
       fromAudio.pause();
-
-      try {
-        toAudio.currentTime = t;
-      } catch (e) {}
-
-      if (p.playing) {
-        toAudio.play().catch(() => {
-          stopTrack(id);
-          showToast("Аудиофайл доступен после загрузки на GitHub Pages");
-        });
-      }
+      toAudio.currentTime = t;
+      if (p.playing) toAudio.play();
     }
 
     function togglePlay(id) {
@@ -2549,20 +2583,17 @@
       currentPlayingId = id;
       p.playing = true;
       updatePlayIcon(id, true);
-      document.getElementById(`card-${id}`)?.classList.add("is-playing");
+      const cardEl = document.getElementById(`card-${id}`);
+      if (cardEl) cardEl.classList.add("is-playing");
 
       const activeAudio = p.mode === "before" ? p.audioBefore : p.audioAfter;
-      activeAudio.play().catch(() => {
-        stopTrack(id);
-        showToast("Аудиофайл будет воспроизводиться после деплоя на GitHub Pages");
-      });
-
+      activeAudio.play().catch(() => stopTrack(id));
       p.timer = setInterval(() => {
         const dur = activeAudio.duration || 1;
         const pct = Math.min(100, (activeAudio.currentTime / dur) * 100);
         document.getElementById(`progress-${id}`).style.width = pct + "%";
         document.getElementById(`curTime-${id}`).textContent = formatTime(activeAudio.currentTime);
-      }, 100);
+      }, 120);
     }
 
     function stopTrack(id) {
@@ -2576,7 +2607,8 @@
       p.audioBefore.pause();
       p.audioAfter.pause();
       updatePlayIcon(id, false);
-      document.getElementById(`card-${id}`)?.classList.remove("is-playing");
+      const cardEl = document.getElementById(`card-${id}`);
+      if (cardEl) cardEl.classList.remove("is-playing");
       if (currentPlayingId === id) currentPlayingId = null;
     }
 
@@ -2604,15 +2636,98 @@
       const btn = document.getElementById(`playBtn-${id}`);
       if (!btn) return;
       btn.innerHTML = isPlaying
-        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`
-        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
+        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`
+        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
     }
 
-    // Старт приложения
+    function playLinkedTrack(trackId) {
+      const card = document.getElementById(`card-${trackId}`);
+      const p = players[trackId];
+      if (!card || !p) return;
+
+      haptic("medium");
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.add("pulse-focus");
+      setTimeout(() => card.classList.remove("pulse-focus"), 1400);
+
+      if (p.mode !== "after") {
+        setTrackMode(trackId, "after");
+      }
+      if (!p.playing) {
+        togglePlay(trackId);
+      }
+    }
+
+    // =========================================================================
+    // РЕНДЕР КАРУСЕЛИ ОТЗЫВОВ И КЕЙСОВ
+    // =========================================================================
+    function openExternalRelease(url) {
+      haptic("light");
+      if (tg && tg.openLink) {
+        tg.openLink(url);
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function renderReviews() {
+      const carousel = document.getElementById("reviewsCarousel");
+      const countBadge = document.getElementById("reviewsCountBadge");
+      if (countBadge) {
+        countBadge.textContent = CONFIG.reviews.length;
+      }
+      carousel.innerHTML = "";
+
+      CONFIG.reviews.forEach(rev => {
+        const card = document.createElement("article");
+        card.className = "review-card" + (rev.highlight ? " highlight-case" : "");
+
+        let actionBtnHtml = "";
+        if (rev.trackId) {
+          actionBtnHtml = `
+            <button class="review-action-btn listen-linked" onclick="playLinkedTrack('${rev.trackId}')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <span>Послушать этот трек ↑</span>
+            </button>`;
+        } else if (rev.externalUrl) {
+          actionBtnHtml = `
+            <button class="review-action-btn listen-linked" onclick="openExternalRelease('${rev.externalUrl}')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              <span>Слушать релиз ↗</span>
+            </button>`;
+        }
+
+        card.innerHTML = `
+          <div>
+            <div class="review-top">
+              <div class="review-author-wrap">
+                <div class="review-cover">${buildCoverInnerHtml(rev, "review")}</div>
+                <div class="review-author-info">
+                  <div class="review-author">${rev.artist}</div>
+                  <div class="review-release">${rev.track}</div>
+                </div>
+              </div>
+              <span class="review-tag">${rev.tag || "Отзыв"}</span>
+            </div>
+            <p class="review-quote" style="margin-top: 12px;">«${rev.text}»</p>
+          </div>
+          ${actionBtnHtml}
+        `;
+        carousel.appendChild(card);
+      });
+    }
+
+    // Старт
     initBrand();
     renderServices();
     renderExamples();
-    initSheetGestures();
+    renderReviews();
   </script>
 </body>
 </html>
