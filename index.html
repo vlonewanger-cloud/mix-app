@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MORESWAGTHANYOU — Сведение и мастеринг</title>
+  <title>SKIJUGG — Сведение и мастеринг</title>
+  <!-- Подключение Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Шрифты Inter и Oswald -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
@@ -50,6 +52,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Фоновые неоновые градиенты */
     body::before {
       content: "";
       position: fixed;
@@ -62,6 +65,7 @@
         radial-gradient(circle at 80% 85%, rgba(230, 0, 38, 0.12), transparent 45%);
     }
 
+    /* Текстурный шум */
     body::after {
       content: "";
       position: fixed;
@@ -75,6 +79,7 @@
     .app-shell {
       position: relative;
       z-index: 2;
+      width: 100%;
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
@@ -83,7 +88,7 @@
       flex-direction: column;
     }
 
-    /* Шапка */
+    /* Верхняя шапка */
     .topbar {
       display: flex;
       align-items: center;
@@ -460,7 +465,7 @@
       justify-content: center;
       gap: 8px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.2);
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease;
     }
 
     .quick-order-btn:active {
@@ -834,12 +839,13 @@
     }
 
     /* =====================================================================
-       СЕКЦИЯ "ОТЗЫВЫ И КЕЙСЫ" (Горизонтальная свайп-карусель)
+       СЕКЦИЯ "ОТЗЫВЫ И КЕЙСЫ" (Свайп на телефоне + Кнопки для ПК)
        ===================================================================== */
     .reviews-section {
       margin-top: 26px;
       padding-top: 20px;
       border-top: 1px solid var(--border-subtle);
+      width: 100%;
     }
 
     .reviews-header {
@@ -861,25 +867,60 @@
       color: var(--text-primary);
     }
 
-    .reviews-swipe-hint {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      white-space: nowrap;
+    .reviews-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       flex-shrink: 0;
     }
 
+    .reviews-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      margin-right: 4px;
+    }
+
+    .reviews-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, opacity 0.16s ease, transform 0.12s ease;
+    }
+
+    .reviews-nav-btn:hover:not(:disabled) {
+      border-color: var(--crimson);
+      background-color: var(--bg-surface-hover);
+    }
+
+    .reviews-nav-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .reviews-nav-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+
     .reviews-carousel {
+      width: 100%;
+      margin: 0;
+      padding: 2px 0 8px;
       display: flex;
       gap: 12px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      margin: 0 -16px;
-      padding: 2px 16px 6px;
     }
 
     .reviews-carousel::-webkit-scrollbar {
@@ -887,8 +928,9 @@
     }
 
     .review-card {
-      flex: 0 0 85%;
-      max-width: 85%;
+      flex: 0 0 86%;
+      max-width: 86%;
+      min-width: 260px;
       scroll-snap-align: start;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -1555,7 +1597,7 @@
         </div>
         <div class="brand-info">
           <span class="brand-tag">MIXING & MASTERING</span>
-          <span class="brand-name" id="brandName">MORESWAGTHANYOU</span>
+          <span class="brand-name" id="brandName">SKIJUGG</span>
         </div>
       </div>
       <div class="status-pill">
@@ -1574,7 +1616,7 @@
 
       <!-- Две быстрые кнопки FAQ и Тех. минимум -->
       <div class="info-pills-grid">
-        <button class="info-pill-btn" onclick="openDocSheet('faq')">
+        <button type="button" class="info-pill-btn" onclick="openDocSheet('faq')">
           <div class="info-pill-left">
             <div class="info-pill-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1590,7 +1632,7 @@
           </div>
         </button>
 
-        <button class="info-pill-btn" onclick="openDocSheet('tech')">
+        <button type="button" class="info-pill-btn" onclick="openDocSheet('tech')">
           <div class="info-pill-left">
             <div class="info-pill-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1629,7 +1671,7 @@
       </div>
 
       <!-- Контрастная кнопка "Написать и заказать" -->
-      <button class="quick-order-btn" onclick="directOrder()">
+      <button type="button" class="quick-order-btn" onclick="directOrder()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="22" y1="2" x2="11" y2="13"></line>
           <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
@@ -1687,14 +1729,26 @@
 
       <div class="examples-list" id="examplesList"></div>
 
-      <!-- Секция "Отзывы и кейсы" (горизонтальный свайп) -->
+      <!-- Секция "Отзывы и кейсы" (свайп на телефоне + кнопки и колесико для ПК) -->
       <section class="reviews-section" id="reviewsSection">
         <div class="reviews-header">
           <div>
             <span class="hero-kicker">ОТЗЫВЫ И КЕЙСЫ • <span id="reviewsCountBadge">4</span></span>
             <h2 class="reviews-title">Фидбек артистов</h2>
           </div>
-          <span class="reviews-swipe-hint">Свайп →</span>
+          <div class="reviews-controls">
+            <span class="reviews-counter" id="reviewsCounter">1 / 4</span>
+            <button type="button" class="reviews-nav-btn" id="revPrevBtn" onclick="scrollReviews(-1)" aria-label="Предыдущий отзыв" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="reviews-nav-btn" id="revNextBtn" onclick="scrollReviews(1)" aria-label="Следующий отзыв">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
         </div>
         <div class="reviews-carousel" id="reviewsCarousel"></div>
       </section>
@@ -1705,7 +1759,7 @@
   <nav class="bottom-dock">
     <div class="dock-inner">
       <div class="dock-tabs">
-        <button class="dock-tab active" id="navServicesBtn" onclick="switchTab('services')">
+        <button type="button" class="dock-tab active" id="navServicesBtn" onclick="switchTab('services')">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="8" y1="6" x2="21" y2="6"></line>
             <line x1="8" y1="12" x2="21" y2="12"></line>
@@ -1716,7 +1770,7 @@
           </svg>
           <span>Услуги</span>
         </button>
-        <button class="dock-tab" id="navExamplesBtn" onclick="switchTab('examples')">
+        <button type="button" class="dock-tab" id="navExamplesBtn" onclick="switchTab('examples')">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <polygon points="10 8 16 12 10 16 10 8"></polygon>
@@ -1734,7 +1788,7 @@
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <h2 class="sheet-title" id="sheetServiceTitle">Сведение и мастеринг</h2>
-      <button class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
+      <button type="button" class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1750,8 +1804,8 @@
     <p class="sheet-desc" id="sheetServiceDesc"></p>
 
     <div class="pkg-format-switch hidden" id="pkgFormatSwitch">
-      <button class="pkg-fmt-btn active" id="pkgFmtBeatBtn" onclick="setPackageFormat('beat')">Бит одним файлом</button>
-      <button class="pkg-fmt-btn" id="pkgFmtTrackoutBtn" onclick="setPackageFormat('trackout')">Трекаут (мультитрек)</button>
+      <button type="button" class="pkg-fmt-btn active" id="pkgFmtBeatBtn" onclick="setPackageFormat('beat')">Бит одним файлом</button>
+      <button type="button" class="pkg-fmt-btn" id="pkgFmtTrackoutBtn" onclick="setPackageFormat('trackout')">Трекаут (мультитрек)</button>
     </div>
 
     <div class="feat-toggle-row" id="featToggleRow" onclick="toggleFeatInModal()">
@@ -1777,7 +1831,7 @@
       <ul class="checklist" id="sheetServiceFeatures"></ul>
     </div>
 
-    <button class="cta-btn" id="sheetOrderBtn">
+    <button type="button" class="cta-btn" id="sheetOrderBtn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
         <line x1="22" y1="2" x2="11" y2="13"></line>
         <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
@@ -1791,7 +1845,7 @@
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <h2 class="sheet-title" id="docSheetTitle">FAQ / Условия</h2>
-      <button class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
+      <button type="button" class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1801,10 +1855,10 @@
 
     <div class="doc-items" id="docSheetItems"></div>
 
-    <button class="cta-btn" onclick="directOrder()">
+    <button type="button" class="cta-btn" onclick="directOrder()">
       <span>Написать в личку</span>
     </button>
-    <button class="secondary-link-btn" id="docExternalBtn">
+    <button type="button" class="secondary-link-btn" id="docExternalBtn">
       <span>Открыть полную статью в Telegra.ph</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -1819,9 +1873,9 @@
     // ЕДИНЫЙ БЛОК НАСТРОЕК
     // =========================================================================
     const CONFIG = {
-      telegramUsername: "moreswagthanyou",
+      telegramUsername: "skijugg",
       botUsername: "moreswagthanyou_bot",
-      brandTitle: "MORESWAGTHANYOU",
+      brandTitle: "SKIJUGG",
       avatarUrl: "",
 
       faqUrl: "https://telegra.ph/FAQ-07-18-18",
@@ -2129,14 +2183,26 @@
     };
 
     // =========================================================================
-    // ИНИЦИАЛИЗАЦИЯ TELEGRAM WEB APP
+    // БЕЗОПАСНАЯ ИНИЦИАЛИЗАЦИЯ TELEGRAM WEB APP
     // =========================================================================
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      if (tg.setHeaderColor) tg.setHeaderColor("#09090B");
-      if (tg.setBackgroundColor) tg.setBackgroundColor("#09090B");
+    const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    try {
+      if (tg) {
+        if (typeof tg.ready === "function") tg.ready();
+        if (typeof tg.expand === "function") tg.expand();
+        if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#09090B");
+        if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#09090B");
+      }
+    } catch (e) {
+      // Игнорируем ограничения в песочнице предпросмотра
+    }
+
+    function haptic(style = "light") {
+      try {
+        if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === "function") {
+          tg.HapticFeedback.impactOccurred(style);
+        }
+      } catch (e) {}
     }
 
     // =========================================================================
@@ -2168,19 +2234,13 @@
 
       if (item.coverUrl && item.coverUrl.trim() !== "") {
         return `
-          <img src="${item.coverUrl}" alt="${item.title || item.artist}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <img src="${item.coverUrl}" alt="${item.title || item.artist}" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
           <div style="display:none; width:100%; height:100%;">${fallbackMarkup}</div>
           ${eqMarkup}
         `;
       }
 
       return fallbackMarkup + eqMarkup;
-    }
-
-    function haptic(style = "light") {
-      if (tg && tg.HapticFeedback) {
-        tg.HapticFeedback.impactOccurred(style);
-      }
     }
 
     // =========================================================================
@@ -2364,6 +2424,7 @@
         openTelegramChat(text);
       };
 
+      document.body.style.overflow = "hidden";
       document.getElementById("serviceBackdrop").classList.add("open");
       document.getElementById("serviceSheet").classList.add("open");
     }
@@ -2405,33 +2466,49 @@
       const extBtn = document.getElementById("docExternalBtn");
       extBtn.onclick = () => {
         const url = isFaq ? CONFIG.faqUrl : CONFIG.techUrl;
-        if (tg && tg.openLink) {
-          tg.openLink(url);
-        } else {
-          window.open(url, "_blank");
-        }
+        openExternalUrl(url);
       };
 
+      document.body.style.overflow = "hidden";
       document.getElementById("serviceBackdrop").classList.add("open");
       document.getElementById("docSheet").classList.add("open");
     }
 
     function closeSheets() {
+      document.body.style.overflow = "";
       document.getElementById("serviceBackdrop").classList.remove("open");
       document.getElementById("serviceSheet").classList.remove("open");
       document.getElementById("docSheet").classList.remove("open");
     }
 
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeSheets();
+      }
+    });
+
     // =========================================================================
-    // ПЕРЕХОД В ЛИЧНЫЕ СООБЩЕНИЯ TELEGRAM
+    // ПЕРЕХОД В ЛИЧНЫЕ СООБЩЕНИЯ TELEGRAM И ВНЕШНИЕ ССЫЛКИ
     // =========================================================================
+    function openExternalUrl(url) {
+      try {
+        if (tg && typeof tg.openLink === "function") {
+          tg.openLink(url);
+          return;
+        }
+      } catch (e) {}
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
     function openTelegramChat(message) {
       const url = `https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(message)}`;
-      if (tg && tg.openTelegramLink) {
-        tg.openTelegramLink(url);
-      } else {
-        window.open(url, "_blank");
-      }
+      try {
+        if (tg && typeof tg.openTelegramLink === "function") {
+          tg.openTelegramLink(url);
+          return;
+        }
+      } catch (e) {}
+      window.open(url, "_blank", "noopener,noreferrer");
     }
 
     function directOrder() {
@@ -2453,6 +2530,8 @@
 
       if (isServices) {
         stopAllAudio();
+      } else {
+        requestAnimationFrame(updateReviewsNav);
       }
       if (!skipScrollReset) {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2470,16 +2549,27 @@
     }
 
     // =========================================================================
-    // A/B ПЛЕЕР "ДО / ПОСЛЕ"
+    // A/B ПЛЕЕР "ДО / ПОСЛЕ" (ЗАЩИЩЕН ОТ ОШИБОК ЗАГРУЗКИ ФАЙЛОВ)
     // =========================================================================
     const players = {};
     let currentPlayingId = null;
 
     function formatTime(sec) {
-      if (!sec || isNaN(sec)) return "0:00";
+      if (!sec || !Number.isFinite(sec)) return "0:00";
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
       return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function safeSetCurrentTime(audio, timeSec) {
+      if (!audio) return;
+      try {
+        if (audio.readyState >= 1 && Number.isFinite(timeSec) && timeSec >= 0) {
+          audio.currentTime = timeSec;
+        }
+      } catch (e) {
+        // Игнорируем ошибку, если медиа-файл ещё не загружен
+      }
     }
 
     function renderExamples() {
@@ -2501,12 +2591,12 @@
           </div>
 
           <div class="ab-switcher">
-            <button class="ab-btn" id="btnBefore-${ex.id}" onclick="setTrackMode('${ex.id}', 'before')">ДО (Исходник)</button>
-            <button class="ab-btn active-after" id="btnAfter-${ex.id}" onclick="setTrackMode('${ex.id}', 'after')">ПОСЛЕ (Мастер)</button>
+            <button type="button" class="ab-btn" id="btnBefore-${ex.id}" onclick="setTrackMode('${ex.id}', 'before')">ДО (Исходник)</button>
+            <button type="button" class="ab-btn active-after" id="btnAfter-${ex.id}" onclick="setTrackMode('${ex.id}', 'after')">ПОСЛЕ (Мастер)</button>
           </div>
 
           <div class="player-controls">
-            <button class="play-btn" id="playBtn-${ex.id}" onclick="togglePlay('${ex.id}')" aria-label="Воспроизвести">
+            <button type="button" class="play-btn" id="playBtn-${ex.id}" onclick="togglePlay('${ex.id}')" aria-label="Воспроизвести">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="6 4 20 12 6 20 6 4"></polygon>
               </svg>
@@ -2524,10 +2614,12 @@
         `;
         container.appendChild(card);
 
-        const audioBefore = new Audio(ex.beforeUrl);
-        const audioAfter = new Audio(ex.afterUrl);
+        const audioBefore = new Audio();
+        const audioAfter = new Audio();
         audioBefore.preload = "metadata";
         audioAfter.preload = "metadata";
+        audioBefore.src = ex.beforeUrl;
+        audioAfter.src = ex.afterUrl;
 
         players[ex.id] = {
           mode: "after",
@@ -2538,12 +2630,17 @@
         };
 
         audioAfter.addEventListener("loadedmetadata", () => {
-          document.getElementById(`durTime-${ex.id}`).textContent = formatTime(audioAfter.duration);
+          const durEl = document.getElementById(`durTime-${ex.id}`);
+          if (durEl && Number.isFinite(audioAfter.duration)) {
+            durEl.textContent = formatTime(audioAfter.duration);
+          }
         });
 
-        const onEnded = () => stopTrack(ex.id);
-        audioBefore.addEventListener("ended", onEnded);
-        audioAfter.addEventListener("ended", onEnded);
+        const onStop = () => stopTrack(ex.id);
+        audioBefore.addEventListener("ended", onStop);
+        audioAfter.addEventListener("ended", onStop);
+        audioBefore.addEventListener("error", onStop);
+        audioAfter.addEventListener("error", onStop);
       });
     }
 
@@ -2560,10 +2657,17 @@
 
       const fromAudio = prevMode === "before" ? p.audioBefore : p.audioAfter;
       const toAudio = mode === "before" ? p.audioBefore : p.audioAfter;
-      const t = fromAudio.currentTime;
-      fromAudio.pause();
-      toAudio.currentTime = t;
-      if (p.playing) toAudio.play();
+      const t = fromAudio.currentTime || 0;
+
+      try { fromAudio.pause(); } catch (e) {}
+      safeSetCurrentTime(toAudio, t);
+
+      if (p.playing) {
+        const playPromise = toAudio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => stopTrack(id));
+        }
+      }
     }
 
     function togglePlay(id) {
@@ -2587,12 +2691,18 @@
       if (cardEl) cardEl.classList.add("is-playing");
 
       const activeAudio = p.mode === "before" ? p.audioBefore : p.audioAfter;
-      activeAudio.play().catch(() => stopTrack(id));
+      const playPromise = activeAudio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => stopTrack(id));
+      }
+
       p.timer = setInterval(() => {
-        const dur = activeAudio.duration || 1;
+        const dur = (activeAudio.duration && Number.isFinite(activeAudio.duration)) ? activeAudio.duration : 1;
         const pct = Math.min(100, (activeAudio.currentTime / dur) * 100);
-        document.getElementById(`progress-${id}`).style.width = pct + "%";
-        document.getElementById(`curTime-${id}`).textContent = formatTime(activeAudio.currentTime);
+        const progEl = document.getElementById(`progress-${id}`);
+        const curEl = document.getElementById(`curTime-${id}`);
+        if (progEl) progEl.style.width = pct + "%";
+        if (curEl) curEl.textContent = formatTime(activeAudio.currentTime);
       }, 120);
     }
 
@@ -2604,8 +2714,8 @@
         clearInterval(p.timer);
         p.timer = null;
       }
-      p.audioBefore.pause();
-      p.audioAfter.pause();
+      try { p.audioBefore.pause(); } catch (e) {}
+      try { p.audioAfter.pause(); } catch (e) {}
       updatePlayIcon(id, false);
       const cardEl = document.getElementById(`card-${id}`);
       if (cardEl) cardEl.classList.remove("is-playing");
@@ -2623,10 +2733,10 @@
       const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
 
       const activeAudio = p.mode === "before" ? p.audioBefore : p.audioAfter;
-      if (activeAudio.duration) {
+      if (activeAudio.duration && Number.isFinite(activeAudio.duration)) {
         const target = ratio * activeAudio.duration;
-        p.audioBefore.currentTime = target;
-        p.audioAfter.currentTime = target;
+        safeSetCurrentTime(p.audioBefore, target);
+        safeSetCurrentTime(p.audioAfter, target);
         document.getElementById(`progress-${id}`).style.width = (ratio * 100) + "%";
         document.getElementById(`curTime-${id}`).textContent = formatTime(target);
       }
@@ -2659,15 +2769,56 @@
     }
 
     // =========================================================================
-    // РЕНДЕР КАРУСЕЛИ ОТЗЫВОВ И КЕЙСОВ
+    // РЕНДЕР КАРУСЕЛИ ОТЗЫВОВ И НАВИГАЦИЯ ДЛЯ ПК
     // =========================================================================
+    let currentReviewIndex = 0;
+
     function openExternalRelease(url) {
       haptic("light");
-      if (tg && tg.openLink) {
-        tg.openLink(url);
+      openExternalUrl(url);
+    }
+
+    function updateReviewsNav() {
+      const carousel = document.getElementById("reviewsCarousel");
+      const cards = carousel ? carousel.querySelectorAll(".review-card") : [];
+      const total = cards.length;
+      if (!total) return;
+
+      const cardWidth = cards[0].getBoundingClientRect().width || 280;
+      const step = cardWidth + 12;
+      const maxScroll = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
+
+      if (maxScroll <= 4) {
+        currentReviewIndex = 0;
+      } else if (carousel.scrollLeft >= maxScroll - 8) {
+        currentReviewIndex = total - 1;
       } else {
-        window.open(url, "_blank", "noopener,noreferrer");
+        currentReviewIndex = Math.max(0, Math.min(total - 1, Math.round(carousel.scrollLeft / step)));
       }
+
+      const counterEl = document.getElementById("reviewsCounter");
+      const prevBtn = document.getElementById("revPrevBtn");
+      const nextBtn = document.getElementById("revNextBtn");
+
+      if (counterEl) counterEl.textContent = `${currentReviewIndex + 1} / ${total}`;
+      if (prevBtn) prevBtn.disabled = currentReviewIndex <= 0;
+      if (nextBtn) nextBtn.disabled = currentReviewIndex >= total - 1;
+    }
+
+    function scrollReviews(direction) {
+      const carousel = document.getElementById("reviewsCarousel");
+      const cards = carousel ? carousel.querySelectorAll(".review-card") : [];
+      if (!cards.length) return;
+
+      haptic("light");
+      const targetIndex = Math.max(0, Math.min(cards.length - 1, currentReviewIndex + direction));
+      const cardWidth = cards[0].getBoundingClientRect().width || 280;
+      const step = cardWidth + 12;
+      const targetLeft = targetIndex === cards.length - 1
+        ? carousel.scrollWidth
+        : targetIndex * step;
+
+      carousel.scrollTo({ left: targetLeft, behavior: "smooth" });
     }
 
     function renderReviews() {
@@ -2685,7 +2836,7 @@
         let actionBtnHtml = "";
         if (rev.trackId) {
           actionBtnHtml = `
-            <button class="review-action-btn listen-linked" onclick="playLinkedTrack('${rev.trackId}')">
+            <button type="button" class="review-action-btn listen-linked" onclick="playLinkedTrack('${rev.trackId}')">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="6 4 20 12 6 20 6 4"></polygon>
               </svg>
@@ -2693,7 +2844,7 @@
             </button>`;
         } else if (rev.externalUrl) {
           actionBtnHtml = `
-            <button class="review-action-btn listen-linked" onclick="openExternalRelease('${rev.externalUrl}')">
+            <button type="button" class="review-action-btn listen-linked" onclick="openExternalRelease('${rev.externalUrl}')">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                 <polyline points="15 3 21 3 21 9"></polyline>
@@ -2721,6 +2872,28 @@
         `;
         carousel.appendChild(card);
       });
+
+      let scrollTicking = false;
+      carousel.addEventListener("scroll", () => {
+        if (!scrollTicking) {
+          requestAnimationFrame(() => {
+            updateReviewsNav();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+
+      // Прокрутка карусели колёсиком мыши на ПК
+      carousel.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          carousel.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+
+      window.addEventListener("resize", updateReviewsNav);
+      updateReviewsNav();
     }
 
     // Старт
