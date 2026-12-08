@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SKIJUGG — Сведение и мастеринг</title>
-  <!-- Подключение Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- Шрифты Inter и Oswald -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
@@ -52,7 +50,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Фоновые неоновые градиенты */
     body::before {
       content: "";
       position: fixed;
@@ -65,7 +62,6 @@
         radial-gradient(circle at 80% 85%, rgba(230, 0, 38, 0.12), transparent 45%);
     }
 
-    /* Текстурный шум */
     body::after {
       content: "";
       position: fixed;
@@ -79,7 +75,6 @@
     .app-shell {
       position: relative;
       z-index: 2;
-      width: 100%;
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
@@ -88,7 +83,7 @@
       flex-direction: column;
     }
 
-    /* Верхняя шапка */
+    /* Шапка */
     .topbar {
       display: flex;
       align-items: center;
@@ -576,6 +571,150 @@
       flex-shrink: 0;
     }
 
+    /* =====================================================================
+       МАСТЕР-ГРОМКОСТЬ ПРИМЕРОВ (Sticky для ПК и мобильных)
+       ===================================================================== */
+    .volume-control-bar {
+      position: sticky;
+      top: calc(8px + env(safe-area-inset-top, 0px));
+      z-index: 20;
+      margin-bottom: 14px;
+      background: rgba(18, 18, 22, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .mute-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .mute-btn:hover, .mute-btn:active {
+      border-color: var(--crimson);
+      background-color: var(--bg-surface-hover);
+    }
+
+    .mute-btn.is-muted {
+      color: var(--crimson);
+      border-color: rgba(230, 0, 38, 0.45);
+      background-color: rgba(230, 0, 38, 0.12);
+    }
+
+    .volume-slider-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .volume-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .volume-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 22px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+      padding: 0;
+    }
+
+    .volume-range:focus {
+      outline: none;
+    }
+
+    .volume-range::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        var(--crimson) 0%,
+        var(--orange-fire) var(--vol-pct, 100%),
+        rgba(255, 255, 255, 0.12) var(--vol-pct, 100%),
+        rgba(255, 255, 255, 0.12) 100%
+      );
+    }
+
+    .volume-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--sticker-bg);
+      border: 2px solid var(--crimson);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      margin-top: -5.5px;
+      transition: transform 0.12s ease;
+    }
+
+    .volume-range:active::-webkit-slider-thumb {
+      transform: scale(1.15);
+    }
+
+    .volume-range::-moz-range-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .volume-range::-moz-range-progress {
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--orange-fire) 100%);
+    }
+
+    .volume-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--sticker-bg);
+      border: 2px solid var(--crimson);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .volume-value-badge {
+      min-width: 46px;
+      text-align: right;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
     /* Вкладка "Примеры" — A/B плеер */
     .examples-list {
       display: flex;
@@ -845,7 +984,6 @@
       margin-top: 26px;
       padding-top: 20px;
       border-top: 1px solid var(--border-subtle);
-      width: 100%;
     }
 
     .reviews-header {
@@ -875,7 +1013,7 @@
     }
 
     .reviews-counter {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
@@ -893,16 +1031,13 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: border-color 0.16s ease, background-color 0.16s ease, opacity 0.16s ease, transform 0.12s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
     }
 
-    .reviews-nav-btn:hover:not(:disabled) {
+    .reviews-nav-btn:hover:not(:disabled),
+    .reviews-nav-btn:active:not(:disabled) {
       border-color: var(--crimson);
       background-color: var(--bg-surface-hover);
-    }
-
-    .reviews-nav-btn:active:not(:disabled) {
-      transform: scale(0.95);
     }
 
     .reviews-nav-btn:disabled {
@@ -912,8 +1047,6 @@
 
     .reviews-carousel {
       width: 100%;
-      margin: 0;
-      padding: 2px 0 8px;
       display: flex;
       gap: 12px;
       overflow-x: auto;
@@ -921,6 +1054,7 @@
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
+      padding: 2px 0 6px;
     }
 
     .reviews-carousel::-webkit-scrollbar {
@@ -928,9 +1062,8 @@
     }
 
     .review-card {
-      flex: 0 0 86%;
-      max-width: 86%;
-      min-width: 260px;
+      flex: 0 0 88%;
+      width: 88%;
       scroll-snap-align: start;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -1616,7 +1749,7 @@
 
       <!-- Две быстрые кнопки FAQ и Тех. минимум -->
       <div class="info-pills-grid">
-        <button type="button" class="info-pill-btn" onclick="openDocSheet('faq')">
+        <button class="info-pill-btn" onclick="openDocSheet('faq')">
           <div class="info-pill-left">
             <div class="info-pill-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1632,7 +1765,7 @@
           </div>
         </button>
 
-        <button type="button" class="info-pill-btn" onclick="openDocSheet('tech')">
+        <button class="info-pill-btn" onclick="openDocSheet('tech')">
           <div class="info-pill-left">
             <div class="info-pill-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1671,7 +1804,7 @@
       </div>
 
       <!-- Контрастная кнопка "Написать и заказать" -->
-      <button type="button" class="quick-order-btn" onclick="directOrder()">
+      <button class="quick-order-btn" onclick="directOrder()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="22" y1="2" x2="11" y2="13"></line>
           <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
@@ -1727,9 +1860,36 @@
         <p class="hero-subtitle">Переключайте «ДО» и «ПОСЛЕ» без потери тайминга. Часть работ выполнена на открытых мультитреках известных артистов в рамках студийной практики для демонстрации звука на знакомых референсах.</p>
       </section>
 
+      <!-- Общий регулятор громкости примеров (Sticky) -->
+      <div class="volume-control-bar" aria-label="Громкость примеров">
+        <button type="button" class="mute-btn" id="muteToggleBtn" onclick="toggleMute()" aria-label="Отключить или включить звук">
+          <svg id="muteIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+        <div class="volume-slider-col">
+          <div class="volume-label-row">
+            <span>Громкость примеров</span>
+          </div>
+          <input
+            type="range"
+            class="volume-range"
+            id="masterVolumeRange"
+            min="0"
+            max="100"
+            value="100"
+            aria-label="Уровень громкости примеров"
+            oninput="setMasterVolume(this.value)"
+          />
+        </div>
+        <span class="volume-value-badge" id="masterVolumeValue">100%</span>
+      </div>
+
       <div class="examples-list" id="examplesList"></div>
 
-      <!-- Секция "Отзывы и кейсы" (свайп на телефоне + кнопки и колесико для ПК) -->
+      <!-- Секция "Отзывы и кейсы" (свайп на телефоне + кнопки для ПК) -->
       <section class="reviews-section" id="reviewsSection">
         <div class="reviews-header">
           <div>
@@ -1759,7 +1919,7 @@
   <nav class="bottom-dock">
     <div class="dock-inner">
       <div class="dock-tabs">
-        <button type="button" class="dock-tab active" id="navServicesBtn" onclick="switchTab('services')">
+        <button class="dock-tab active" id="navServicesBtn" onclick="switchTab('services')">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="8" y1="6" x2="21" y2="6"></line>
             <line x1="8" y1="12" x2="21" y2="12"></line>
@@ -1770,7 +1930,7 @@
           </svg>
           <span>Услуги</span>
         </button>
-        <button type="button" class="dock-tab" id="navExamplesBtn" onclick="switchTab('examples')">
+        <button class="dock-tab" id="navExamplesBtn" onclick="switchTab('examples')">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <polygon points="10 8 16 12 10 16 10 8"></polygon>
@@ -1788,7 +1948,7 @@
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <h2 class="sheet-title" id="sheetServiceTitle">Сведение и мастеринг</h2>
-      <button type="button" class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
+      <button class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1804,8 +1964,8 @@
     <p class="sheet-desc" id="sheetServiceDesc"></p>
 
     <div class="pkg-format-switch hidden" id="pkgFormatSwitch">
-      <button type="button" class="pkg-fmt-btn active" id="pkgFmtBeatBtn" onclick="setPackageFormat('beat')">Бит одним файлом</button>
-      <button type="button" class="pkg-fmt-btn" id="pkgFmtTrackoutBtn" onclick="setPackageFormat('trackout')">Трекаут (мультитрек)</button>
+      <button class="pkg-fmt-btn active" id="pkgFmtBeatBtn" onclick="setPackageFormat('beat')">Бит одним файлом</button>
+      <button class="pkg-fmt-btn" id="pkgFmtTrackoutBtn" onclick="setPackageFormat('trackout')">Трекаут (мультитрек)</button>
     </div>
 
     <div class="feat-toggle-row" id="featToggleRow" onclick="toggleFeatInModal()">
@@ -1831,7 +1991,7 @@
       <ul class="checklist" id="sheetServiceFeatures"></ul>
     </div>
 
-    <button type="button" class="cta-btn" id="sheetOrderBtn">
+    <button class="cta-btn" id="sheetOrderBtn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
         <line x1="22" y1="2" x2="11" y2="13"></line>
         <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
@@ -1845,7 +2005,7 @@
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <h2 class="sheet-title" id="docSheetTitle">FAQ / Условия</h2>
-      <button type="button" class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
+      <button class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1855,10 +2015,10 @@
 
     <div class="doc-items" id="docSheetItems"></div>
 
-    <button type="button" class="cta-btn" onclick="directOrder()">
+    <button class="cta-btn" onclick="directOrder()">
       <span>Написать в личку</span>
     </button>
-    <button type="button" class="secondary-link-btn" id="docExternalBtn">
+    <button class="secondary-link-btn" id="docExternalBtn">
       <span>Открыть полную статью в Telegra.ph</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -2183,30 +2343,18 @@
     };
 
     // =========================================================================
-    // БЕЗОПАСНАЯ ИНИЦИАЛИЗАЦИЯ TELEGRAM WEB APP
+    // ИНИЦИАЛИЗАЦИЯ TELEGRAM WEB APP
     // =========================================================================
-    const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-    try {
-      if (tg) {
-        if (typeof tg.ready === "function") tg.ready();
-        if (typeof tg.expand === "function") tg.expand();
-        if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#09090B");
-        if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#09090B");
-      }
-    } catch (e) {
-      // Игнорируем ограничения в песочнице предпросмотра
-    }
-
-    function haptic(style = "light") {
-      try {
-        if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === "function") {
-          tg.HapticFeedback.impactOccurred(style);
-        }
-      } catch (e) {}
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor("#09090B");
+      if (tg.setBackgroundColor) tg.setBackgroundColor("#09090B");
     }
 
     // =========================================================================
-    // ГЕНЕРАТОР HTML ОБЛОЖКИ С АВТОМАТИЧЕСКИМ FALLBACK
+    // ГЕНЕРАТОР HTML ОБЛОЖКИ С АВТОПОДХВАТОМ ИЗ COVERS/ ИЛИ КОРНЯ + FALLBACK
     // =========================================================================
     function buildCoverInnerHtml(item, sizeClass = "track") {
       const theme = item.coverTheme || "linear-gradient(135deg, #27272A 0%, #121215 100%)";
@@ -2233,14 +2381,21 @@
       ` : "";
 
       if (item.coverUrl && item.coverUrl.trim() !== "") {
+        const rootFallbackUrl = item.coverUrl.replace("./covers/", "./");
         return `
-          <img src="${item.coverUrl}" alt="${item.title || item.artist}" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+          <img src="${item.coverUrl}" data-alt-src="${rootFallbackUrl}" alt="${item.title || item.artist}" onerror="if (this.dataset.altSrc && this.getAttribute('src') !== this.dataset.altSrc) { this.src = this.dataset.altSrc; this.dataset.altSrc = ''; } else { this.style.display='none'; this.nextElementSibling.style.display='flex'; }">
           <div style="display:none; width:100%; height:100%;">${fallbackMarkup}</div>
           ${eqMarkup}
         `;
       }
 
       return fallbackMarkup + eqMarkup;
+    }
+
+    function haptic(style = "light") {
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred(style);
+      }
     }
 
     // =========================================================================
@@ -2424,7 +2579,6 @@
         openTelegramChat(text);
       };
 
-      document.body.style.overflow = "hidden";
       document.getElementById("serviceBackdrop").classList.add("open");
       document.getElementById("serviceSheet").classList.add("open");
     }
@@ -2466,49 +2620,33 @@
       const extBtn = document.getElementById("docExternalBtn");
       extBtn.onclick = () => {
         const url = isFaq ? CONFIG.faqUrl : CONFIG.techUrl;
-        openExternalUrl(url);
+        if (tg && tg.openLink) {
+          tg.openLink(url);
+        } else {
+          window.open(url, "_blank");
+        }
       };
 
-      document.body.style.overflow = "hidden";
       document.getElementById("serviceBackdrop").classList.add("open");
       document.getElementById("docSheet").classList.add("open");
     }
 
     function closeSheets() {
-      document.body.style.overflow = "";
       document.getElementById("serviceBackdrop").classList.remove("open");
       document.getElementById("serviceSheet").classList.remove("open");
       document.getElementById("docSheet").classList.remove("open");
     }
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeSheets();
-      }
-    });
-
     // =========================================================================
-    // ПЕРЕХОД В ЛИЧНЫЕ СООБЩЕНИЯ TELEGRAM И ВНЕШНИЕ ССЫЛКИ
+    // ПЕРЕХОД В ЛИЧНЫЕ СООБЩЕНИЯ TELEGRAM
     // =========================================================================
-    function openExternalUrl(url) {
-      try {
-        if (tg && typeof tg.openLink === "function") {
-          tg.openLink(url);
-          return;
-        }
-      } catch (e) {}
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
     function openTelegramChat(message) {
       const url = `https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(message)}`;
-      try {
-        if (tg && typeof tg.openTelegramLink === "function") {
-          tg.openTelegramLink(url);
-          return;
-        }
-      } catch (e) {}
-      window.open(url, "_blank", "noopener,noreferrer");
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
     }
 
     function directOrder() {
@@ -2549,27 +2687,104 @@
     }
 
     // =========================================================================
-    // A/B ПЛЕЕР "ДО / ПОСЛЕ" (ЗАЩИЩЕН ОТ ОШИБОК ЗАГРУЗКИ ФАЙЛОВ)
+    // ГЛОБАЛЬНЫЙ РЕГУЛЯТОР ГРОМКОСТИ ПРИМЕРОВ
     // =========================================================================
     const players = {};
     let currentPlayingId = null;
+    let masterVolume = 1.0;
+    let lastNonZeroVolume = 0.8;
 
+    function loadSavedVolume() {
+      try {
+        const saved = localStorage.getItem("skijugg_examples_volume");
+        if (saved !== null) {
+          const parsed = Math.max(0, Math.min(100, Number(saved)));
+          if (!isNaN(parsed)) {
+            masterVolume = parsed / 100;
+            if (masterVolume > 0) lastNonZeroVolume = masterVolume;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function applyVolumeToAllPlayers() {
+      Object.values(players).forEach(p => {
+        if (p.audioBefore) p.audioBefore.volume = masterVolume;
+        if (p.audioAfter) p.audioAfter.volume = masterVolume;
+      });
+    }
+
+    function updateVolumeUI() {
+      const pct = Math.round(masterVolume * 100);
+      const rangeEl = document.getElementById("masterVolumeRange");
+      const valEl = document.getElementById("masterVolumeValue");
+      const muteBtn = document.getElementById("muteToggleBtn");
+      const muteIcon = document.getElementById("muteIconSvg");
+
+      if (rangeEl) {
+        rangeEl.value = pct;
+        rangeEl.style.setProperty("--vol-pct", pct + "%");
+      }
+      if (valEl) {
+        valEl.textContent = pct === 0 ? "MUTE" : `${pct}%`;
+      }
+      if (muteBtn) {
+        muteBtn.classList.toggle("is-muted", pct === 0);
+      }
+      if (muteIcon) {
+        if (pct === 0) {
+          muteIcon.innerHTML = `
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          `;
+        } else if (pct < 50) {
+          muteIcon.innerHTML = `
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          `;
+        } else {
+          muteIcon.innerHTML = `
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          `;
+        }
+      }
+    }
+
+    function setMasterVolume(valPercent) {
+      const clamped = Math.max(0, Math.min(100, Number(valPercent) || 0));
+      masterVolume = clamped / 100;
+      if (masterVolume > 0) {
+        lastNonZeroVolume = masterVolume;
+      }
+      applyVolumeToAllPlayers();
+      updateVolumeUI();
+      try {
+        localStorage.setItem("skijugg_examples_volume", String(clamped));
+      } catch (e) {}
+    }
+
+    function toggleMute() {
+      haptic("light");
+      if (masterVolume > 0) {
+        lastNonZeroVolume = masterVolume;
+        setMasterVolume(0);
+      } else {
+        const restorePct = Math.round((lastNonZeroVolume || 0.8) * 100);
+        setMasterVolume(restorePct);
+      }
+    }
+
+    // =========================================================================
+    // A/B ПЛЕЕР "ДО / ПОСЛЕ"
+    // =========================================================================
     function formatTime(sec) {
-      if (!sec || !Number.isFinite(sec)) return "0:00";
+      if (!sec || isNaN(sec)) return "0:00";
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
       return `${m}:${s < 10 ? "0" : ""}${s}`;
-    }
-
-    function safeSetCurrentTime(audio, timeSec) {
-      if (!audio) return;
-      try {
-        if (audio.readyState >= 1 && Number.isFinite(timeSec) && timeSec >= 0) {
-          audio.currentTime = timeSec;
-        }
-      } catch (e) {
-        // Игнорируем ошибку, если медиа-файл ещё не загружен
-      }
     }
 
     function renderExamples() {
@@ -2591,12 +2806,12 @@
           </div>
 
           <div class="ab-switcher">
-            <button type="button" class="ab-btn" id="btnBefore-${ex.id}" onclick="setTrackMode('${ex.id}', 'before')">ДО (Исходник)</button>
-            <button type="button" class="ab-btn active-after" id="btnAfter-${ex.id}" onclick="setTrackMode('${ex.id}', 'after')">ПОСЛЕ (Мастер)</button>
+            <button class="ab-btn" id="btnBefore-${ex.id}" onclick="setTrackMode('${ex.id}', 'before')">ДО (Исходник)</button>
+            <button class="ab-btn active-after" id="btnAfter-${ex.id}" onclick="setTrackMode('${ex.id}', 'after')">ПОСЛЕ (Мастер)</button>
           </div>
 
           <div class="player-controls">
-            <button type="button" class="play-btn" id="playBtn-${ex.id}" onclick="togglePlay('${ex.id}')" aria-label="Воспроизвести">
+            <button class="play-btn" id="playBtn-${ex.id}" onclick="togglePlay('${ex.id}')" aria-label="Воспроизвести">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="6 4 20 12 6 20 6 4"></polygon>
               </svg>
@@ -2614,12 +2829,12 @@
         `;
         container.appendChild(card);
 
-        const audioBefore = new Audio();
-        const audioAfter = new Audio();
+        const audioBefore = new Audio(ex.beforeUrl);
+        const audioAfter = new Audio(ex.afterUrl);
         audioBefore.preload = "metadata";
         audioAfter.preload = "metadata";
-        audioBefore.src = ex.beforeUrl;
-        audioAfter.src = ex.afterUrl;
+        audioBefore.volume = masterVolume;
+        audioAfter.volume = masterVolume;
 
         players[ex.id] = {
           mode: "after",
@@ -2631,16 +2846,14 @@
 
         audioAfter.addEventListener("loadedmetadata", () => {
           const durEl = document.getElementById(`durTime-${ex.id}`);
-          if (durEl && Number.isFinite(audioAfter.duration)) {
-            durEl.textContent = formatTime(audioAfter.duration);
-          }
+          if (durEl) durEl.textContent = formatTime(audioAfter.duration);
         });
 
-        const onStop = () => stopTrack(ex.id);
-        audioBefore.addEventListener("ended", onStop);
-        audioAfter.addEventListener("ended", onStop);
-        audioBefore.addEventListener("error", onStop);
-        audioAfter.addEventListener("error", onStop);
+        const onEnded = () => stopTrack(ex.id);
+        audioBefore.addEventListener("ended", onEnded);
+        audioAfter.addEventListener("ended", onEnded);
+        audioBefore.addEventListener("error", onEnded);
+        audioAfter.addEventListener("error", onEnded);
       });
     }
 
@@ -2658,15 +2871,16 @@
       const fromAudio = prevMode === "before" ? p.audioBefore : p.audioAfter;
       const toAudio = mode === "before" ? p.audioBefore : p.audioAfter;
       const t = fromAudio.currentTime || 0;
+      fromAudio.pause();
+      toAudio.volume = masterVolume;
 
-      try { fromAudio.pause(); } catch (e) {}
-      safeSetCurrentTime(toAudio, t);
-
+      if (toAudio.readyState >= 1) {
+        try {
+          toAudio.currentTime = t;
+        } catch (err) {}
+      }
       if (p.playing) {
-        const playPromise = toAudio.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(() => stopTrack(id));
-        }
+        toAudio.play().catch(() => stopTrack(id));
       }
     }
 
@@ -2691,13 +2905,10 @@
       if (cardEl) cardEl.classList.add("is-playing");
 
       const activeAudio = p.mode === "before" ? p.audioBefore : p.audioAfter;
-      const playPromise = activeAudio.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => stopTrack(id));
-      }
-
+      activeAudio.volume = masterVolume;
+      activeAudio.play().catch(() => stopTrack(id));
       p.timer = setInterval(() => {
-        const dur = (activeAudio.duration && Number.isFinite(activeAudio.duration)) ? activeAudio.duration : 1;
+        const dur = activeAudio.duration || 1;
         const pct = Math.min(100, (activeAudio.currentTime / dur) * 100);
         const progEl = document.getElementById(`progress-${id}`);
         const curEl = document.getElementById(`curTime-${id}`);
@@ -2714,8 +2925,8 @@
         clearInterval(p.timer);
         p.timer = null;
       }
-      try { p.audioBefore.pause(); } catch (e) {}
-      try { p.audioAfter.pause(); } catch (e) {}
+      p.audioBefore.pause();
+      p.audioAfter.pause();
       updatePlayIcon(id, false);
       const cardEl = document.getElementById(`card-${id}`);
       if (cardEl) cardEl.classList.remove("is-playing");
@@ -2733,10 +2944,12 @@
       const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
 
       const activeAudio = p.mode === "before" ? p.audioBefore : p.audioAfter;
-      if (activeAudio.duration && Number.isFinite(activeAudio.duration)) {
+      if (activeAudio.duration && !isNaN(activeAudio.duration)) {
         const target = ratio * activeAudio.duration;
-        safeSetCurrentTime(p.audioBefore, target);
-        safeSetCurrentTime(p.audioAfter, target);
+        try {
+          if (p.audioBefore.readyState >= 1) p.audioBefore.currentTime = target;
+          if (p.audioAfter.readyState >= 1) p.audioAfter.currentTime = target;
+        } catch (err) {}
         document.getElementById(`progress-${id}`).style.width = (ratio * 100) + "%";
         document.getElementById(`curTime-${id}`).textContent = formatTime(target);
       }
@@ -2775,7 +2988,11 @@
 
     function openExternalRelease(url) {
       haptic("light");
-      openExternalUrl(url);
+      if (tg && tg.openLink) {
+        tg.openLink(url);
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
     }
 
     function updateReviewsNav() {
@@ -2784,11 +3001,10 @@
       const total = cards.length;
       if (!total) return;
 
-      const cardWidth = cards[0].getBoundingClientRect().width || 280;
-      const step = cardWidth + 12;
-      const maxScroll = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
+      const step = cards[0].offsetWidth + 12;
+      const maxScroll = carousel.scrollWidth - carousel.clientWidth;
 
-      if (maxScroll <= 4) {
+      if (maxScroll <= 2) {
         currentReviewIndex = 0;
       } else if (carousel.scrollLeft >= maxScroll - 8) {
         currentReviewIndex = total - 1;
@@ -2812,11 +3028,9 @@
 
       haptic("light");
       const targetIndex = Math.max(0, Math.min(cards.length - 1, currentReviewIndex + direction));
-      const cardWidth = cards[0].getBoundingClientRect().width || 280;
-      const step = cardWidth + 12;
       const targetLeft = targetIndex === cards.length - 1
         ? carousel.scrollWidth
-        : targetIndex * step;
+        : Math.max(0, cards[targetIndex].offsetLeft - carousel.offsetLeft);
 
       carousel.scrollTo({ left: targetLeft, behavior: "smooth" });
     }
@@ -2836,7 +3050,7 @@
         let actionBtnHtml = "";
         if (rev.trackId) {
           actionBtnHtml = `
-            <button type="button" class="review-action-btn listen-linked" onclick="playLinkedTrack('${rev.trackId}')">
+            <button class="review-action-btn listen-linked" onclick="playLinkedTrack('${rev.trackId}')">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="6 4 20 12 6 20 6 4"></polygon>
               </svg>
@@ -2844,7 +3058,7 @@
             </button>`;
         } else if (rev.externalUrl) {
           actionBtnHtml = `
-            <button type="button" class="review-action-btn listen-linked" onclick="openExternalRelease('${rev.externalUrl}')">
+            <button class="review-action-btn listen-linked" onclick="openExternalRelease('${rev.externalUrl}')">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                 <polyline points="15 3 21 3 21 9"></polyline>
@@ -2884,19 +3098,12 @@
         }
       }, { passive: true });
 
-      // Прокрутка карусели колёсиком мыши на ПК
-      carousel.addEventListener("wheel", (e) => {
-        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-          e.preventDefault();
-          carousel.scrollLeft += e.deltaY;
-        }
-      }, { passive: false });
-
-      window.addEventListener("resize", updateReviewsNav);
       updateReviewsNav();
     }
 
     // Старт
+    loadSavedVolume();
+    updateVolumeUI();
     initBrand();
     renderServices();
     renderExamples();
