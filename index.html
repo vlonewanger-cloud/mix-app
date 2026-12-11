@@ -31,7 +31,7 @@
 
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-display: 'Oswald', sans-serif;
-      --nav-height: 76px;
+      --nav-height: 78px;
     }
 
     * {
@@ -78,7 +78,7 @@
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(var(--nav-height) + 28px + env(safe-area-inset-bottom, 0px));
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(var(--nav-height) + 32px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
     }
@@ -216,49 +216,80 @@
       margin: 0;
     }
 
-    /* Две кнопки FAQ и Тех. минимум */
-    .info-pills-grid {
+    /* =====================================================================
+       ЗАМЕТНЫЕ КАРТОЧКИ-ГАЙДЫ (ТЕХ. МИНИМУМ И FAQ) НА ВКЛАДКЕ УСЛУГИ
+       ===================================================================== */
+    .guide-banners-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-top: 6px;
+      margin-bottom: 18px;
     }
 
-    .info-pill-btn {
-      min-height: 48px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 12px;
+    .guide-banner-card {
+      position: relative;
+      min-height: 118px;
+      background: linear-gradient(155deg, #191316 0%, #121216 100%);
+      border: 1.5px solid rgba(230, 0, 38, 0.5);
+      border-radius: 16px;
+      padding: 16px 13px 13px;
       color: var(--text-primary);
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 8px;
       cursor: pointer;
       text-align: left;
-      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+      box-shadow: 0 8px 22px rgba(230, 0, 38, 0.14);
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .info-pill-btn:hover, .info-pill-btn:active {
-      background-color: var(--bg-surface-hover);
-      border-color: var(--crimson);
-      transform: translateY(-1px);
+    .guide-banner-card.faq-variant {
+      background: linear-gradient(155deg, #181412 0%, #121216 100%);
+      border-color: rgba(255, 107, 26, 0.45);
+      box-shadow: 0 8px 22px rgba(255, 85, 0, 0.1);
     }
 
-    .info-pill-left {
+    .guide-banner-card:hover, .guide-banner-card:active {
+      border-color: var(--orange-glow);
+      box-shadow: 0 10px 26px rgba(230, 0, 38, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .guide-banner-sticker {
+      position: absolute;
+      top: -9px;
+      left: 11px;
+      background-color: var(--sticker-bg);
+      color: var(--sticker-ink);
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      box-shadow: 2px 2px 0 var(--crimson);
+      white-space: nowrap;
+    }
+
+    .guide-banner-top {
+      width: 100%;
       display: flex;
       align-items: center;
-      gap: 9px;
-      min-width: 0;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
     }
 
-    .info-pill-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background-color: rgba(230, 0, 38, 0.14);
-      border: 1px solid rgba(230, 0, 38, 0.35);
+    .guide-banner-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(230, 0, 38, 0.22) 0%, rgba(255, 85, 0, 0.16) 100%);
+      border: 1px solid rgba(255, 107, 26, 0.45);
       color: var(--orange-glow);
       display: flex;
       align-items: center;
@@ -266,26 +297,30 @@
       flex-shrink: 0;
     }
 
-    .info-pill-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .info-pill-title {
-      font-size: 13px;
+    .guide-banner-title {
+      font-family: var(--font-display);
+      font-size: 16.5px;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
       color: var(--text-primary);
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
-    .info-pill-sub {
+    .guide-banner-sub {
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    .guide-banner-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-weight: 700;
+      color: var(--orange-glow);
+      letter-spacing: 0.01em;
     }
 
     /* Карточки услуг */
@@ -569,6 +604,135 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       ВКЛАДКА 3: ВСТРОЕННЫЕ ГАЙДЫ (ТЕХНИЧЕСКИЙ МИНИМУМ И FAQ)
+       ===================================================================== */
+    .guide-sticky-switcher {
+      position: sticky;
+      top: calc(8px + env(safe-area-inset-top, 0px));
+      z-index: 20;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(18, 18, 22, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      margin-bottom: 16px;
+    }
+
+    .guide-tab-btn {
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .guide-tab-btn.active {
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--orange-fire) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(230, 0, 38, 0.38);
+    }
+
+    /* Карточки разделов статьи */
+    .article-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .article-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 15px 16px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .article-card.highlight-card {
+      border-color: rgba(230, 0, 38, 0.42);
+      background: linear-gradient(155deg, #161214 0%, #121215 100%);
+    }
+
+    .article-card.pulse-focus {
+      border-color: var(--orange-glow);
+      box-shadow: 0 0 0 2px rgba(255, 107, 26, 0.35), 0 10px 28px rgba(230, 0, 38, 0.28);
+    }
+
+    .article-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .article-card-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .article-num-badge {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background-color: var(--crimson);
+      color: #FFFFFF;
+      padding: 2px 7px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .article-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .article-chip {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--orange-glow);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .article-card-body {
+      font-size: 13px;
+      line-height: 1.52;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .article-card-body strong {
+      color: var(--text-primary);
+      font-weight: 600;
     }
 
     /* =====================================================================
@@ -1187,18 +1351,18 @@
       color: var(--text-primary);
     }
 
-    /* Нижняя навигация */
+    /* Нижняя навигация (3 вкладки) */
     .bottom-dock {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 30;
-      background: rgba(9, 9, 11, 0.92);
+      background: rgba(9, 9, 11, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border-subtle);
-      padding: 8px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px));
     }
 
     .dock-inner {
@@ -1213,26 +1377,28 @@
     .dock-tabs {
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      gap: 6px;
     }
 
     .dock-tab {
+      position: relative;
       min-height: 44px;
       background: transparent;
       border: 1px solid transparent;
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 8px 6px;
       color: var(--text-muted);
       font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       cursor: pointer;
       transition: all 0.18s ease;
+      white-space: nowrap;
     }
 
     .dock-tab.active {
@@ -1245,13 +1411,22 @@
       color: var(--orange-glow);
     }
 
+    .dock-alert-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--orange-fire);
+      box-shadow: 0 0 6px var(--orange-fire);
+      flex-shrink: 0;
+    }
+
     .bot-handle {
       font-size: 11px;
       color: var(--text-muted);
       letter-spacing: 0.02em;
     }
 
-    /* Выезжающие шторки (Bottom Sheets) */
+    /* Выезжающая шторка карточки услуги */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -1655,13 +1830,13 @@
 
     .secondary-link-btn {
       margin-top: 10px;
-      min-height: 44px;
+      min-height: 46px;
       width: 100%;
       border: 1px solid var(--border-strong);
       border-radius: 12px;
       padding: 12px 16px;
-      background-color: transparent;
-      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 600;
@@ -1669,47 +1844,38 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-    }
-
-    .doc-items {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .doc-item {
-      background-color: #0E0E12;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .doc-item-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin: 0 0 4px;
-      display: flex;
-      align-items: center;
       gap: 7px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
     }
 
-    .doc-item-num {
-      font-family: var(--font-display);
-      font-size: 11px;
-      background-color: var(--crimson);
-      color: #FFFFFF;
-      padding: 1px 6px;
-      border-radius: 4px;
+    .secondary-link-btn:hover, .secondary-link-btn:active {
+      border-color: var(--crimson);
+      background-color: var(--bg-surface-hover);
     }
 
-    .doc-item-text {
-      font-size: 12.5px;
-      line-height: 1.48;
-      color: var(--text-secondary);
-      margin: 0;
+    /* Всплывающее уведомление (Toast) */
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-height) + 18px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 20px);
+      z-index: 80;
+      background-color: var(--sticker-bg);
+      color: var(--sticker-ink);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 0 2px var(--crimson);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
 
     .hidden {
@@ -1739,36 +1905,23 @@
       </div>
     </header>
 
-    <!-- Вкладка 1: Услуги и цены -->
+    <!-- =====================================================================
+         ВКЛАДКА 1: УСЛУГИ И ЦЕНЫ
+         ===================================================================== -->
     <main id="tabServices">
       <section class="hero-block">
         <span class="hero-kicker">ПРАЙС-ЛИСТ 2026</span>
         <h1 class="hero-title">Услуги и цены</h1>
-        <p class="hero-subtitle">Нажмите на карточку тарифа, чтобы посмотреть состав работ, добавить доп. версии или рассчитать фит.</p>
+        <p class="hero-subtitle">Перед заказом загляните в гайды ниже — там требования к дорожкам и условия работы прямо внутри приложения.</p>
       </section>
 
-      <!-- Две быстрые кнопки FAQ и Тех. минимум -->
-      <div class="info-pills-grid">
-        <button class="info-pill-btn" onclick="openDocSheet('faq')">
-          <div class="info-pill-left">
-            <div class="info-pill-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
-            </div>
-            <div class="info-pill-text">
-              <span class="info-pill-title">FAQ / Условия</span>
-              <span class="info-pill-sub">Оплата, сроки, правки</span>
-            </div>
-          </div>
-        </button>
-
-        <button class="info-pill-btn" onclick="openDocSheet('tech')">
-          <div class="info-pill-left">
-            <div class="info-pill-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Две заметные карточки-баннеры для перехода во встроенные статьи -->
+      <div class="guide-banners-grid">
+        <button type="button" class="guide-banner-card" onclick="openGuideSection('tech')">
+          <span class="guide-banner-sticker">ВАЖНО • ПЕРЕД СДАЧЕЙ</span>
+          <div class="guide-banner-top">
+            <div class="guide-banner-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="4" y1="21" x2="4" y2="14"></line>
                 <line x1="4" y1="10" x2="4" y2="3"></line>
                 <line x1="12" y1="21" x2="12" y2="12"></line>
@@ -1780,11 +1933,30 @@
                 <line x1="17" y1="16" x2="23" y2="16"></line>
               </svg>
             </div>
-            <div class="info-pill-text">
-              <span class="info-pill-title">Тех. минимум</span>
-              <span class="info-pill-sub">Требования к дорожкам</span>
+          </div>
+          <div>
+            <div class="guide-banner-title">Технический минимум</div>
+            <div class="guide-banner-sub">Как правильно выгрузить WAV, BPM и сухие дорожки</div>
+          </div>
+          <span class="guide-banner-cta">Открыть гайд и чек-лист →</span>
+        </button>
+
+        <button type="button" class="guide-banner-card faq-variant" onclick="openGuideSection('faq')">
+          <span class="guide-banner-sticker">ОПЛАТА • ПРАВКИ • СРОКИ</span>
+          <div class="guide-banner-top">
+            <div class="guide-banner-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
             </div>
           </div>
+          <div>
+            <div class="guide-banner-title">FAQ и условия</div>
+            <div class="guide-banner-sub">Предоплата 50%, 2 круга правок, фиты и версии</div>
+          </div>
+          <span class="guide-banner-cta">Читать условия →</span>
         </button>
       </div>
 
@@ -1792,7 +1964,7 @@
       <div class="services-list" id="servicesList"></div>
 
       <!-- Заметная плашка +50% за фит / доп. артиста -->
-      <div class="feat-notice-card" onclick="openDocSheet('faq')">
+      <div class="feat-notice-card" onclick="openGuideSection('faq', 'faq-feat')">
         <span class="feat-notice-badge">+50%</span>
         <div class="feat-notice-text">
           <div class="feat-notice-title">Фит / доп. артист на треке: +50% к стоимости</div>
@@ -1852,7 +2024,9 @@
       </section>
     </main>
 
-    <!-- Вкладка 2: Примеры работ (A/B плеер) + Отзывы и кейсы -->
+    <!-- =====================================================================
+         ВКЛАДКА 2: ПРИМЕРЫ РАБОТ (A/B ПЛЕЕР) + ОТЗЫВЫ И КЕЙСЫ
+         ===================================================================== -->
     <main id="tabExamples" class="hidden">
       <section class="hero-block">
         <span class="hero-kicker">ПОРТФОЛИО • A/B ТЕСТ</span>
@@ -1913,14 +2087,67 @@
         <div class="reviews-carousel" id="reviewsCarousel"></div>
       </section>
     </main>
+
+    <!-- =====================================================================
+         ВКЛАДКА 3: ВСТРОЕННЫЕ ГАЙДЫ (ТЕХНИЧЕСКИЙ МИНИМУМ И FAQ)
+         ===================================================================== -->
+    <main id="tabGuides" class="hidden">
+      <section class="hero-block">
+        <span class="hero-kicker">БАЗА ЗНАНИЙ • БЕЗ ПЕРЕХОДОВ</span>
+        <h1 class="hero-title" id="guidesMainTitle">Технический минимум</h1>
+        <p class="hero-subtitle" id="guidesMainSub">Подробная памятка, как подготовить и отправить исходники, чтобы сведение прошло максимально быстро и качественно.</p>
+      </section>
+
+      <!-- Закреплённый переключатель между Тех. минимумом и FAQ -->
+      <div class="guide-sticky-switcher">
+        <button type="button" class="guide-tab-btn active" id="subGuideTechBtn" onclick="setActiveGuide('tech')">Тех. минимум</button>
+        <button type="button" class="guide-tab-btn" id="subGuideFaqBtn" onclick="setActiveGuide('faq')">FAQ и условия</button>
+      </div>
+
+      <!-- Статья 1: Технический минимум -->
+      <div id="guideTechContent">
+        <div class="article-cards-list" id="techArticleList"></div>
+
+        <button type="button" class="cta-btn" onclick="sendTrackToTelegram()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          <span>Отправить исходники в Telegram</span>
+        </button>
+        <button type="button" class="secondary-link-btn" onclick="copyTechChecklist()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Скопировать памятку ТЗ</span>
+        </button>
+      </div>
+
+      <!-- Статья 2: FAQ и условия -->
+      <div id="guideFaqContent" class="hidden">
+        <div class="article-cards-list" id="faqArticleList"></div>
+
+        <button type="button" class="cta-btn" onclick="directOrder()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          <span>Задать вопрос или заказать</span>
+        </button>
+      </div>
+    </main>
   </div>
 
-  <!-- Нижняя навигационная панель -->
+  <!-- Всплывающий тост -->
+  <div class="toast-banner" id="toastBanner">Памятка скопирована в буфер обмена</div>
+
+  <!-- Нижняя навигационная панель (3 вкладки) -->
   <nav class="bottom-dock">
     <div class="dock-inner">
       <div class="dock-tabs">
         <button class="dock-tab active" id="navServicesBtn" onclick="switchTab('services')">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="8" y1="6" x2="21" y2="6"></line>
             <line x1="8" y1="12" x2="21" y2="12"></line>
             <line x1="8" y1="18" x2="21" y2="18"></line>
@@ -1931,11 +2158,21 @@
           <span>Услуги</span>
         </button>
         <button class="dock-tab" id="navExamplesBtn" onclick="switchTab('examples')">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <polygon points="10 8 16 12 10 16 10 8"></polygon>
           </svg>
           <span>Примеры</span>
+        </button>
+        <button class="dock-tab" id="navGuidesBtn" onclick="switchTab('guides')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>FAQ и ТЗ</span>
+          <span class="dock-alert-dot"></span>
         </button>
       </div>
       <div class="bot-handle" id="botHandleText">@moreswagthanyou_bot</div>
@@ -2000,34 +2237,6 @@
     </button>
   </div>
 
-  <!-- Выезжающая шторка FAQ / Тех. минимум -->
-  <div class="sheet-panel" id="docSheet">
-    <div class="sheet-handle"></div>
-    <div class="sheet-header">
-      <h2 class="sheet-title" id="docSheetTitle">FAQ / Условия</h2>
-      <button class="sheet-close" onclick="closeSheets()" aria-label="Закрыть">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <div class="doc-items" id="docSheetItems"></div>
-
-    <button class="cta-btn" onclick="directOrder()">
-      <span>Написать в личку</span>
-    </button>
-    <button class="secondary-link-btn" id="docExternalBtn">
-      <span>Открыть полную статью в Telegra.ph</span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-        <polyline points="15 3 21 3 21 9"></polyline>
-        <line x1="10" y1="14" x2="21" y2="3"></line>
-      </svg>
-    </button>
-  </div>
-
   <script>
     // =========================================================================
     // ЕДИНЫЙ БЛОК НАСТРОЕК
@@ -2037,9 +2246,6 @@
       botUsername: "moreswagthanyou_bot",
       brandTitle: "SKIJUGG",
       avatarUrl: "",
-
-      faqUrl: "https://telegra.ph/FAQ-07-18-18",
-      techUrl: "https://telegra.ph/TEHNICHESKIJ-MINIMUM-07-18",
 
       // Дополнительные версии (по отдельности, суммарно 1500 ₽)
       versionAddons: [
@@ -2187,41 +2393,102 @@
         }
       ],
 
-      faqItems: [
+      // Полная статья: Технический минимум
+      techItems: [
         {
-          title: "Фит / дополнительный артист (+50%)",
-          text: "Если на треке больше одного вокалиста, к стоимости сведения добавляется +50% за каждого дополнительного артиста (отдельная чистка, тюнинг и посадка каждого голоса в микс)."
+          id: "tech-format",
+          chip: "WAV 24-BIT",
+          highlight: true,
+          title: "Формат и частота дискретизации",
+          text: "Экспортируйте все дорожки строго в <strong>WAV 24-bit PCM</strong> с частотой <strong>44.1 kHz</strong> (или 48 kHz — главное, чтобы все файлы были в одной частоте). Не присылайте вокал в MP3, голосовых сообщениях или из диктофона. Все дорожки должны быть <strong>одной длины строго от 0:00</strong> от начала проекта."
         },
         {
-          title: "Пак дополнительных версий (1 500 ₽ за всё)",
-          text: "К заказу можно по отдельности добавить Instrumental (+400 ₽), Acapella (+400 ₽) или концертный Show Mix с бэками (+700 ₽). Все 3 версии вместе выходят 1 500 ₽."
+          id: "tech-dry",
+          chip: "DRY / RAW",
+          highlight: true,
+          title: "Сухие исходники без обработок",
+          text: "Перед выгрузкой отключите <strong>реверберацию, дилей, компрессоры, эквалайзеры и шумодавы</strong> на дорожках голоса. Если в куплете или на эдлибах есть важный креативный эффект или определённый Auto-Tune — приложите его отдельным дублем с пометкой <strong>FX / Demo</strong>, а основной вокал оставьте сухим."
         },
         {
-          title: "Порядок оплаты",
-          text: "Работа начинается после 50% предоплаты (перевод на карту российского банка или по СБП). Вторые 50% оплачиваются после утверждения демо-версии перед отправкой финальных WAV-файлов."
+          id: "tech-headroom",
+          chip: "-6..-3 dB",
+          highlight: false,
+          title: "Запас по громкости (Headroom)",
+          text: "Дорожки вокала и бит не должны уходить в клиппинг (красную зону 0 dBFS). Оптимальный пиковый уровень на исходниках — от <strong>-6 dB до -3 dB</strong>. При выгрузке мультитрека обязательно отключите лимитер и максимайзер на мастер-шине."
         },
         {
-          title: "Сроки выполнения и правки",
-          text: "Цензура/глитчинг — до 24 часов, мастеринг — 1–2 дня, сведение на стерео-бит — 2–4 дня, трекаут — 3–5 дней. В стоимость входят 2 круга бесплатных правок по списку."
+          id: "tech-beat",
+          chip: "BEAT / STEMS",
+          highlight: false,
+          title: "Бит одним файлом или трекаут",
+          text: "Для тарифа «Бит одним файлом» подойдёт <strong>WAV</strong> или чистый <strong>MP3 320 kbps</strong> без сильного пережатия. Для тарифа «Трекаут» нужны все партии инструментала (Kick, 808, Snare, Hats, Melodies, FX) отдельными дорожками от 0:00 без мастер-обработки."
+        },
+        {
+          id: "tech-archive",
+          chip: "ZIP / ОБЛАКО",
+          highlight: false,
+          title: "Порядок в архиве, BPM и тональность",
+          text: "Подпишите дорожки понятно (<strong>Lead, Double, Back, Adlibs, Beat</strong>), упакуйте в единый <strong>.zip или .rar</strong> архив и загрузите на <strong>Яндекс Диск, Google Drive или Dropbox</strong> (Telegram сжимает аудио при отправке напрямую). В названии архива или сообщении укажите <strong>BPM и тональность (Key)</strong>."
+        },
+        {
+          id: "tech-refs",
+          chip: "DEMO + REF",
+          highlight: false,
+          title: "Демо-версия и референсы",
+          text: "Обязательно прикрепите <strong>черновую демку</strong> (как трек звучит сейчас в вашем проекте) и <strong>1–2 референс-трека</strong> с коротким комментарием: насколько сильный нужен Auto-Tune, сколько пространства и на что сделать акцент."
         }
       ],
 
-      techItems: [
+      // Полная статья: FAQ и условия работы
+      faqItems: [
         {
-          title: "Формат и частота дискретизации",
-          text: "Экспортируйте все дорожки строго в WAV 24-bit, 44.1 kHz (или 48 kHz — главное, чтобы все файлы были в одной частоте и одной длины от 0:00)."
+          id: "faq-flow",
+          chip: "ШАГ ЗА ШАГОМ",
+          highlight: false,
+          title: "Как проходит работа и оформление заказа",
+          text: "1) Выбираете подходящий тариф и присылаете в личку <strong>@moreswagthanyou</strong> черновую демку, ссылку на архив с исходниками и референсы.<br>2) Я проверяю дорожки на брак, фазу и соответствие тех. минимуму.<br>3) После подтверждения вносите предоплату, и трек сразу встаёт в работу."
         },
         {
-          title: "Сухие исходники без обработок",
-          text: "Отключайте реверберацию, дилеи, компрессоры и эквалайзеры на вокале перед выгрузкой. Если есть важный креативный эффект или Auto-Tune — приложите его отдельным дублем."
+          id: "faq-payment",
+          chip: "50% / 50%",
+          highlight: true,
+          title: "Порядок оплаты и бронирование очереди",
+          text: "Работа начинается после <strong>50% предоплаты</strong> (перевод на карту российского банка или по СБП). Вторые <strong>50%</strong> оплачиваются после прослушивания и утверждения демо-версии готового микса — сразу после этого я отправляю финальные WAV и MP3 файлы."
         },
         {
-          title: "Запас по громкости (Headroom)",
-          text: "Дорожки и бит не должны клиппировать (уходить в красный 0 dB). Оптимальный пиковый уровень на исходниках — от -6 dB до -3 dB."
+          id: "faq-turnaround",
+          chip: "СРОКИ",
+          highlight: false,
+          title: "Сроки выполнения заказов",
+          text: "• <strong>Цензура и глитчинг трека:</strong> до 24 часов.<br>• <strong>Мастеринг:</strong> 1–2 дня.<br>• <strong>Сведение и мастеринг (бит):</strong> 2–4 дня.<br>• <strong>Сведение и мастеринг (трекаут):</strong> 3–5 дней.<br>• <strong>Пакеты EP и Альбом:</strong> от 7 до 14+ дней с поэтапной сдачей треков."
         },
         {
-          title: "BPM, тональность и структура",
-          text: "Подпишите папки понятно (Lead, Double, Back, Adlibs, Beat) и укажите в названии архива точный BPM и тональность (Key) трека."
+          id: "faq-revisions",
+          chip: "2 КРУГА ПРАВОК",
+          highlight: false,
+          title: "Правки и доработки по списку",
+          text: "В стоимость входят <strong>2 круга бесплатных правок</strong> в рамках изначального ТЗ. Чтобы всё поправить точно и быстро, присылайте правки <strong>одним списком с таймкодами</strong> (например: <em>«0:42 — тише эдлибы, 1:15 — больше ревера на бэках»</em>). Дополнительные круги правок или перезапись вокала после сведения обсуждаются отдельно."
+        },
+        {
+          id: "faq-feat",
+          chip: "+50% ЗА ФИТ",
+          highlight: true,
+          title: "Фит / дополнительный артист на треке (+50%)",
+          text: "Если на треке больше одного вокалиста, к стоимости сведения добавляется <strong>+50% за каждого дополнительного артиста</strong>. У каждого исполнителя свой тембр, подача и микрофон, поэтому каждый голос требует отдельной чистки, ручного тюнинга и посадки в микс."
+        },
+        {
+          id: "faq-addons",
+          chip: "ПАК 1 500 ₽",
+          highlight: false,
+          title: "Дополнительные версии трека",
+          text: "К заказу можно по отдельности добавить нужные версии для концертов и ремиксов: <strong>Instrumental (+400 ₽)</strong>, <strong>Acapella (+400 ₽)</strong> или концертный <strong>Show Mix с бэками (+700 ₽)</strong>. Весь пакет из 3 версий целиком стоит <strong>1 500 ₽</strong>."
+        },
+        {
+          id: "faq-delivery",
+          chip: "WAV + MP3",
+          highlight: false,
+          title: "Финальные файлы и конфиденциальность",
+          text: "По итогам работы вы получаете готовый мастер в форматах <strong>WAV 24-bit / 44.1 kHz</strong> (для дистрибьюторов и площадок) и <strong>MP3 320 kbps</strong> (для соцсетей и прослушивания). Ваши исходники и неизданные треки нигде не публикуются и не передаются третьим лицам без вашего разрешения."
         }
       ],
 
@@ -2353,9 +2620,6 @@
       if (tg.setBackgroundColor) tg.setBackgroundColor("#09090B");
     }
 
-    // =========================================================================
-    // ГЕНЕРАТОР HTML ОБЛОЖКИ С АВТОПОДХВАТОМ ИЗ COVERS/ ИЛИ КОРНЯ + FALLBACK
-    // =========================================================================
     function buildCoverInnerHtml(item, sizeClass = "track") {
       const theme = item.coverTheme || "linear-gradient(135deg, #27272A 0%, #121215 100%)";
       const mono = item.coverMonogram || "♪";
@@ -2398,6 +2662,18 @@
       }
     }
 
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toastBanner");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
     // =========================================================================
     // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
     // =========================================================================
@@ -2405,6 +2681,7 @@
     let isFeatSelected = false;
     let pkgFormat = "beat";
     let selectedAddons = new Set();
+    let activeGuide = "tech";
 
     function formatRub(val) {
       return Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
@@ -2598,43 +2875,108 @@
       updateModalPricing();
     }
 
-    // =========================================================================
-    // ШТОРКА FAQ И ТЕХНИЧЕСКОГО МИНИМУМА
-    // =========================================================================
-    function openDocSheet(type) {
-      haptic("light");
-      const isFaq = type === "faq";
-      document.getElementById("docSheetTitle").textContent = isFaq ? "FAQ / Условия работы" : "Технический минимум";
-
-      const items = isFaq ? CONFIG.faqItems : CONFIG.techItems;
-      document.getElementById("docSheetItems").innerHTML = items.map((item, idx) => `
-        <div class="doc-item">
-          <h3 class="doc-item-title">
-            <span class="doc-item-num">0${idx + 1}</span>
-            <span>${item.title}</span>
-          </h3>
-          <p class="doc-item-text">${item.text}</p>
-        </div>
-      `).join("");
-
-      const extBtn = document.getElementById("docExternalBtn");
-      extBtn.onclick = () => {
-        const url = isFaq ? CONFIG.faqUrl : CONFIG.techUrl;
-        if (tg && tg.openLink) {
-          tg.openLink(url);
-        } else {
-          window.open(url, "_blank");
-        }
-      };
-
-      document.getElementById("serviceBackdrop").classList.add("open");
-      document.getElementById("docSheet").classList.add("open");
-    }
-
     function closeSheets() {
       document.getElementById("serviceBackdrop").classList.remove("open");
       document.getElementById("serviceSheet").classList.remove("open");
-      document.getElementById("docSheet").classList.remove("open");
+    }
+
+    // =========================================================================
+    // ВСТРОЕННЫЕ ГАЙДЫ: ТЕХНИЧЕСКИЙ МИНИМУМ И FAQ
+    // =========================================================================
+    function renderGuidesContent() {
+      document.getElementById("techArticleList").innerHTML = CONFIG.techItems.map((item, idx) => `
+        <article id="${item.id}" class="article-card ${item.highlight ? "highlight-card" : ""}">
+          <div class="article-card-head">
+            <div class="article-card-left">
+              <span class="article-num-badge">0${idx + 1}</span>
+              <h3 class="article-card-title">${item.title}</h3>
+            </div>
+            <span class="article-chip">${item.chip}</span>
+          </div>
+          <p class="article-card-body">${item.text}</p>
+        </article>
+      `).join("");
+
+      document.getElementById("faqArticleList").innerHTML = CONFIG.faqItems.map((item, idx) => `
+        <article id="${item.id}" class="article-card ${item.highlight ? "highlight-card" : ""}">
+          <div class="article-card-head">
+            <div class="article-card-left">
+              <span class="article-num-badge">0${idx + 1}</span>
+              <h3 class="article-card-title">${item.title}</h3>
+            </div>
+            <span class="article-chip">${item.chip}</span>
+          </div>
+          <p class="article-card-body">${item.text}</p>
+        </article>
+      `).join("");
+    }
+
+    function setActiveGuide(type) {
+      haptic("light");
+      activeGuide = type;
+      const isTech = type === "tech";
+
+      document.getElementById("subGuideTechBtn").classList.toggle("active", isTech);
+      document.getElementById("subGuideFaqBtn").classList.toggle("active", !isTech);
+
+      document.getElementById("guideTechContent").classList.toggle("hidden", !isTech);
+      document.getElementById("guideFaqContent").classList.toggle("hidden", isTech);
+
+      document.getElementById("guidesMainTitle").textContent = isTech
+        ? "Технический минимум"
+        : "FAQ и условия работы";
+      document.getElementById("guidesMainSub").textContent = isTech
+        ? "Подробная памятка, как подготовить и отправить исходники, чтобы сведение прошло максимально быстро и качественно."
+        : "Всё об оплате, сроках выполнения, кругах правок, фитах и дополнительных версиях.";
+    }
+
+    function openGuideSection(type, cardId = "") {
+      switchTab("guides", true);
+      setActiveGuide(type);
+
+      requestAnimationFrame(() => {
+        if (cardId) {
+          const target = document.getElementById(cardId);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+            target.classList.add("pulse-focus");
+            setTimeout(() => target.classList.remove("pulse-focus"), 1500);
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    function sendTrackToTelegram() {
+      haptic("medium");
+      openTelegramChat("Привет! Подготовил исходники по тех. минимуму, хочу отправить на сведение / мастеринг.");
+    }
+
+    function copyTechChecklist() {
+      haptic("light");
+      const plainText = [
+        "ТЕХНИЧЕСКИЙ МИНИМУМ ДЛЯ СВЕДЕНИЯ (SKIJUGG):",
+        "1. Формат: WAV 24-bit, единая частота (44.1 или 48 kHz), все дорожки строго от 0:00.",
+        "2. Вокал: сухой (Dry) без реверба, дилея и компрессии. Эффекты — отдельным дублем FX.",
+        "3. Громкость: без перегруза в 0 dB, пики от -6 до -3 dB.",
+        "4. Названия: Lead, Double, Back, Adlibs, Beat + указать BPM и тональность (Key).",
+        "5. Отправка: архив .zip / .rar на Яндекс Диск или Google Drive + черновая демка и 1–2 референса."
+      ].join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = plainText;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Памятка ТЗ скопирована!");
+      } catch (err) {
+        showToast("Не удалось скопировать");
+      }
+      document.body.removeChild(textarea);
     }
 
     // =========================================================================
@@ -2655,22 +2997,28 @@
     }
 
     // =========================================================================
-    // НАВИГАЦИЯ ПО ВКЛАДКАМ И ПЕРЕХОД К ОТЗЫВАМ
+    // НАВИГАЦИЯ ПО 3 ВКЛАДКАМ
     // =========================================================================
     function switchTab(tab, skipScrollReset = false) {
       haptic("light");
       const isServices = tab === "services";
+      const isExamples = tab === "examples";
+      const isGuides = tab === "guides";
+
       document.getElementById("tabServices").classList.toggle("hidden", !isServices);
-      document.getElementById("tabExamples").classList.toggle("hidden", isServices);
+      document.getElementById("tabExamples").classList.toggle("hidden", !isExamples);
+      document.getElementById("tabGuides").classList.toggle("hidden", !isGuides);
 
       document.getElementById("navServicesBtn").classList.toggle("active", isServices);
-      document.getElementById("navExamplesBtn").classList.toggle("active", !isServices);
+      document.getElementById("navExamplesBtn").classList.toggle("active", isExamples);
+      document.getElementById("navGuidesBtn").classList.toggle("active", isGuides);
 
-      if (isServices) {
+      if (!isExamples) {
         stopAllAudio();
       } else {
         requestAnimationFrame(updateReviewsNav);
       }
+
       if (!skipScrollReset) {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -2906,7 +3254,10 @@
 
       const activeAudio = p.mode === "before" ? p.audioBefore : p.audioAfter;
       activeAudio.volume = masterVolume;
-      activeAudio.play().catch(() => stopTrack(id));
+      activeAudio.play().catch(() => {
+        stopTrack(id);
+        showToast("Аудиофайл доступен после загрузки на хостинг");
+      });
       p.timer = setInterval(() => {
         const dur = activeAudio.duration || 1;
         const pct = Math.min(100, (activeAudio.currentTime / dur) * 100);
@@ -3106,6 +3457,7 @@
     updateVolumeUI();
     initBrand();
     renderServices();
+    renderGuidesContent();
     renderExamples();
     renderReviews();
   </script>
