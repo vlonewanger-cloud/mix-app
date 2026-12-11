@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SKIJUGG — Сведение и мастеринг</title>
+  <title>SKIJUNK — Сведение и мастеринг</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1896,7 +1896,7 @@
         </div>
         <div class="brand-info">
           <span class="brand-tag">MIXING & MASTERING</span>
-          <span class="brand-name" id="brandName">SKIJUGG</span>
+          <span class="brand-name" id="brandName">SKIJUNK</span>
         </div>
       </div>
       <div class="status-pill">
@@ -1912,7 +1912,7 @@
       <section class="hero-block">
         <span class="hero-kicker">ПРАЙС-ЛИСТ 2026</span>
         <h1 class="hero-title">Услуги и цены</h1>
-        <p class="hero-subtitle">Перед заказом загляните в гайды ниже — там требования к дорожкам и условия работы прямо внутри приложения.</p>
+        <p class="hero-subtitle">Нажмите на карточку тарифа, чтобы посмотреть состав работ, добавить доп. версии или рассчитать фит.</p>
       </section>
 
       <!-- Две заметные карточки-баннеры для перехода во встроенные статьи -->
@@ -1936,9 +1936,9 @@
           </div>
           <div>
             <div class="guide-banner-title">Технический минимум</div>
-            <div class="guide-banner-sub">Как правильно выгрузить WAV, BPM и сухие дорожки</div>
+            <div class="guide-banner-sub">Требования к дорожкам</div>
           </div>
-          <span class="guide-banner-cta">Открыть гайд и чек-лист →</span>
+          <span class="guide-banner-cta">Открыть требования к файлам →</span>
         </button>
 
         <button type="button" class="guide-banner-card faq-variant" onclick="openGuideSection('faq')">
@@ -1953,8 +1953,8 @@
             </div>
           </div>
           <div>
-            <div class="guide-banner-title">FAQ и условия</div>
-            <div class="guide-banner-sub">Предоплата 50%, 2 круга правок, фиты и версии</div>
+            <div class="guide-banner-title">FAQ и условия работы</div>
+            <div class="guide-banner-sub">Порядок работы и ответы на вопросы</div>
           </div>
           <span class="guide-banner-cta">Читать условия →</span>
         </button>
@@ -2115,12 +2115,12 @@
           </svg>
           <span>Отправить исходники в Telegram</span>
         </button>
-        <button type="button" class="secondary-link-btn" onclick="copyTechChecklist()">
+        <button type="button" class="secondary-link-btn" id="copyTzBtn" onclick="copyTechChecklist()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-          <span>Скопировать памятку ТЗ</span>
+          <span id="copyTzBtnText">Скопировать памятку ТЗ</span>
         </button>
       </div>
 
@@ -2133,7 +2133,7 @@
             <line x1="22" y1="2" x2="11" y2="13"></line>
             <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
           </svg>
-          <span>Задать вопрос или заказать</span>
+          <span>Задать вопрос в Telegram</span>
         </button>
       </div>
     </main>
@@ -2244,7 +2244,7 @@
     const CONFIG = {
       telegramUsername: "moreswagthanyou",
       botUsername: "moreswagthanyou_bot",
-      brandTitle: "SKIJUGG",
+      brandTitle: "SKIJUNK",
       avatarUrl: "",
 
       // Дополнительные версии (по отдельности, суммарно 1500 ₽)
@@ -2434,8 +2434,86 @@
           id: "tech-refs",
           chip: "DEMO + REF",
           highlight: false,
-          title: "Демо-версия и референсы",
+          title: "Референсы и пожелания по звуку",
           text: "Обязательно прикрепите <strong>черновую демку</strong> (как трек звучит сейчас в вашем проекте) и <strong>1–2 референс-трека</strong> с коротким комментарием: насколько сильный нужен Auto-Tune, сколько пространства и на что сделать акцент."
+        }
+      ],
+
+      // Полная статья: FAQ и условия работы
+      faqItems: [
+        {
+          id: "faq-feat",
+          chip: "+50% ЗА ФИТ",
+          highlight: true,
+          title: "Фит / дополнительный артист на треке (+50%)",
+          text: "Если на треке больше одного вокалиста, к стоимости сведения добавляется <strong>+50% за каждого дополнительного артиста</strong>. У каждого исполнителя свой тембр, подача и микрофон, поэтому каждый голос требует отдельной чистки, ручного тюнинга и посадки в микс."
+        },
+        {
+          id: "faq-addons",
+          chip: "ПАК 1 500 ₽",
+          highlight: false,
+          title: "Дополнительные версии трека",
+          text: "К заказу можно по отдельности добавить нужные версии для концертов и ремиксов: <strong>Instrumental (+400 ₽)</strong>, <strong>Acapella (+400 ₽)</strong> или концертный <strong>Show Mix с бэками (+700 ₽)</strong>. Весь пакет из 3 версий целиком стоит <strong>1 500 ₽</strong>."
+        },
+        {
+          id: "faq-payment",
+          chip: "50% / 50%",
+          highlight: true,
+          title: "Порядок оплаты и бронирование очереди",
+          text: "Работа начинается после <strong>50% предоплаты</strong> (перевод на карту российского банка или по СБП). Вторые <strong>50%</strong> оплачиваются после прослушивания и утверждения демо-версии готового микса — сразу после этого я отправляю финальные WAV и MP3 файлы."
+        },
+        {
+          id: "faq-turnaround",
+          chip: "СРОКИ",
+          highlight: false,
+          title: "Сроки выполнения заказов",
+          text: "• <strong>Цензура и глитчинг трека:</strong> до 24 часов.<br>• <strong>Мастеринг:</strong> 1–2 дня.<br>• <strong>Сведение и мастеринг (бит):</strong> 2–4 дня.<br>• <strong>Сведение и мастеринг (трекаут):</strong> 3–5 дней.<br>• <strong>Пакеты EP и Альбом:</strong> от 7 до 14+ дней с поэтапной сдачей треков."
+        },
+        {
+          id: "faq-revisions",
+          chip: "2 КРУГА ПРАВОК",
+          highlight: false,
+          title: "2 круга бесплатных правок",
+          text: "В стоимость входят <strong>2 круга бесплатных правок</strong> в рамках изначального ТЗ. Чтобы всё поправить точно и быстро, присылайте правки <strong>одним списком с таймкодами</strong> (например: <em>«0:42 — тише эдлибы, 1:15 — больше ревера на бэках»</em>). Дополнительные круги правок или перезапись вокала после сведения обсуждаются отдельно."
+        }
+      ],
+
+      // Полная статья: FAQ и условия работы
+      faqItems: [
+        {
+          id: "faq-feat",
+          chip: "+50% ЗА ФИТ",
+          highlight: true,
+          title: "Фит / дополнительный артист (+50%)",
+          text: "Если на треке больше одного вокалиста, к стоимости сведения добавляется <strong>+50% за каждого дополнительного артиста</strong>. У каждого исполнителя свой тембр, подача и микрофон, поэтому каждый голос требует отдельной чистки, ручного тюнинга и посадки в микс."
+        },
+        {
+          id: "faq-addons",
+          chip: "ПАК 1 500 ₽",
+          highlight: false,
+          title: "Пак дополнительных версий (1 500 ₽ за всё / по отдельности)",
+          text: "К заказу можно добавить нужные версии трека для концертов и ремиксов: <strong>Instrumental (+400 ₽)</strong>, <strong>Acapella (+400 ₽)</strong> или концертный <strong>Show Mix с бэками (+700 ₽)</strong>. Полный комплект из всех 3 версий стоит <strong>1 500 ₽</strong>."
+        },
+        {
+          id: "faq-payment",
+          chip: "50% ПРЕДОПЛАТА",
+          highlight: true,
+          title: "Порядок оплаты (50% предоплата)",
+          text: "Работа начинается после <strong>50% предоплаты</strong> (перевод на карту российского банка или через СБП). Оставшиеся <strong>50%</strong> оплачиваются после прослушивания и утверждения демо-версии готового микса."
+        },
+        {
+          id: "faq-turnaround",
+          chip: "СРОКИ И ПРАВКИ",
+          highlight: false,
+          title: "Сроки выполнения и 2 круга бесплатных правок",
+          text: "• <strong>Сроки:</strong> цензура трека — до 24 часов, мастеринг — 1–2 дня, сведение (бит) — 2–4 дня, сведение (трекаут) — 3–5 дней, EP/Альбом — от 7 дней.<br>• <strong>Правки:</strong> в стоимость входят <strong>2 круга бесплатных правок</strong> в рамках ТЗ (присылаются одним списком с таймкодами)."
+        },
+        {
+          id: "faq-delivery",
+          chip: "WAV + MP3",
+          highlight: false,
+          title: "Выдача финальных файлов (WAV + MP3)",
+          text: "После финального утверждения вы получаете готовый мастер в <strong>WAV 24-bit / 44.1 kHz</strong> (для дистрибуции на стриминговые площадки) и <strong>MP3 320 kbps</strong> (для соцсетей и прослушивания). Ваши исходники и неизданные треки полностью конфиденциальны."
         }
       ],
 
@@ -2956,7 +3034,7 @@
     function copyTechChecklist() {
       haptic("light");
       const plainText = [
-        "ТЕХНИЧЕСКИЙ МИНИМУМ ДЛЯ СВЕДЕНИЯ (SKIJUGG):",
+        "ТЕХНИЧЕСКИЙ МИНИМУМ ДЛЯ СВЕДЕНИЯ (SKIJUNK):",
         "1. Формат: WAV 24-bit, единая частота (44.1 или 48 kHz), все дорожки строго от 0:00.",
         "2. Вокал: сухой (Dry) без реверба, дилея и компрессии. Эффекты — отдельным дублем FX.",
         "3. Громкость: без перегруза в 0 dB, пики от -6 до -3 dB.",
@@ -2972,7 +3050,14 @@
       textarea.select();
       try {
         document.execCommand("copy");
-        showToast("Памятка ТЗ скопирована!");
+        showToast("Скопировано ✓");
+        const btnText = document.getElementById("copyTzBtnText");
+        if (btnText) {
+          btnText.textContent = "Скопировано ✓";
+          setTimeout(() => {
+            btnText.textContent = "Скопировать памятку ТЗ";
+          }, 2200);
+        }
       } catch (err) {
         showToast("Не удалось скопировать");
       }
@@ -3044,7 +3129,7 @@
 
     function loadSavedVolume() {
       try {
-        const saved = localStorage.getItem("skijugg_examples_volume");
+        const saved = localStorage.getItem("skijunk_examples_volume");
         if (saved !== null) {
           const parsed = Math.max(0, Math.min(100, Number(saved)));
           if (!isNaN(parsed)) {
@@ -3110,7 +3195,7 @@
       applyVolumeToAllPlayers();
       updateVolumeUI();
       try {
-        localStorage.setItem("skijugg_examples_volume", String(clamped));
+        localStorage.setItem("skijunk_examples_volume", String(clamped));
       } catch (e) {}
     }
 
